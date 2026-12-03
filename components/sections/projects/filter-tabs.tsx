@@ -40,7 +40,6 @@ export function FilterTabs({
             type="button"
             role="tab"
             aria-selected={isActive}
-            aria-controls="projects-list"
             onClick={() => onSelectCategory(tab.id)}
             className={cn(
               "group relative pb-2 font-mono text-xs uppercase tracking-widest transition-colors focus-visible:outline-none focus-visible:text-white",

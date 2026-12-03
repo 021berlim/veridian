@@ -1,7 +1,7 @@
 {
   "name": "Zuse Labs",
   "short_name": "Zuse",
-  "description": "Engenharia de software com precisão cinematográfica. Software sob medida, suporte e segurança de TI e inteligência artificial.",
+  "description": "Software sob medida, suporte e segurança de TI e inteligência artificial para empresas.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0b0b0d",
@@ -21,7 +21,7 @@
       "purpose": "any"
     },
     {
-      "src": "/icon-512.png",
+      "src": "/icon-512-maskable.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

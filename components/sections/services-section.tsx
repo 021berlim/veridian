@@ -1,5 +1,3 @@
-"use client"
-
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 import { Container } from "@/components/layout/container"
@@ -37,6 +35,7 @@ export function ServicesSection() {
             return (
               <Link
                 key={service.number}
+                id={area ? `servico-${area}` : undefined}
                 href={href}
                 className="zuse-m-services-item group block cursor-pointer border-b border-[#2b2d31] py-6 transition-colors duration-300 hover:bg-[#121316] md:py-7"
               >

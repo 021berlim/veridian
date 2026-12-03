@@ -1,17 +1,28 @@
 "use client"
 
 import Link from "next/link"
-import { ArrowRight, Check } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { FaWhatsapp } from "react-icons/fa6"
 import { Container } from "@/components/layout/container"
 import { landingContent } from "@/data/site"
 import { openWhatsApp } from "@/lib/whatsapp"
 
-const QUALIFICATION_STEPS = [
-  { num: "01", label: "Dados de contato" },
-  { num: "02", label: "Frentes e cenário" },
-  { num: "03", label: "Escala e horizonte" },
-  { num: "04", label: "Briefing técnico" },
+const ENGAGEMENT_SPECS = [
+  {
+    label: "Retorno técnico",
+    value: "Em até 1 dia útil",
+    detail: "Análise direta por um líder de engenharia, sem triagem comercial.",
+  },
+  {
+    label: "Briefing guiado",
+    value: "Menos de 2 minutos",
+    detail: "Mapeamento objetivo de cenário, escala e contexto arquitetural.",
+  },
+  {
+    label: "Confidencialidade",
+    value: "Sigilo sob NDA",
+    detail: "Proteção integral de dados, infraestrutura e propriedade intelectual.",
+  },
 ] as const
 
 export function ContactSection() {
@@ -21,11 +32,11 @@ export function ContactSection() {
       className="zuse-m-contact border-b border-[#2b2d31] bg-[#0b0b0d] py-16 text-white md:py-24"
     >
       <Container>
-        <div className="zuse-m-contact-grid grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="zuse-m-contact-grid grid items-start gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
           {/* Coluna Esquerda — Chamada Editorial */}
           <div className="lg:col-span-7">
             <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#c72c3b]">
-              DIAGNÓSTICO TÉCNICO // 4 ETAPAS
+              DIAGNÓSTICO TÉCNICO
             </span>
 
             <h2 className="zuse-m-contact-h2 mt-4 font-sans text-3xl font-light leading-[1.1] tracking-[-0.03em] text-white sm:text-5xl md:text-6xl">
@@ -56,33 +67,25 @@ export function ContactSection() {
             </div>
           </div>
 
-          {/* Coluna Direita — Preview do Funil em 4 Etapas */}
-          <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-[#2b2d31] bg-[#121316] p-6 sm:p-8">
-              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#8a8f98]">
-                COMO FUNCIONA O BRIEFING
-              </span>
-
-              <div className="mt-5 space-y-3">
-                {QUALIFICATION_STEPS.map((item) => (
-                  <div
-                    key={item.num}
-                    className="flex items-center justify-between rounded-xl border border-[#2b2d31]/80 bg-[#0b0b0d]/70 px-4 py-3"
-                  >
-                    <div className="flex items-center gap-3">
-                      <span className="font-mono text-xs text-[#c72c3b]">{item.num}</span>
-                      <span className="text-sm text-[#e5e7eb]">{item.label}</span>
-                    </div>
-                    <Check className="h-3.5 w-3.5 text-[#4b5563]" />
+          {/* Coluna Direita — Ficha Editorial de Atendimento (sem cards) */}
+          <div className="lg:col-span-5 lg:border-l lg:border-[#2b2d31] lg:pl-12">
+            <ul className="divide-y divide-[#2b2d31] border-y border-[#2b2d31]">
+              {ENGAGEMENT_SPECS.map((spec) => (
+                <li key={spec.label} className="py-5 first:pt-5 last:pb-5">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#8a8f98]">
+                      {spec.label}
+                    </span>
+                    <span className="font-sans text-base font-light tracking-tight text-white sm:text-lg">
+                      {spec.value}
+                    </span>
                   </div>
-                ))}
-              </div>
-
-              <p className="mt-5 border-t border-[#2b2d31] pt-4 text-xs leading-relaxed text-[#8a8f98]">
-                Leva menos de 2 minutos. Seu briefing vai direto para um líder de engenharia com
-                retorno em até 1 dia útil.
-              </p>
-            </div>
+                  <p className="mt-2 text-sm leading-relaxed text-[#8a8f98]">
+                    {spec.detail}
+                  </p>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </Container>

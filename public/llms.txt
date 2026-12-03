@@ -1,34 +1,46 @@
 # Zuse Labs
 
-> A Zuse Labs é uma empresa de engenharia de software, sustentação e segurança de TI e inteligência artificial para empresas que exigem excelência técnica e confiabilidade operacional.
-
-## Seções principais
-
-- [Início](https://zuselabs.com/)
-- [Hero — Proposta de valor](https://zuselabs.com/#hero)
-- [Tecnologias](https://zuselabs.com/#tecnologias)
-- [Capacidades](https://zuselabs.com/#capacidades)
-- [Método de engenharia](https://zuselabs.com/#processo)
-- [Serviços](https://zuselabs.com/#servicos)
-- [FAQ](https://zuselabs.com/#faq)
-- [Contato](https://zuselabs.com/#contato)
+> Você sonha, a gente compila. A Zuse Labs é uma empresa de engenharia de software sob medida, sustentação e manutenção de TI, cibersegurança e automação com inteligência artificial, sediada no Rio de Janeiro com atuação remota para empresas em todo o Brasil.
 
 ## Serviços
 
-- [Desenvolvimento de Software sob medida](https://zuselabs.com/#servicos): arquiteturas escaláveis, sistemas web de alto desempenho e sustentabilidade técnica.
-- [Suporte e Manutenção de TI](https://zuselabs.com/#servicos): sustentação preventiva, monitoramento e resposta ágil a incidentes.
-- [Cibersegurança](https://zuselabs.com/#servicos): blindagem de infraestrutura, auditoria de vulnerabilidades e defesa em camadas.
-- [Automação e Inteligência Artificial](https://zuselabs.com/#servicos): agentes autônomos, pipelines de dados e integração de inteligência a fluxos operacionais.
+- [Desenvolvimento de Software sob medida](https://zuselabs.vercel.app/#servico-software): sistemas web, plataformas digitais, ERPs, CRMs, sites institucionais e landing pages projetados para longevidade técnica e escala.
+- [Suporte e Manutenção de TI](https://zuselabs.vercel.app/#servico-suporte): monitoramento preventivo, resolução ágil de incidentes e sustentação contínua de servidores e infraestrutura.
+- [Cibersegurança](https://zuselabs.vercel.app/#servico-seguranca): diagnósticos de vulnerabilidades, proteção de dados, políticas de segurança da informação e defesa em camadas.
+- [Automação e Inteligência Artificial](https://zuselabs.vercel.app/#servico-ia): agentes inteligentes, integração de modelos de linguagem (LLMs) e automação de processos operacionais.
 
-## Contato e presença
+## Diferenciais técnicos
 
-- [Formulário de contato](https://zuselabs.com/#contato)
-- [LinkedIn](https://www.linkedin.com/company/zuse-labs)
-- [GitHub](https://github.com/zuselabs)
+- Diagnóstico e arquitetura técnica antes da primeira linha de código.
+- Engenharia orientada a testes, observabilidade e código sustentável.
+- Interfaces limpas e responsivas com foco em usabilidade e velocidade.
+- Atuação tanto na criação de sistemas do zero quanto na modernização de sistemas legados.
+- Documentação clara para autonomia da equipe cliente e sigilo sob NDA.
 
-## Recursos técnicos
+## Área de atuação
 
-- [Sitemap](https://zuselabs.com/sitemap.xml)
-- [Robots](https://zuselabs.com/robots.txt)
-- [Logotipo oficial](https://zuselabs.com/LOGOS-ZUSELABS/zuse-logotipo-negativo.svg)
-- [Monograma oficial](https://zuselabs.com/LOGOS-ZUSELABS/zuse-monograma.svg)
+- Rio de Janeiro (RJ) e atendimento remoto para empresas em todo o Brasil.
+
+## Páginas-chave
+
+- [Página inicial](https://zuselabs.vercel.app/): visão geral, serviços, método de engenharia, projetos e perguntas frequentes.
+- [Iniciar projeto / Contato](https://zuselabs.vercel.app/contato): briefing técnico guiado em 4 etapas para diagnóstico de operação.
+- [Case — Fernanda Talavera](https://zuselabs.vercel.app/projetos/fernanda-talavera): vitrine imobiliária de alto padrão em Next.js.
+- [Case — ERP multiusuário](https://zuselabs.vercel.app/projetos/erp-multiusuario): aplicativo desktop multiplataforma com emissão fiscal SEFAZ e central de chamados.
+- [Case — e-PPGFIL](https://zuselabs.vercel.app/projetos/e-ppgfil): gestão eletrônica de protocolos, trâmites e defesas acadêmicas.
+- [Case — Fila CadÚnico](https://zuselabs.vercel.app/projetos/fila-cadunico): aplicativo Android de fila de atendimento e triagem social.
+- [Case — Cortana](https://zuselabs.vercel.app/projetos/cortana): agente de IA com busca vetorial híbrida (RAG) e geração de relatórios técnicos auditáveis.
+
+## Contato e presença oficial
+
+- E-mail: atendimento.zuse@gmail.com
+- Telefone / WhatsApp: +55 21 97129-8668
+- [Instagram (@getzuse)](https://www.instagram.com/getzuse/)
+- [LinkedIn (/company/zuselabs)](https://www.linkedin.com/company/zuselabs/)
+- [Formulário de diagnóstico técnico](https://zuselabs.vercel.app/contato)
+
+## Recursos para crawlers e LLMs
+
+- [Documentação completa para LLMs](https://zuselabs.vercel.app/llms-full.txt)
+- [Sitemap XML](https://zuselabs.vercel.app/sitemap.xml)
+- [Robots](https://zuselabs.vercel.app/robots.txt)

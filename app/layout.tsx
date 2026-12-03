@@ -1,4 +1,5 @@
 import type React from "react"
+import type { Viewport } from "next"
 import { Space_Grotesk } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { SmoothScroll } from "@/components/layout/smooth-scroll"
@@ -15,6 +16,13 @@ const spaceGrotesk = Space_Grotesk({
 })
 
 export const metadata = getPageMetadata("home")
+
+export const viewport: Viewport = {
+  themeColor: "#2b2d31",
+  width: "device-width",
+  initialScale: 1,
+  colorScheme: "dark",
+}
 
 export default function RootLayout({
   children,

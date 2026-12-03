@@ -5,19 +5,25 @@ interface JsonLdProps {
 }
 
 export function JsonLd({ data }: JsonLdProps) {
-  const graphs = Array.isArray(data) ? data : [data]
+  const payload =
+    !Array.isArray(data) && "@graph" in data
+      ? {
+          "@context": (data["@context"] as string | undefined) || "https://schema.org",
+          ...data,
+        }
+      : {
+          "@context": "https://schema.org",
+          "@graph": (Array.isArray(data) ? data : [data]).map((item) => {
+            const { ["@context"]: _context, ...rest } = item
+            return rest
+          }),
+        }
 
   return (
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{
-        __html: serializeJsonLd({
-          "@context": "https://schema.org",
-          "@graph": graphs.map((item) => {
-            const { ["@context"]: _context, ...rest } = item
-            return rest
-          }),
-        }),
+        __html: serializeJsonLd(payload),
       }}
     />
   )

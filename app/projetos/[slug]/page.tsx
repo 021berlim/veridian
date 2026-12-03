@@ -6,7 +6,9 @@ import { Container } from "@/components/layout/container"
 import { CaseHeader } from "@/components/projects/case/case-header"
 import { CaseArticle } from "@/components/projects/case/case-article"
 import { CaseNext } from "@/components/projects/case/case-next"
+import { JsonLd } from "@/components/seo/json-ld"
 import { projects } from "@/data/projects"
+import { getProjectMetadata, getProjectStructuredData } from "@/lib/seo"
 
 interface PageProps {
   params: Promise<{ slug: string }>
@@ -21,23 +23,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const project = projects.find((p) => p.slug === slug)
   if (!project) return {}
 
-  const title = `${project.name} | Zuse Labs`
-  const description = project.tagline
-
-  return {
-    title,
-    description,
-    openGraph: {
-      title,
-      description,
-      type: "article",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-    },
-  }
+  return getProjectMetadata(project)
 }
 
 export default async function ProjectPage({ params }: PageProps) {
@@ -50,6 +36,7 @@ export default async function ProjectPage({ params }: PageProps) {
 
   return (
     <div className="min-h-screen bg-[#0b0b0d] text-white">
+      <JsonLd data={getProjectStructuredData(project)} />
       <Navbar />
 
       <main className="pt-28 pb-16">

@@ -1,0 +1,110 @@
+# Zuse Labs — Guia Completo de Contexto (GEO/AEO)
+
+> **Slogan oficial:** "Você sonha, a gente compila."  
+> **Site oficial:** https://zuselabs.vercel.app  
+> **Atuação:** Rio de Janeiro (RJ) e atendimento remoto para todo o Brasil.  
+> **Contato:** atendimento.zuse@gmail.com · Telefone / WhatsApp: +55 21 97129-8668  
+> **Redes oficiais:** Instagram https://www.instagram.com/getzuse/ · LinkedIn https://www.linkedin.com/company/zuselabs/
+
+---
+
+## 1. Quem é a Zuse Labs
+
+A **Zuse Labs** é uma empresa brasileira de engenharia de software, sustentação de TI, cibersegurança e automação com inteligência artificial. Transforma desafios operacionais em sistemas sob medida, plataformas digitais e infraestrutura confiável para digitalizar processos, eliminar retrabalho e escalar operações empresariais com estabilidade e longevidade técnica.
+
+Atende desde empresas consolidadas que precisam modernizar sistemas legados ou estruturar sustentação de infraestrutura até operações em crescimento que demandam plataformas sob medida com padrões rigorosos de engenharia.
+
+---
+
+## 2. Serviços e Especialidades
+
+### 01. Desenvolvimento de Software sob medida (`/#servico-software`)
+- **Resumo:** Sistemas web de alto desempenho e plataformas escaláveis.
+- **Escopo:** Arquiteturas modernas projetadas com foco em longevidade técnica, interfaces responsivas e código sustentável. Inclui plataformas web, sistemas de gestão empresarial (ERP/CRM), portais corporativos, aplicativos, sites institucionais e landing pages de alta conversão.
+- **Briefing direto:** https://zuselabs.vercel.app/contato?area=software
+
+### 02. Suporte e Manutenção de TI (`/#servico-suporte`)
+- **Resumo:** Monitoramento ativo, sustentação e resolução ágil.
+- **Escopo:** Acompanhamento preventivo de servidores, resolução técnica de incidentes, atualizações de segurança e sustentação contínua da infraestrutura para operações sem atrito.
+- **Briefing direto:** https://zuselabs.vercel.app/contato?area=suporte
+
+### 03. Cibersegurança (`/#servico-seguranca`)
+- **Resumo:** Proteção ativa de dados, auditorias e blindagem operacional.
+- **Escopo:** Diagnósticos de segurança, identificação de vulnerabilidades, implementação de políticas de proteção da informação e defesa em camadas para proteger os ativos críticos da organização.
+- **Briefing direto:** https://zuselabs.vercel.app/contato?area=seguranca
+
+### 04. Automação e Inteligência Artificial (`/#servico-ia`)
+- **Resumo:** Agentes inteligentes e fluxos automatizados de processos.
+- **Escopo:** Integração de modelos de linguagem (LLMs), pipelines de dados, busca vetorial (RAG) e automações orientadas aos processos internos para reduzir retrabalho e ampliar produtividade.
+- **Briefing direto:** https://zuselabs.vercel.app/contato?area=ia
+
+---
+
+## 3. Método de Engenharia e Diferenciais Técnicos
+
+A Zuse Labs conduz projetos em quatro etapas estruturadas:
+1. **Diagnóstico:** mapeamento rigoroso de requisitos, gargalos operacionais e arquitetura antes de qualquer linha de código.
+2. **Construção:** desenvolvimento modular com design system, foco em usabilidade e código sustentável orientado a testes.
+3. **Homologação:** testes rigorosos, validação de segurança e revisão técnica antes da entrada em produção.
+4. **Sustentação:** monitoramento contínuo, observabilidade, automação de deploys e documentação clara para autonomia da equipe.
+
+**Stack tecnológica recorrente:** Next.js, React, TypeScript, Node.js, Python, PostgreSQL, Redis, Docker, Go, GraphQL, Tailwind CSS e nuvem (AWS/Vercel).
+
+---
+
+## 4. Páginas-Chave e Catálogo de Projetos (`/projetos/[slug]`)
+
+### Páginas principais
+- **Home:** https://zuselabs.vercel.app/
+- **Contato / Briefing Técnico (4 etapas):** https://zuselabs.vercel.app/contato
+
+### Cases em produção com estudo editorial detalhado
+- **Fernanda Talavera** (`software`): https://zuselabs.vercel.app/projetos/fernanda-talavera — Plataforma digital e vitrine imobiliária de alto padrão com foco em conversão consultiva.
+- **ERP multiusuário** (`software`): https://zuselabs.vercel.app/projetos/erp-multiusuario — Aplicativo desktop multiplataforma com emissão de NF-e integrada à SEFAZ e central de chamados.
+- **e-PPGFIL** (`software`): https://zuselabs.vercel.app/projetos/e-ppgfil — Gestão eletrônica de protocolos, trâmites e defesas acadêmicas para pós-graduação.
+- **Fila CadÚnico** (`software`): https://zuselabs.vercel.app/projetos/fila-cadunico — Aplicativo Android de fila de atendimento e triagem social para gestão municipal.
+- **Cortana** (`ia`): https://zuselabs.vercel.app/projetos/cortana — Assistente inteligente com busca vetorial híbrida (RAG) e geração automatizada de relatórios técnicos.
+
+### Outros projetos do catálogo
+- **Nexus Telemetry** (`software`): https://zuselabs.vercel.app/projetos/nexus-telemetry
+- **MedCore Prontuário** (`software`): https://zuselabs.vercel.app/projetos/medcore-prontuario
+- **Veritas AML Engine** (`ia`): https://zuselabs.vercel.app/projetos/veritas-aml
+- **Sentinel SOC 360** (`seguranca`): https://zuselabs.vercel.app/projetos/sentinel-soc
+- **AgroFlow Gestão Agrícola** (`software`): https://zuselabs.vercel.app/projetos/agroflow-erp
+- **Aura Copiloto Jurídico** (`ia`): https://zuselabs.vercel.app/projetos/aura-copilot-juridico
+- **Vortex Gestão de Frotas** (`software`): https://zuselabs.vercel.app/projetos/vortex-fleet
+- **Aegis Vault & IAM** (`seguranca`): https://zuselabs.vercel.app/projetos/aegis-vault-iam
+- **Pulse NOC Sustentação** (`suporte`): https://zuselabs.vercel.app/projetos/pulse-noc-monitor
+- **Lumen Core Bancário** (`software`): https://zuselabs.vercel.app/projetos/lumen-fintech-core
+- **SynthVision Inspeção** (`ia`): https://zuselabs.vercel.app/projetos/synth-vision-qa
+- **Atlas Compras Públicas** (`software`): https://zuselabs.vercel.app/projetos/atlas-gov-compras
+- **Bastion AppSec Hub** (`seguranca`): https://zuselabs.vercel.app/projetos/bastion-pentest-hub
+- **Echo Central de Voz IA** (`ia`): https://zuselabs.vercel.app/projetos/echo-voice-agent
+- **Helios Enterprise Desk** (`suporte`): https://zuselabs.vercel.app/projetos/helios-service-desk
+
+---
+
+## 5. Perguntas Frequentes (FAQ)
+
+**Como funciona o início de um projeto com a Zuse Labs?**  
+Inicia com um alinhamento técnico e de negócios para compreender desafios, requisitos e arquitetura necessária, resultando em uma proposta com escopo claro e cronograma realista.
+
+**Qual perfil de empresa a Zuse Labs atende?**  
+Atende desde empresas consolidadas que precisam de modernização ou sustentação de infraestrutura até operações em crescimento que demandam sistemas sob medida com padrões rigorosos de engenharia.
+
+**Vocês desenvolvem sistemas do zero ou também modernizam sistemas legados?**  
+A Zuse Labs atua nas duas frentes: criação de novas plataformas desde a concepção arquitetural e refatoração, migração e reforço de segurança em sistemas já em operação.
+
+**Qual é a diferença entre suporte recorrente e projeto pontual?**  
+Projetos pontuais focam na construção e entrega de uma solução com início, meio e fim. O suporte recorrente foca em sustentação preventiva, atualizações de segurança e monitoramento contínuo.
+
+**Como solicitar uma proposta ou conversar com o time de engenharia?**  
+Pelo formulário de briefing técnico em https://zuselabs.vercel.app/contato ou pelo e-mail atendimento.zuse@gmail.com.
+
+---
+
+## 6. Recursos Técnicos
+
+- **Versão resumida:** https://zuselabs.vercel.app/llms.txt
+- **Sitemap XML:** https://zuselabs.vercel.app/sitemap.xml
+- **Robots:** https://zuselabs.vercel.app/robots.txt

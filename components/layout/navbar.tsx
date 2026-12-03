@@ -112,7 +112,10 @@ export function Navbar() {
             </div>
 
             {/* Links Centrais com Dropdowns */}
-            <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-6 md:flex lg:gap-8">
+            <nav
+              aria-label="Navegação principal"
+              className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-6 md:flex lg:gap-8"
+            >
               {navItems.map((item) => (
                 <NavLink key={item.href} item={item} onNavigate={handleNavClick} />
               ))}

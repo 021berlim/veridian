@@ -1,17 +1,23 @@
 import { Suspense } from "react"
-import type { Metadata } from "next"
 import { ContactOnboarding } from "@/components/contact/contact-onboarding"
+import { JsonLd } from "@/components/seo/json-ld"
+import { getContatoStructuredData, getPageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: "Iniciar Projeto | Zuse Labs",
-  description:
-    "Preencha o briefing técnico em 4 etapas para iniciar o diagnóstico da sua operação com a engenharia da Zuse Labs.",
-}
+export const metadata = getPageMetadata("contato")
 
 export default function ContatoPage() {
   return (
-    <Suspense fallback={<div className="min-h-[100dvh] bg-[#0b0b0d]" />}>
-      <ContactOnboarding />
-    </Suspense>
+    <>
+      <JsonLd data={getContatoStructuredData()} />
+      <Suspense
+        fallback={
+          <main className="min-h-[100dvh] bg-[#0b0b0d] text-white">
+            <h1 className="sr-only">Iniciar Projeto — Diagnóstico Técnico | Zuse Labs</h1>
+          </main>
+        }
+      >
+        <ContactOnboarding />
+      </Suspense>
+    </>
   )
 }

@@ -162,7 +162,7 @@ export const projects: readonly Project[] = [
     editorial: {
       summary: [
         "Projetada e desenvolvida pela Zuse Labs para a corretora Fernanda Talavera, a plataforma traduz a elegância da arquitetura contemporânea para o ambiente digital. Cada seção foi pensada para valorizar os empreendimentos sem ruído visual, conduzindo visitantes qualificados diretamente ao atendimento consultivo.",
-        "Com arquitetura moderna em Next.js e otimização rigorosa de assets, a experiência entrega fluidez cinematográfica tanto em telas desktop quanto em smartphones — elevando a taxa de engajamento e a percepção de exclusividade da marca.",
+        "Com arquitetura moderna em Next.js e otimização rigorosa de assets, a experiência entrega navegação fluida e responsiva tanto em telas desktop quanto em smartphones — elevando a taxa de engajamento e a percepção de exclusividade da marca.",
       ],
       stats: [
         { value: "< 0.6s", label: "First Contentful Paint", description: "Carregamento imediato com assets otimizados na edge." },

@@ -1,6 +1,8 @@
 "use client"
 
 import Link from "next/link"
+import { Mail } from "lucide-react"
+import { FaInstagram, FaLinkedinIn } from "react-icons/fa6"
 import { Container } from "@/components/layout/container"
 import { Logo } from "@/components/layout/logo"
 import { siteConfig } from "@/data/site"
@@ -30,24 +32,63 @@ const footerSections = [
   {
     title: "Presença",
     links: [
-      { label: "LinkedIn", href: "https://www.linkedin.com/company/zuse-labs" },
-      { label: "GitHub", href: "https://github.com/zuselabs" },
+      { label: "Instagram", href: "https://www.instagram.com/getzuse/" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/company/zuselabs/" },
       { label: "Contato", href: "/contato" },
     ],
   },
 ] as const
 
 export function Footer() {
+  const currentYear = new Date().getFullYear()
+
   return (
     <footer className="zuse-m-footer bg-[#0b0b0d] py-16 text-white sm:py-20">
       <Container>
-        <div className="zuse-m-footer-grid grid gap-12 border-b border-[#2b2d31] pb-16 lg:grid-cols-12 lg:gap-16">
-          {/* Coluna Principal da Marca */}
+        {/* Barra Superior da Marca + Ícones de Contato */}
+        <div className="flex flex-col gap-6 border-b border-[#2b2d31] pb-10 sm:flex-row sm:items-center sm:justify-between">
+          <Link href="/" className="inline-block transition-opacity hover:opacity-80">
+            <Logo size="lg" />
+          </Link>
+
+          <div className="flex items-center gap-5">
+            <a
+              href="https://www.instagram.com/getzuse/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram da Zuse Labs"
+              title="Instagram"
+              className="text-[#8a8f98] transition-colors hover:text-white"
+            >
+              <FaInstagram className="h-5 w-5" />
+            </a>
+
+            <a
+              href="https://www.linkedin.com/company/zuselabs/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn da Zuse Labs"
+              title="LinkedIn"
+              className="text-[#8a8f98] transition-colors hover:text-white"
+            >
+              <FaLinkedinIn className="h-5 w-5" />
+            </a>
+
+            <a
+              href={`mailto:${siteConfig.contact.email}`}
+              aria-label={`Enviar e-mail para ${siteConfig.contact.email}`}
+              title={siteConfig.contact.email}
+              className="text-[#8a8f98] transition-colors hover:text-white"
+            >
+              <Mail className="h-5 w-5" />
+            </a>
+          </div>
+        </div>
+
+        <div className="zuse-m-footer-grid grid gap-12 border-b border-[#2b2d31] py-12 lg:grid-cols-12 lg:gap-16 lg:py-14">
+          {/* Descrição da Marca */}
           <div className="lg:col-span-5">
-            <Link href="/" className="inline-block transition-opacity hover:opacity-80">
-              <Logo size="lg" />
-            </Link>
-            <p className="zuse-m-footer-desc mt-6 max-w-sm text-sm font-normal leading-relaxed text-[#8a8f98]">
+            <p className="zuse-m-footer-desc max-w-sm text-sm font-normal leading-relaxed text-[#8a8f98]">
               {siteConfig.description}
             </p>
           </div>
@@ -99,12 +140,9 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Linha Inferior com Copyright Limpo */}
-        <div className="zuse-m-footer-bottom flex flex-col items-start justify-between gap-4 pt-8 text-xs font-mono text-[#8a8f98] sm:flex-row sm:items-center">
-          <p>© 2026 Zuse Labs. Todos os direitos reservados.</p>
-          <p className="text-[10px] uppercase tracking-wider text-[#4b5563]">
-            Engenharia de software com precisão cinematográfica
-          </p>
+        {/* Linha Inferior com Copyright Centralizado e Ano Dinâmico */}
+        <div className="zuse-m-footer-bottom flex items-center justify-center pt-8 text-center text-xs font-mono text-[#8a8f98]">
+          <p>© {currentYear} Zuse Labs. Todos os direitos reservados.</p>
         </div>
       </Container>
     </footer>
