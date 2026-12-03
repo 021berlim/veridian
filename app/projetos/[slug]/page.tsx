@@ -41,14 +41,16 @@ export default async function ProjectPage({ params }: PageProps) {
 
       <main className="pt-28 pb-16">
         <Container>
-          {/* Cabeçalho com botão Voltar aos Projetos no lado esquerdo (sem o texto 'CASE STUDY') */}
-          <CaseHeader />
+          <div className="mx-auto max-w-4xl">
+            {/* Cabeçalho com botão Voltar aos Projetos alinhado à coluna da newsletter */}
+            <CaseHeader />
 
-          {/* Artigo Editorial com Mesclagem de Texto + Figuras de Jornal + Galeria Ilimitada */}
-          <CaseArticle project={project} />
+            {/* Artigo em formato Newsletter: leitura primeiro, figuras alinhadas, galeria e vídeo abaixo */}
+            <CaseArticle project={project} />
 
-          {/* Navegação circular para o próximo case */}
-          <CaseNext nextProject={nextProject} />
+            {/* Navegação circular para o próximo case */}
+            <CaseNext nextProject={nextProject} />
+          </div>
         </Container>
       </main>
 

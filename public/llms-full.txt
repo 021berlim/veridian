@@ -60,6 +60,7 @@ A Zuse Labs conduz projetos em quatro etapas estruturadas:
 
 ### Cases em produção com estudo editorial detalhado
 - **Fernanda Talavera** (`software`): https://zuselabs.vercel.app/projetos/fernanda-talavera — Plataforma digital e vitrine imobiliária de alto padrão com foco em conversão consultiva.
+- **C.H.A.V.E.** (`software`): https://zuselabs.vercel.app/projetos/chave-crm — Central Híbrida de Atendimento, Vendas e Estratégia: CRM desktop nativo (Electron + SQLite) com WhatsApp integrado, funil Kanban, base RAG e motor multi-provedor de IA.
 - **ERP multiusuário** (`software`): https://zuselabs.vercel.app/projetos/erp-multiusuario — Aplicativo desktop multiplataforma com emissão de NF-e integrada à SEFAZ e central de chamados.
 - **e-PPGFIL** (`software`): https://zuselabs.vercel.app/projetos/e-ppgfil — Gestão eletrônica de protocolos, trâmites e defesas acadêmicas para pós-graduação.
 - **Fila CadÚnico** (`software`): https://zuselabs.vercel.app/projetos/fila-cadunico — Aplicativo Android de fila de atendimento e triagem social para gestão municipal.

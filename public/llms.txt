@@ -26,6 +26,7 @@
 - [Página inicial](https://zuselabs.vercel.app/): visão geral, serviços, método de engenharia, projetos e perguntas frequentes.
 - [Iniciar projeto / Contato](https://zuselabs.vercel.app/contato): briefing técnico guiado em 4 etapas para diagnóstico de operação.
 - [Case — Fernanda Talavera](https://zuselabs.vercel.app/projetos/fernanda-talavera): vitrine imobiliária de alto padrão em Next.js.
+- [Case — C.H.A.V.E.](https://zuselabs.vercel.app/projetos/chave-crm): CRM desktop nativo com WhatsApp integrado, funil Kanban, base RAG e motor multi-provedor de IA.
 - [Case — ERP multiusuário](https://zuselabs.vercel.app/projetos/erp-multiusuario): aplicativo desktop multiplataforma com emissão fiscal SEFAZ e central de chamados.
 - [Case — e-PPGFIL](https://zuselabs.vercel.app/projetos/e-ppgfil): gestão eletrônica de protocolos, trâmites e defesas acadêmicas.
 - [Case — Fila CadÚnico](https://zuselabs.vercel.app/projetos/fila-cadunico): aplicativo Android de fila de atendimento e triagem social.

@@ -161,20 +161,14 @@ export const projects: readonly Project[] = [
     ],
     editorial: {
       summary: [
-        "Projetada e desenvolvida pela Zuse Labs para a corretora Fernanda Talavera, a plataforma traduz a elegância da arquitetura contemporânea para o ambiente digital. Cada seção foi pensada para valorizar os empreendimentos sem ruído visual, conduzindo visitantes qualificados diretamente ao atendimento consultivo.",
-        "Com arquitetura moderna em Next.js e otimização rigorosa de assets, a experiência entrega navegação fluida e responsiva tanto em telas desktop quanto em smartphones — elevando a taxa de engajamento e a percepção de exclusividade da marca.",
-      ],
-      stats: [
-        { value: "< 0.6s", label: "First Contentful Paint", description: "Carregamento imediato com assets otimizados na edge." },
-        { value: "100%", label: "Responsivo Mobile", description: "Enquadramento editorial calibrado para iOS e Android." },
-        { value: "Alto Padrão", label: "Direção de Arte", description: "Tipografia arquitetural e foco absoluto nos imóveis." },
+        "No mercado imobiliário de alto padrão, portais genéricos cheios de anúncios concorrentes diluem a autoridade do corretor e transformam uma compra consultiva em disputa de preço. Este projeto nasceu para criar uma vitrine proprietária para a corretora Fernanda Talavera, conduzindo visitantes vindos do Instagram e de indicações diretamente para o atendimento consultivo, sem ruído visual.",
+        "Toda a experiência foi desenhada para carregar abaixo de 0,6 segundo mesmo em conexões móveis, garantindo navegação fluida tanto em desktop quanto em smartphones — onde chega a maior parte dos leads qualificados. O ganho prático está na retenção do visitante nos empreendimentos selecionados e no encurtamento do caminho até o primeiro contato.",
       ],
       sections: [
         {
-          kicker: "01 // POSICIONAMENTO E ESTÉTICA",
-          title: "Curadoria Digital à Altura do Mercado Imobiliário de Luxo",
+          title: "Curadoria digital no lugar de portais sobrecarregados",
           paragraphs: [
-            "O mercado imobiliário de alto padrão exige uma experiência digital que transmita confiança e critério desde o primeiro segundo. Em vez de listas sobrecarregadas de filtros, desenhamos uma vitrine limpa, com tipografia expressiva e amplo respiro visual.",
+            "Em vez de listar imóveis em grades poluídas de filtros, estruturamos uma vitrine editorial limpa que apresenta cada empreendimento com contexto, diferenciais construtivos e leitura confortável. Isso elimina a dispersão do comprador e reforça a percepção de critério antes mesmo da primeira conversa.",
           ],
           figure: {
             type: "image",
@@ -183,15 +177,126 @@ export const projects: readonly Project[] = [
           },
         },
         {
-          kicker: "02 // CONVERSÃO EM MOBILE",
-          title: "Do Primeiro Olhar ao Contato Direto",
+          title: "Jornada mobile orientada à conversão consultiva",
           paragraphs: [
-            "Como grande parte do tráfego qualificado chega via Instagram e indicações no celular, toda a jornada mobile foi desenhada para facilitar a navegação pelos imóveis e o acionamento imediato do atendimento consultivo.",
+            "Como o tráfego principal chega pelo celular, cada dobra foi calibrada para tela vertical — permitindo explorar plantas, diferenciais e iniciar o contato direto sem formulários longos ou barreiras de navegação.",
           ],
           figure: {
             type: "image",
             src: "/projects/fernanda-talavera/mobile-hero.webp",
             title: "Visualização Mobile Calibrada",
+          },
+        },
+      ],
+    },
+  },
+  {
+    slug: "chave-crm",
+    name: "C.H.A.V.E.",
+    category: "software",
+    tagline:
+      "Central Híbrida de Atendimento, Vendas e Estratégia — CRM desktop nativo com WhatsApp integrado, IA multi-provedor e base RAG.",
+    context:
+      "Operações comerciais imobiliárias de alto volume enfrentam fragmentação entre conversas no WhatsApp, planilhas de leads, tabelas de empreendimentos e follow-ups manuais. O C.H.A.V.E. foi projetado como uma estação desktop completa, rápida e local-first para unificar toda a jornada de atendimento e fechamento.",
+    challenge:
+      "Integrar mensageria em tempo real (WhatsApp), transcrição de áudios, leitura OCR de fichas/prints, qualificação assistida por inteligência artificial e consulta instantânea a centenas de plantas e tabelas sem depender de nuvens lentas ou assinaturas engessadas.",
+    solution:
+      "Arquitetura desktop nativa em Electron, React 19, TypeScript e SQLite local, combinando integração direta ao WhatsApp (Baileys), funil Kanban em 6 estágios, hub visual de empreendimentos com cálculo de distância, cofre de conhecimento RAG com 1.500+ arquivos e motor de rodízio automático entre provedores de IA (Gemini, Groq, OpenRouter, Mistral e outros).",
+    result:
+      "Atendimento centralizado com resposta assistida por IA, rastreabilidade completa do funil comercial, consulta imediata de empreendimentos e operação contínua com armazenamento local seguro.",
+    stack: [
+      "Electron",
+      "React 19",
+      "TypeScript",
+      "SQLite",
+      "Tailwind CSS",
+      "Gemini / LLMs",
+      "WhatsApp (Baileys)",
+    ],
+    defaultDevice: "laptop",
+    gridSpan: "wide",
+    year: "2026",
+    screens: {
+      laptop: {
+        type: "image",
+        src: "/projects/chave/02-imoveis.webp",
+      },
+    },
+    media: [
+      {
+        type: "image",
+        src: "/projects/chave/02-imoveis.webp",
+        title: "01 · Hub de Empreendimentos com Busca e Filtros",
+      },
+      {
+        type: "video",
+        src: "/projects/chave/walkthrough.webm",
+        poster: "/projects/chave/02-imoveis.webp",
+        title: "Navegação Completa do C.H.A.V.E. (Vídeo)",
+      },
+      {
+        type: "image",
+        src: "/projects/chave/01-funil.webp",
+        title: "02 · Funil Kanban de Atendimento e Vendas",
+      },
+      {
+        type: "image",
+        src: "/projects/chave/04-conversas.webp",
+        title: "03 · Central de Conversas WhatsApp + Ficha CRM",
+      },
+      {
+        type: "image",
+        src: "/projects/chave/06-conhecimento.webp",
+        title: "04 · Base de Conhecimento RAG (1.584 itens)",
+      },
+      {
+        type: "image",
+        src: "/projects/chave/07-configuracoes-ia.webp",
+        title: "05 · Rodízio Multi-Provedor de IA e OCR Local",
+      },
+      {
+        type: "image",
+        src: "/projects/chave/05-agenda.webp",
+        title: "06 · Agenda Integrada de Visitas e Retornos",
+      },
+    ],
+    editorial: {
+      summary: [
+        "Equipes comerciais que vendem pelo WhatsApp costumam perder negócios por um motivo simples: conversas espalhadas no celular, leads esquecidos em planilhas, tabelas de preço desatualizadas e demora para responder perguntas técnicas. O C.H.A.V.E. (Central Híbrida de Atendimento, Vendas e Estratégia) foi desenvolvido pela Zuse Labs para resolver essa fragmentação, concentrando atendimento, funil comercial, catálogo de empreendimentos, agenda e inteligência artificial em um único aplicativo desktop.",
+        "Por operar em arquitetura local-first com armazenamento na própria máquina, a equipe não sofre com lentidão de sistemas em nuvem nem com perda de histórico. Hoje a base reúne 18 empreendimentos estruturados e mais de 1.584 arquivos indexados — entre plantas, tabelas, memoriais e regras de financiamento — consultados em segundos tanto pelo corretor quanto pela assistente de IA.",
+      ],
+      sections: [
+        {
+          title: "Catálogo visual para responder o cliente na hora",
+          paragraphs: [
+            "Em vez de procurar PDFs em pastas ou grupos de WhatsApp enquanto o cliente espera, o módulo de Imóveis centraliza todos os empreendimentos com busca por bairro, cálculo de distância, faixa de financiamento e disponibilidade. O ganho direto é velocidade no atendimento: em poucos cliques o operador localiza a unidade ideal e envia informações precisas.",
+          ],
+          figure: {
+            type: "image",
+            src: "/projects/chave/02-imoveis.webp",
+            title: "Hub de Empreendimentos com busca por localização e filtros",
+          },
+        },
+        {
+          title: "Funil comercial conectado às conversas sem retrabalho",
+          paragraphs: [
+            "Cada contato do WhatsApp entra automaticamente em um funil Kanban de 6 estágios — do primeiro contato à documentação, visita agendada, proposta e fechamento — com ficha lateral de renda, FGTS, empreendimento de interesse e anotações. A assistente de IA conduz a triagem inicial, transcreve áudios recebidos e sinaliza exatamente quando o atendimento precisa de intervenção humana, evitando que leads quentes esfriem na fila.",
+          ],
+          figure: {
+            type: "image",
+            src: "/projects/chave/01-funil.webp",
+            title: "Funil Kanban em 6 estágios integrado ao WhatsApp",
+          },
+        },
+        {
+          title: "Respostas confiáveis e operação contínua sem quedas de IA",
+          paragraphs: [
+            "Para que a automação realmente ajude a vender sem inventar informações, a assistente responde consultando diretamente a base interna de 1.584 documentos e regras comerciais. Além disso, o sistema conta com rodízio automático entre 8 provedores de inteligência artificial e leitura OCR local para importar leads a partir de fotos e prints — eliminando travamentos por limite de API e reduzindo o trabalho manual de cadastro.",
+          ],
+          figure: {
+            type: "image",
+            src: "/projects/chave/07-configuracoes-ia.webp",
+            title: "Painel de continuidade com rodízio entre 8 provedores de IA e OCR local",
           },
         },
       ],
@@ -253,14 +358,8 @@ export const projects: readonly Project[] = [
     ],
     editorial: {
       summary: [
-        "Desenvolvido sob medida para uma holding corporativa com 12 filiais industriais e logísticas no sul do país, o ERP Multiusuário substituiu um mosaico caótico de sistemas legados em Delphi e planilhas descentralizadas. A nova infraestrutura unifica o ciclo fiscal completo, estoque dinâmico e suporte técnico interno em uma plataforma com disponibilidade ininterrupta.",
-        "A aplicação opera nativamente em desktop via Electron com motor em Node.js e banco de dados PostgreSQL replicado, oferecendo tolerância ativa a quedas temporárias de conectividade nas unidades remotas através de uma fila local de mensageria com sincronização transacional atômica.",
-      ],
-      stats: [
-        { value: "420ms", label: "Tempo Médio SEFAZ", description: "Autorização de notas fiscais em lote com validação assíncrona." },
-        { value: "12", label: "Filiais Conectadas", description: "Sincronização bidirecional de inventário em tempo real." },
-        { value: "99.4%", label: "SLA Operacional", description: "Disponibilidade com fallback local tolerante a falhas de rede." },
-        { value: "1.482", label: "NF-e Emitidas/Dia", description: "Volume médio processado com auditoria fiscal completa." },
+        "Desenvolvido sob medida para uma holding corporativa com 12 filiais industriais e logísticas, o ERP Multiusuário substituiu um mosaico de sistemas legados e planilhas descentralizadas. A nova plataforma unificou o ciclo fiscal completo, o estoque compartilhado e o suporte técnico interno em uma operação com 99,4% de disponibilidade.",
+        "Mesmo diante de oscilações de internet nas unidades remotas, o sistema mantém a emissão de em média 1.482 NF-e por dia com tempo médio de autorização de 420 ms junto à SEFAZ, eliminando travamentos de caixa e sincronizando o inventário entre todas as 12 filiais em tempo real.",
       ],
       sections: [
         {
@@ -342,14 +441,8 @@ export const projects: readonly Project[] = [
     ],
     editorial: {
       summary: [
-        "Desenvolvido para atender um dos maiores programas de pós-graduação em Filosofia do país, o e-PPGFIL transformou processos acadêmicos burocráticos e dependentes de formulários em papel em um ecossistema digital 100% auditável.",
-        "A plataforma gerencia desde a qualificação de dissertações e teses até a convocação de bancas avaliadoras com pareceristas externos, incluindo cálculo automático de prazos regimentais e assinaturas digitais com hash imutável.",
-      ],
-      stats: [
-        { value: "-70%", label: "Redução de Prazos", description: "Tempo entre requerimento inicial e homologação da banca." },
-        { value: "100%", label: "Digital e Sem Papel", description: "Zero tramitação física de atas, pareceres e certificados." },
-        { value: "0", label: "Extravios Regimentais", description: "Notificações automáticas por e-mail e alerta de prazos." },
-        { value: "+400", label: "Protocolos Auditados", description: "Histórico completo com trilha forense por processo." },
+        "Desenvolvido para um programa de pós-graduação stricto sensu, o e-PPGFIL substituiu formulários físicos e processos em papel por um fluxo digital 100% auditável — já superando 400 protocolos acompanhados com zero extravios regimentais.",
+        "Ao automatizar o controle de prazos, a convocação de bancas externas e as assinaturas digitais, o sistema reduziu em 70% o tempo entre o requerimento inicial e a homologação das defesas, eliminando completamente o uso de papel em atas, pareceres e certificados.",
       ],
       sections: [
         {
@@ -414,14 +507,8 @@ export const projects: readonly Project[] = [
     ],
     editorial: {
       summary: [
-        "Criado para modernizar o atendimento das unidades do CRAS em uma gestão municipal, o Fila CadÚnico organiza a fila presencial de famílias em vulnerabilidade social, garantindo atendimento prioritário humanizado e controle estatístico de capacidade por assistente social.",
-        "O sistema funciona em totens de atendimento e smartphones de baixo custo distribuídos nas salas de espera, emitindo senhas digitais com chamadas por síntese de voz (TTS) e exibição síncrona em telões de monitoramento.",
-      ],
-      stats: [
-        { value: "-45%", label: "Tempo Percebido de Espera", description: "Estimativa clara de tempo e triagem rápida de prioridades." },
-        { value: "3.200+", label: "Atendimentos/Mês", description: "Fluxo médio organizado nas unidades municipais do CRAS." },
-        { value: "100%", label: "Acessibilidade Sonora", description: "Chamada por voz para idosos e pessoas com deficiência visual." },
-        { value: "0", label: "Filas na Calçada", description: "Distribuição inteligente de senhas com teto de capacidade." },
+        "Criado para modernizar o atendimento presencial das unidades municipais do CRAS, o Fila CadÚnico organiza mais de 3.200 atendimentos mensais, eliminando filas na calçada e garantindo triagem prioritária humanizada com controle real da capacidade diária de cada unidade.",
+        "Operando em totens e smartphones acessíveis, o aplicativo emite senhas digitais com estimativa transparente e 100% de acessibilidade sonora via chamada por voz para idosos e pessoas com deficiência visual — reduzindo em 45% o tempo percebido de espera.",
       ],
       sections: [
         {
@@ -494,14 +581,8 @@ export const projects: readonly Project[] = [
     ],
     editorial: {
       summary: [
-        "A Cortana é um agente autônomo de inteligência artificial voltado para análise regulatória, auditoria de normas técnicas e compilação de inteligência de mercado para setores industriais de alta complexidade.",
-        "Diferente de assistentes generativos convencionais propensos a alucinações, a Cortana implementa uma arquitetura de pesquisa em árvore com busca vetorial híbrida e verificação cruzada de fontes primárias, gerando relatórios com índice de confiança auditável.",
-      ],
-      stats: [
-        { value: "10x", label: "Aceleração de Pesquisa", description: "Compilação de dossiês analíticos em minutos em vez de dias." },
-        { value: "100%", label: "Citação Rastreável", description: "Cada parágrafo gerado possui link auditado para a fonte original." },
-        { value: "0", label: "Alucinações Críticas", description: "Pós-processador com checagem de fatos por múltiplos modelos." },
-        { value: "50k+", label: "Vetores Indexados", description: "Base de conhecimento em Qdrant com busca semântica contínua." },
+        "A Cortana é um agente autônomo de inteligência artificial desenvolvido para acelerar em 10x a análise regulatória, a auditoria de normas técnicas e a compilação de dossiês de mercado que antes levavam dias de pesquisa manual.",
+        "Diferente de chatbots comuns, ela consulta mais de 50 mil vetores indexados com busca híbrida e verificação cruzada entre múltiplos modelos, entregando 100% de citação rastreável em cada parágrafo e eliminando alucinações críticas em pareceres técnicos.",
       ],
       sections: [
         {
