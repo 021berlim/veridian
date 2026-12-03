@@ -35,11 +35,7 @@ export function ContactSection() {
         <div className="zuse-m-contact-grid grid items-start gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
           {/* Coluna Esquerda — Chamada Editorial */}
           <div className="lg:col-span-7">
-            <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#c72c3b]">
-              DIAGNÓSTICO TÉCNICO
-            </span>
-
-            <h2 className="zuse-m-contact-h2 mt-4 font-sans text-3xl font-light leading-[1.1] tracking-[-0.03em] text-white sm:text-5xl md:text-6xl">
+            <h2 className="zuse-m-contact-h2 font-sans text-3xl font-light leading-[1.1] tracking-[-0.03em] text-white sm:text-5xl md:text-6xl">
               {landingContent.contact.title}
             </h2>
 
