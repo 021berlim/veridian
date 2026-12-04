@@ -167,7 +167,8 @@ function getProjectOgImage(project: Project): string {
 export function getProjectMetadata(project: Project): Metadata {
   const baseUrl = getSiteUrl()
   const canonical = `${baseUrl}/projetos/${project.slug}`
-  const title = `${project.name} | ${siteConfig.name}`
+  const shortName = project.name.split("|")[0].trim()
+  const title = `${shortName} | ${siteConfig.name}`
   const description = project.tagline
   const ogImageUrl = getProjectOgImage(project)
 
