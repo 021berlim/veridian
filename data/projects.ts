@@ -533,49 +533,59 @@ export const projects: readonly Project[] = [
     screens: {
       laptop: {
         type: "image",
-        src: "/projects/e-ppgfil/01-portal-home.webp",
+        src: "/projects/e-ppgfil/07-admin-dashboard.webp",
       },
       phone: {
         type: "image",
-        src: "/projects/e-ppgfil/02-nova-solicitacao.webp",
+        src: "/projects/e-ppgfil/01-portal-home.webp",
       },
     },
     media: [
       {
         type: "image",
-        src: "/projects/e-ppgfil/01-portal-home.webp",
-        title: "01 · Portal Oficial de Solicitações do PPGFIL/UERJ",
+        src: "/projects/e-ppgfil/07-admin-dashboard.webp",
+        title: "01 · Painel Administrativo da Secretaria (Indicadores & Status)",
       },
       {
         type: "video",
         src: "/projects/e-ppgfil/presentation.mp4",
-        poster: "/projects/e-ppgfil/01-portal-home.webp",
-        title: "Navegação Completa do e-PPGFIL em Produção (Vídeo)",
+        poster: "/projects/e-ppgfil/07-admin-dashboard.webp",
+        title: "Apresentação do e-PPGFIL | UERJ (Vídeo)",
+      },
+      {
+        type: "image",
+        src: "/projects/e-ppgfil/08-admin-kanban.webp",
+        title: "02 · Esteira Kanban de Tramitação de Protocolos",
+      },
+      {
+        type: "image",
+        src: "/projects/e-ppgfil/01-portal-home.webp",
+        title: "03 · Portal Oficial de Solicitações do PPGFIL/UERJ",
       },
       {
         type: "image",
         src: "/projects/e-ppgfil/02-nova-solicitacao.webp",
-        title: "02 · Abertura de Protocolo sem Cadastro com Checklist Documental",
+        title: "04 · Abertura de Protocolo sem Cadastro com Checklist Documental",
       },
       {
         type: "image",
         src: "/projects/e-ppgfil/03-consulta-protocolo.webp",
-        title: "03 · Consulta Pública de Andamento por CPF e Protocolo",
+        title: "05 · Consulta Pública de Andamento por CPF e Protocolo",
       },
       {
         type: "image",
         src: "/projects/e-ppgfil/04-formularios-oficiais.webp",
-        title: "04 · Catálogo Oficial dos 15 Formulários do Programa",
+        title: "06 · Catálogo Oficial dos 15 Formulários do Programa",
       },
       {
         type: "image",
         src: "/projects/e-ppgfil/05-faq-regimentos.webp",
-        title: "05 · Base de Dúvidas Frequentes e Regras Regimentais",
+        title: "07 · Base de Dúvidas Frequentes e Regras Regimentais",
       },
       {
         type: "image",
         src: "/projects/e-ppgfil/06-acesso-secretaria.webp",
-        title: "06 · Acesso Restrito da Secretaria e Coordenação",
+        title: "08 · Acesso Restrito da Secretaria e Coordenação",
       },
     ],
     editorial: {
@@ -635,20 +645,30 @@ export const projects: readonly Project[] = [
     screens: {
       laptop: {
         type: "image",
-        src: "/projects/sr-ifch/01-acesso-portal.webp",
+        src: "/projects/sr-ifch/01-dashboard-calendario.webp",
       },
     },
     media: [
       {
         type: "image",
-        src: "/projects/sr-ifch/01-acesso-portal.webp",
-        title: "01 · Portal Autenticado SR-IFCH — Controle de Acesso Institucional",
+        src: "/projects/sr-ifch/01-dashboard-calendario.webp",
+        title: "01 · Dashboard e Calendário Mensal de Reservas de Auditórios",
       },
       {
         type: "video",
         src: "/projects/sr-ifch/presentation.mp4",
-        poster: "/projects/sr-ifch/01-acesso-portal.webp",
-        title: "Apresentação do Portal SR-IFCH em Produção (Vídeo)",
+        poster: "/projects/sr-ifch/01-dashboard-calendario.webp",
+        title: "Apresentação do SR-IFCH | UERJ (Vídeo)",
+      },
+      {
+        type: "image",
+        src: "/projects/sr-ifch/02-admin-usuarios-grupos.webp",
+        title: "02 · Painel Administrativo de Usuários, Grupos e Auditoria",
+      },
+      {
+        type: "image",
+        src: "/projects/sr-ifch/01-acesso-portal.webp",
+        title: "03 · Portal Autenticado SR-IFCH (Supabase Auth)",
       },
     ],
     editorial: {
@@ -666,8 +686,8 @@ export const projects: readonly Project[] = [
           ],
           figure: {
             type: "image",
-            src: "/projects/sr-ifch/01-acesso-portal.webp",
-            title: "Interface de acesso restrito do SR-IFCH com proteção de identidade via Supabase Auth",
+            src: "/projects/sr-ifch/01-dashboard-calendario.webp",
+            title: "Calendário mensal de reservas por auditório com verificação de disponibilidade em tempo real",
           },
         },
         {
@@ -902,44 +922,44 @@ export const projects: readonly Project[] = [
     screens: {
       laptop: {
         type: "image",
-        src: "/projects/poupabyte/01-entrada.webp",
+        src: "/projects/poupabyte/01-dashboard.webp",
       },
       phone: {
         type: "image",
-        src: "/projects/poupabyte/02-dashboard.webp",
+        src: "/projects/poupabyte/02-movimentacoes.webp",
       },
     },
     media: [
       {
         type: "image",
-        src: "/projects/poupabyte/01-entrada.webp",
-        title: "01 · Apresentação PoupaByte — Inteligência Financeira Multiplataforma",
+        src: "/projects/poupabyte/01-dashboard.webp",
+        title: "01 · Dashboard Principal — Saldo, Limites, Metas e Lançamentos",
       },
       {
         type: "video",
         src: "/projects/poupabyte/presentation.mp4",
-        poster: "/projects/poupabyte/01-entrada.webp",
-        title: "Navegação Completa do PoupaByte e Assistente P.E.N.N.Y. (Vídeo)",
+        poster: "/projects/poupabyte/01-dashboard.webp",
+        title: "Apresentação do PoupaByte e Assistente P.E.N.N.Y. (Vídeo)",
       },
       {
         type: "image",
-        src: "/projects/poupabyte/02-dashboard.webp",
-        title: "02 · Visão Geral Mensal e Saldo Disponível",
+        src: "/projects/poupabyte/02-movimentacoes.webp",
+        title: "02 · Gestão de Lançamentos e Importação de Extrato PDF",
       },
       {
         type: "image",
-        src: "/projects/poupabyte/03-movimentacoes.webp",
-        title: "03 · Gestão de Lançamentos e Importação de Extrato PDF",
+        src: "/projects/poupabyte/03-planejamento.webp",
+        title: "03 · Planejamento de Fluxo de Caixa e Limites",
       },
       {
         type: "image",
-        src: "/projects/poupabyte/04-planejamento.webp",
-        title: "04 · Planejamento de Fluxo de Caixa e Limites",
+        src: "/projects/poupabyte/04-metas.webp",
+        title: "04 · Objetivos Financeiros e Progresso de Metas",
       },
       {
         type: "image",
-        src: "/projects/poupabyte/05-metas-patrimonio.webp",
-        title: "05 · Objetivos Financeiros e Evolução Patrimonial",
+        src: "/projects/poupabyte/05-patrimonio.webp",
+        title: "05 · Acompanhamento de Patrimônio e Investimentos",
       },
       {
         type: "image",
@@ -962,8 +982,8 @@ export const projects: readonly Project[] = [
           ],
           figure: {
             type: "image",
-            src: "/projects/poupabyte/02-dashboard.webp",
-            title: "Dashboard mensal do PoupaByte com leitura rápida de saldo e atalhos para a IA Penny",
+            src: "/projects/poupabyte/01-dashboard.webp",
+            title: "Dashboard mensal do PoupaByte com saldo, alertas de limite, metas e lançamentos recentes",
           },
         },
         {
