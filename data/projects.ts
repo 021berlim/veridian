@@ -514,7 +514,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "e-ppgfil",
-    name: "e-PPGFIL · UERJ",
+    name: "e-PPGFIL | UERJ",
     category: "software",
     tagline:
       "Plataforma institucional de protocolos eletrônicos, formulários oficiais e gestão acadêmica para o Programa de Pós-Graduação em Filosofia da UERJ.",
@@ -616,7 +616,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "sr-ifch",
-    name: "SR-IFCH · UERJ",
+    name: "SR-IFCH | UERJ",
     category: "software",
     tagline:
       "Sistema institucional de reserva de auditórios, salas e espaços acadêmicos para o Instituto de Filosofia e Ciências Humanas (UERJ).",

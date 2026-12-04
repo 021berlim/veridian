@@ -258,7 +258,7 @@ export function CaseArticle({ project }: CaseArticleProps) {
                         handleOpenZoom(vid.src)
                       }}
                       aria-label="Expandir vídeo em tela cheia"
-                      className="absolute right-4 bottom-4 text-white/85 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] transition-transform duration-200 hover:scale-110 hover:text-white"
+                      className="absolute right-4 bottom-4 text-[#c72c3b] drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] transition-transform duration-200 hover:scale-110 hover:text-[#e03848]"
                     >
                       <Maximize2 className="h-5 w-5" />
                     </button>
