@@ -109,7 +109,7 @@ export const projects: readonly Project[] = [
       },
       {
         type: "video",
-        src: "/projects/fernanda-talavera/walkthrough.webm",
+        src: "/projects/fernanda-talavera/presentation.mp4",
         poster: "/projects/fernanda-talavera/section-01.webp",
         title: "Navegação Completa da Landing Page (Vídeo)",
       },
@@ -230,7 +230,7 @@ export const projects: readonly Project[] = [
       },
       {
         type: "video",
-        src: "/projects/chave/walkthrough.webm",
+        src: "/projects/chave/presentation.mp4",
         poster: "/projects/chave/02-imoveis.webp",
         title: "Navegação Completa do C.H.A.V.E. (Vídeo)",
       },
@@ -303,670 +303,682 @@ export const projects: readonly Project[] = [
     },
   },
   {
-    slug: "erp-multiusuario",
-    name: "ERP multiusuário",
+    slug: "maricafc-ecommerce",
+    name: "Maricá FC Store",
     category: "software",
-    tagline: "Aplicativo desktop multiplataforma com emissão de notas fiscais e central de chamados.",
+    tagline:
+      "E-commerce oficial do Maricá Futebol Clube com arquitetura de varejo esportivo profissional, vitrine por jogador e camada de dados desacoplada.",
     context:
-      "Operação corporativa com 12 filiais distribuídas necessitando de controle unificado de faturamento, estoque compartilhado e abertura de chamados técnicos internos.",
+      "Clubes de futebol profissionais e marcas esportivas regionais frequentemente perdem receita de licenciamento ao depender de marketplaces genéricos ou lojas lentas sem identidade institucional. O Maricá FC Store foi projetado pela Zuse Labs seguindo o padrão arquitetural das grandes lojas oficiais de clubes do país.",
     challenge:
-      "Substituir sistemas legados instáveis e planilhas desconexas por uma aplicação segura, rápida e tolerante a oscilações de rede nas filiais.",
+      "Entregar uma experiência de compra de alta conversão — com identidade fiel em azul-marinho, grená e dourado, navegação por mega menu, filtros de tamanho/cor, descontos no PIX e seção 'Compre por Jogador' — mantendo uma base técnica pronta para migrar de catálogo estático para banco de dados relacional sem reescrever a interface.",
     solution:
-      "Desenvolvimento em arquitetura modular com sincronização de dados em background, mensageria transacional, integração direta à SEFAZ para NF-e em lote e painel com SLA em tempo real.",
+      "Aplicação em Next.js, React e TypeScript estruturada sobre o padrão StoreRepository desacoplado (comutação imediata entre JSON local e PostgreSQL via variável DATA_SOURCE), prateleiras dinâmicas (Mais Vendidos, Lançamentos, Para Você), banners agendados por posicionamento, páginas de elenco (/elenco/[slug]) e checkout preparado para regras de frete grátis e desconto PIX.",
     result:
-      "Tempo médio de autorização de notas reduzido para menos de 500ms e centralização integral das filiais em uma base única auditável.",
-    stack: ["TypeScript", "Electron", "Node.js", "PostgreSQL", "Tailwind CSS"],
+      "Loja oficial rápida, responsiva em desktop e mobile, com autonomia total para campanhas sazonais de uniformes e zero acoplamento entre camada de apresentação e motor de persistência.",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
     defaultDevice: "laptop",
     gridSpan: "wide",
-    year: "2025",
+    year: "2026",
     screens: {
       laptop: {
         type: "image",
-        src: "/projects/erp-multiusuario/screen-laptop.png",
+        src: "/projects/maricafc-ecommerce/01-home-hero.webp",
       },
       phone: {
         type: "image",
-        src: "/projects/erp-multiusuario/screen-phone.png",
+        src: "/projects/maricafc-ecommerce/06-mobile-home.webp",
       },
     },
     media: [
       {
         type: "image",
-        src: "/projects/erp-multiusuario/screen-laptop.png",
-        title: "Painel Fiscal SEFAZ e SLAs em tempo real",
+        src: "/projects/maricafc-ecommerce/01-home-hero.webp",
+        title: "01 · Hero Oficial — Coleção Manto Titular 26/27",
+      },
+      {
+        type: "video",
+        src: "/projects/maricafc-ecommerce/presentation.mp4",
+        poster: "/projects/maricafc-ecommerce/01-home-hero.webp",
+        title: "Navegação Real da Loja Oficial Maricá FC (Vídeo)",
       },
       {
         type: "image",
-        src: "/projects/erp-multiusuario/screen-phone.png",
-        title: "Versão Mobile para Gestores de Filial",
+        src: "/projects/maricafc-ecommerce/02-vitrine-lancamentos.webp",
+        title: "02 · Prateleiras Dinâmicas e Lançamentos",
       },
       {
         type: "image",
-        src: "/projects/e-ppgfil/screen-laptop.png",
-        title: "Módulo de Gestão de Pedidos e Faturamento Central",
+        src: "/projects/maricafc-ecommerce/03-compre-por-jogador.webp",
+        title: "03 · Experiência Compre por Jogador & Elenco",
       },
       {
         type: "image",
-        src: "/projects/cortana/screen-laptop.png",
-        title: "Auditoria Contábil e Telemetria em Lote",
+        src: "/projects/maricafc-ecommerce/04-categoria-uniformes.webp",
+        title: "04 · Catálogo de Uniformes de Jogo com Filtros",
       },
       {
         type: "image",
-        src: "/projects/cortana/screen-phone.png",
-        title: "App de Notificações Críticas em Campo",
+        src: "/projects/maricafc-ecommerce/05-produto-detalhe.webp",
+        title: "05 · Página de Produto com Grade, PIX e Parcelamento",
+      },
+      {
+        type: "image",
+        src: "/projects/maricafc-ecommerce/06-mobile-home.webp",
+        title: "06 · Versão Mobile Otimizada para Torcedores",
       },
     ],
     editorial: {
       summary: [
-        "Desenvolvido sob medida para uma holding corporativa com 12 filiais industriais e logísticas, o ERP Multiusuário substituiu um mosaico de sistemas legados e planilhas descentralizadas. A nova plataforma unificou o ciclo fiscal completo, o estoque compartilhado e o suporte técnico interno em uma operação com 99,4% de disponibilidade.",
-        "Mesmo diante de oscilações de internet nas unidades remotas, o sistema mantém a emissão de em média 1.482 NF-e por dia com tempo médio de autorização de 420 ms junto à SEFAZ, eliminando travamentos de caixa e sincronizando o inventário entre todas as 12 filiais em tempo real.",
+        "Desenvolvido para o Maricá Futebol Clube e desenhado para o mercado de varejo esportivo e clubes profissionais, o Maricá FC Store transforma o relacionamento com a torcida em um canal próprio de receita recorrente. A plataforma reúne coleções oficiais de jogo, treino, viagem, linha torcedor e lançamentos sazonais com identidade proprietária e experiência comparável às maiores lojas oficiais da Série A.",
+        "Para o mercado, o sistema resolve duas dores crônicas de clubes em ascensão: a dependência de plataformas engessadas com taxas altas por pedido e a dificuldade técnica de evoluir o catálogo conforme o volume de vendas cresce. Toda a leitura de produtos, categorias, banners, elenco e prateleiras passa por uma interface StoreRepository unificada, pronta para plugar PostgreSQL/ERP sem alterar uma única linha de interface.",
       ],
       sections: [
         {
-          kicker: "01 // O CENÁRIO E A FRAGMENTAÇÃO",
-          title: "O Custo Operacional da Descentralização",
+          kicker: "01 // O QUE O SISTEMA FAZ",
+          title: "Vitrine oficial de clube com navegação por coleção e elenco",
           paragraphs: [
-            "Antes da intervenção da Zuse Labs, cada uma das 12 filiais operava com versões divergentes de banco de dados locais. O fechamento contábil mensal exigia semanas de reconciliação manual de planilhas de transporte e relatórios fiscais, gerando inconsistências frequentes com a Secretaria da Fazenda (SEFAZ) e travamentos em horários de pico comercial.",
-            "A equipe de campo precisava de uma interface ágil e sem atrito visual, capaz de validar certificados digitais A1/A3, emitir notas em lote com feedback visual de telemetria e abrir chamados de assistência técnica diretamente vinculados ao lote de entrega com rastreamento de SLA.",
-          ],
-          quote: "A sincronização em background eliminou os travamentos de caixa e transformou o fechamento contábil mensal de 14 dias em um relatório automatizado emitido em 3 minutos.",
-        },
-        {
-          kicker: "02 // ENGENHARIA DE SOFTWARE",
-          title: "Arquitetura com Fila Local e Sincronização Transacional",
-          paragraphs: [
-            "Para garantir que nenhuma venda ou expedição fosse interrompida por instabilidades de conexão de internet nas unidades fabris, implementamos uma arquitetura modular com banco SQLite embarcado atuando como buffer local sincronizado via WebSockets seguros com o cluster central de PostgreSQL.",
-            "Toda transmissão de NF-e passa por um pipeline de mensageria que assina os arquivos XML no próprio cliente, valida as regras tributárias regionais e despacha requisições concorrentes aos webservices estaduais com retry exponencial e failover automático.",
+            "A plataforma organiza toda a jornada de compra do torcedor: barra de anúncios com regras de frete grátis e desconto PIX, mega menu hierárquico gerado dinamicamente por categorias, prateleiras inteligentes (Mais Vendidos e Lançamentos) e páginas dedicadas por atleta na seção Compre por Jogador.",
+            "Cada ficha de produto exibe troca fluida de imagens, grade de tamanhos com controle de estoque, cálculo transparente de parcelamento sem juros e preço promocional no PIX — eliminando fricção tanto no desktop quanto no celular.",
           ],
           figure: {
             type: "image",
-            src: "/projects/erp-multiusuario/screen-phone.png",
-            title: "Visão Mobile Executiva: Gestores acompanham faturamento e SLAs em tempo real.",
+            src: "/projects/maricafc-ecommerce/02-vitrine-lancamentos.webp",
+            title: "Vitrine de coleções oficiais e prateleiras dinâmicas",
           },
         },
         {
-          kicker: "03 // AUDITORIA E TELEMETRIA",
-          title: "Central de Chamados e Painel de Telemetria Integrado",
+          kicker: "02 // SOLUÇÃO PARA O MERCADO E PARA QUEM",
+          title: "Arquitetura escalável para clubes, federações e marcas esportivas",
           paragraphs: [
-            "Além do módulo contábil, o sistema incorpora um módulo de ITSM (Service Desk) corporativo. Quando um operador sinaliza uma divergência de estoque ou falha de impressora térmica, o sistema anexa automaticamente o log técnico, identificador da filial e status da máquina, reduzindo o tempo de triagem do suporte de TI em 65%.",
-            "O dashboard gerencial expõe métricas de latência da SEFAZ por estado, tempo médio de autorização e volume financeiro consolidado, permitindo que a diretoria visualize o pulso da operação a qualquer momento.",
+            "Idealizado para diretorias comerciais e de marketing esportivo que precisam profissionalizar a venda de produtos licenciados, o projeto substitui catálogos improvisados por um e-commerce sob medida de carregamento instantâneo.",
+            "Com banners programáveis por data de início e fim e repositório desacoplado (JSON ou banco relacional), a equipe comercial lança novas camisas e campanhas de jogos decisivos em minutos, mantendo governança total da marca e dos dados dos torcedores.",
           ],
+          figure: {
+            type: "image",
+            src: "/projects/maricafc-ecommerce/05-produto-detalhe.webp",
+            title: "Página de produto orientada à conversão com desconto PIX e seleção de grade",
+          },
+        },
+      ],
+    },
+  },
+  {
+    slug: "backstage-site",
+    name: "Backstage",
+    category: "software",
+    tagline:
+      "Site de gerenciamento de players de FiveM via Discord com allowlist, painel do jogador, loja PIX de diamantes, suporte em tempo real e painel admin.",
+    context:
+      "Servidores de FiveM com grande volume de players precisam organizar o acesso à cidade (allowlist), vincular contas Discord e Steam, gerenciar a loja de diamantes via PIX e atender tickets de suporte sem sobrecarregar a equipe de staff.",
+    challenge:
+      "Centralizar o gerenciamento completo dos players de FiveM via Discord em um único portal web rápido, garantindo sincronização automática de cargos/allowlist, controle de estoque e cupons no checkout PIX e suporte em tempo real.",
+    solution:
+      "Portal web em Next.js 16, Express 5, Socket.IO com Redis Adapter, Prisma ORM, MySQL 8.4 e Docker Compose. Integra autenticação Discord OAuth2 + Steam, allowlist com sincronização assíncrona de cargos no Discord, checkout PIX via AbacatePay com proteção anti-overselling (SKIP LOCKED), central de tickets em tempo real e painel administrativo com logs no Loki.",
+    result:
+      "Gerenciamento completo dos players de FiveM diretamente integrado ao Discord, checkout PIX confiável sem conflito de estoque e atendimento ágil de tickets pela equipe de staff.",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "Socket.IO",
+      "Prisma",
+      "MySQL",
+      "Redis",
+      "Docker",
+    ],
+    defaultDevice: "laptop",
+    gridSpan: "wide",
+    year: "2026",
+    screens: {
+      laptop: {
+        type: "image",
+        src: "/projects/backstage-site/01-hero-vault.webp",
+      },
+      phone: {
+        type: "image",
+        src: "/projects/backstage-site/06-mobile-hero.webp",
+      },
+    },
+    media: [
+      {
+        type: "image",
+        src: "/projects/backstage-site/01-hero-vault.webp",
+        title: "01 · Portal Backstage — Hero e Jogadores Online no FiveM",
+      },
+      {
+        type: "video",
+        src: "/projects/backstage-site/presentation.mp4",
+        poster: "/projects/backstage-site/01-hero-vault.webp",
+        title: "Navegação Completa do Portal Backstage (Vídeo)",
+      },
+      {
+        type: "image",
+        src: "/projects/backstage-site/02-como-jogar.webp",
+        title: "02 · Guia Como Jogar e Entrada na Cidade",
+      },
+      {
+        type: "image",
+        src: "/projects/backstage-site/03-economia-vip.webp",
+        title: "03 · Loja de Diamantes e Checkout PIX (AbacatePay)",
+      },
+      {
+        type: "image",
+        src: "/projects/backstage-site/04-patch-notes.webp",
+        title: "04 · Notícias e Patch Notes do Servidor",
+      },
+      {
+        type: "image",
+        src: "/projects/backstage-site/05-autenticacao-discord.webp",
+        title: "05 · Login Integrado via Discord OAuth2",
+      },
+      {
+        type: "image",
+        src: "/projects/backstage-site/06-mobile-hero.webp",
+        title: "06 · Experiência Responsiva Mobile",
+      },
+    ],
+    editorial: {
+      summary: [
+        "O portal Backstage é um site completo de gerenciamento de players de FiveM via Discord, desenvolvido sob medida pela Zuse Labs. Ele conecta o site oficial do servidor diretamente ao Discord, à Steam, ao gateway de pagamentos PIX e ao banco de dados dos jogadores.",
+        "Para operadores de servidores FiveM, o sistema elimina processos manuais espalhados em bots e planilhas: unifica login Discord, allowlist, loja de diamantes sem risco de overselling, tickets de suporte em tempo real e painel administrativo para a staff.",
+      ],
+      sections: [
+        {
+          kicker: "01 // O QUE O SISTEMA FAZ",
+          title: "Gestão completa de players de FiveM integrada ao Discord",
+          paragraphs: [
+            "O portal conduz toda a jornada do player: login via Discord OAuth2 com sessão JWT, vínculo de conta Steam, envio e aprovação de allowlist com atribuição automática de cargos no Discord, loja de diamantes via AbacatePay PIX com cupons e suporte em tempo real via Socket.IO.",
+            "No painel administrativo (staff e root), a equipe acompanha allowlists, responde tickets com notificação no Discord e monitora logs estruturados no Loki.",
+          ],
+          figure: {
+            type: "image",
+            src: "/projects/backstage-site/03-economia-vip.webp",
+            title: "Loja de diamantes integrada ao checkout PIX com controle de estoque",
+          },
+        },
+        {
+          kicker: "02 // ARQUITETURA E PARA QUEM",
+          title: "Estabilidade em picos de jogadores para servidores FiveM profissionais",
+          paragraphs: [
+            "Desenvolvido para a operação da Backstage, o sistema utiliza MySQL 8.4 com reservas transacionais (SKIP LOCKED), Redis para cache/rate limit/Socket.IO e filas assíncronas (Outbox) para sincronizar cargos no Discord e creditar diamantes no servidor sem travar a navegação.",
+          ],
+          figure: {
+            type: "image",
+            src: "/projects/backstage-site/05-autenticacao-discord.webp",
+            title: "Autenticação via Discord OAuth2 conectando o player ao servidor FiveM",
+          },
         },
       ],
     },
   },
   {
     slug: "e-ppgfil",
-    name: "e-PPGFIL",
+    name: "e-PPGFIL · UERJ",
     category: "software",
-    tagline: "Gestão eletrônica de protocolos, trâmites e defesas acadêmicas para pós-graduação.",
+    tagline:
+      "Plataforma institucional de protocolos eletrônicos, formulários oficiais e gestão acadêmica para o Programa de Pós-Graduação em Filosofia da UERJ.",
     context:
-      "Programa de pós-graduação acadêmica com alto volume de solicitações formais, submissão de artigos, composição de bancas de mestrado/doutorado e pareceres institucionais.",
+      "Programas de pós-graduação stricto sensu em universidades públicas lidam diariamente com dezenas de requerimentos formais — matrículas, trancamentos, estágios docentes, aproveitamento de créditos, qualificações e defesas — historicamente espalhados em e-mails, PDFs soltos e planilhas sem rastreabilidade.",
     challenge:
-      "Eliminar a tramitação física de papéis, extravios e lentidão nos despachos entre coordenação, docentes, discentes e secretaria geral.",
+      "Criar um canal oficial acessível sem barreiras para discentes (abertura e consulta de protocolos sem necessidade de cadastro ou senha, apenas com CPF e número de protocolo) e, ao mesmo tempo, entregar à secretaria acadêmica um ambiente seguro com Kanban de tramitação, uploads em nuvem, auditoria e cadastro oficial de docentes e formulários.",
     solution:
-      "Plataforma web com fluxo auditável de etapas, controle rigoroso de prazos regimentais, geração de pareceres e assinaturas digitais com trilha de auditoria completa.",
+      "Plataforma web em Next.js, React e TypeScript integrada a PostgreSQL, Redis, AWS S3 (presigned URLs para anexos seguros), Resend (notificações transacionais), jsPDF e QR Code para comprovantes. Inclui portal público completo (Solicitação, Consulta, 15 Formulários Oficiais, FAQ, Suporte) e painel administrativo restrito com gestão de protocolos em Kanban (dnd-kit), corpo docente (35 professores), linhas de pesquisa, procedimentos e logs de auditoria.",
     result:
-      "Eliminação total do uso de papel e redução de mais de 70% no tempo decorrido entre submissão e homologação de defesas.",
-    stack: ["Next.js", "React", "TypeScript", "Prisma", "PostgreSQL"],
+      "Centralização integral das demandas da secretaria do PPGFIL/UERJ, eliminação de papel e e-mails perdidos, transparência total para mestrandos e doutorandos e trilha auditável de cada despacho institucional.",
+    stack: ["Next.js", "React", "TypeScript", "PostgreSQL", "Redis", "AWS S3"],
     defaultDevice: "laptop",
     gridSpan: "wide",
-    year: "2024",
+    year: "2026",
     screens: {
       laptop: {
         type: "image",
-        src: "/projects/e-ppgfil/screen-laptop.png",
+        src: "/projects/e-ppgfil/01-portal-home.webp",
       },
       phone: {
         type: "image",
-        src: "/projects/e-ppgfil/screen-phone.png",
+        src: "/projects/e-ppgfil/02-nova-solicitacao.webp",
       },
     },
     media: [
       {
         type: "image",
-        src: "/projects/e-ppgfil/screen-laptop.png",
-        title: "Painel de Tramitação de Defesas e Pareceres",
+        src: "/projects/e-ppgfil/01-portal-home.webp",
+        title: "01 · Portal Oficial de Solicitações do PPGFIL/UERJ",
+      },
+      {
+        type: "video",
+        src: "/projects/e-ppgfil/presentation.mp4",
+        poster: "/projects/e-ppgfil/01-portal-home.webp",
+        title: "Navegação Completa do e-PPGFIL em Produção (Vídeo)",
       },
       {
         type: "image",
-        src: "/projects/e-ppgfil/screen-phone.png",
-        title: "Visão Mobile de Notificações para Discentes",
+        src: "/projects/e-ppgfil/02-nova-solicitacao.webp",
+        title: "02 · Abertura de Protocolo sem Cadastro com Checklist Documental",
       },
       {
         type: "image",
-        src: "/projects/erp-multiusuario/screen-laptop.png",
-        title: "Fluxo de Assinaturas Digitais em Lote",
+        src: "/projects/e-ppgfil/03-consulta-protocolo.webp",
+        title: "03 · Consulta Pública de Andamento por CPF e Protocolo",
+      },
+      {
+        type: "image",
+        src: "/projects/e-ppgfil/04-formularios-oficiais.webp",
+        title: "04 · Catálogo Oficial dos 15 Formulários do Programa",
+      },
+      {
+        type: "image",
+        src: "/projects/e-ppgfil/05-faq-regimentos.webp",
+        title: "05 · Base de Dúvidas Frequentes e Regras Regimentais",
+      },
+      {
+        type: "image",
+        src: "/projects/e-ppgfil/06-acesso-secretaria.webp",
+        title: "06 · Acesso Restrito da Secretaria e Coordenação",
       },
     ],
     editorial: {
       summary: [
-        "Desenvolvido para um programa de pós-graduação stricto sensu, o e-PPGFIL substituiu formulários físicos e processos em papel por um fluxo digital 100% auditável — já superando 400 protocolos acompanhados com zero extravios regimentais.",
-        "Ao automatizar o controle de prazos, a convocação de bancas externas e as assinaturas digitais, o sistema reduziu em 70% o tempo entre o requerimento inicial e a homologação das defesas, eliminando completamente o uso de papel em atas, pareceres e certificados.",
+        "Desenvolvido para o Programa de Pós-Graduação em Filosofia da Universidade do Estado do Rio de Janeiro (PPGFIL/UERJ), o e-PPGFIL moderniza o atendimento de secretarias acadêmicas e órgãos públicos de ensino superior. Ele transforma um fluxo antes dependente de e-mails desestruturados e papéis físicos em um sistema eletrônico transparente, auditável e simples de usar.",
+        "No mercado de educação superior e gestão pública (GovTech/EdTech), a grande inovação do sistema é equilibrar rigor administrativo com zero fricção para o aluno: qualquer mestrando ou doutorando abre uma solicitação, anexa documentos com segurança e acompanha o andamento usando apenas CPF e número de protocolo, enquanto a secretaria controla prazos, responsáveis e pareceres em um painel Kanban completo.",
       ],
       sections: [
         {
-          kicker: "01 // O DESAFIO BUROCRÁTICO",
-          title: "Da Pasta Suspensa ao Fluxo Imutável",
+          kicker: "01 // O QUE O SISTEMA FAZ",
+          title: "Autoatendimento sem senha para alunos e Kanban auditável para a secretaria",
           paragraphs: [
-            "A rotina de uma pós-graduação stricto sensu envolve dezenas de prazos regulatórios estritos estabelecidos pela CAPES e pelo regimento interno da universidade. Qualquer atraso no parecer de um membro externo da banca de mestrado ou perda de comprovação de créditos podia comprometer a avaliação do programa.",
-            "Criamos uma máquina de estados finitos que modela com rigor cada fase do protocolo acadêmico. Professores e alunos acompanham visualmente a etapa atual com transparência absoluta e responsabilidade definida.",
-          ],
-          quote: "O e-PPGFIL eliminou completamente o risco de perda de prazos regimentais e simplificou a coleta de assinaturas de avaliadores de outras universidades.",
-        },
-        {
-          kicker: "02 // ARQUITETURA E ASSINATURA ELETRÔNICA",
-          title: "Assinaturas Verificáveis e Geração Dinâmica de Atas",
-          paragraphs: [
-            "A solução utiliza Next.js no App Router com banco relacional PostgreSQL gerido por Prisma ORM. Documentos como atas de defesa e pareceres são gerados dinamicamente em PDF/A a partir de templates auditados e assinados eletronicamente com carimbo de data/hora.",
-            "Membros externos de bancas recebem links autenticados com verificação de dois fatores (2FA) temporária, permitindo emitir parecer e assinar a ata oficial em qualquer navegador sem necessidade de cadastro complexo.",
+            "Na camada pública, o e-PPGFIL reúne abertura guiada de requerimentos alinhados às Deliberações regimentais da UERJ, consulta de status em tempo real, biblioteca com os 15 formulários oficiais do programa, central de dúvidas frequentes e canal de suporte integrado à Ouvidoria e ao SIC.",
+            "Na camada administrativa, a equipe conta com quadro Kanban drag-and-drop para triagem de protocolos, gestão de 35 docentes e 4 linhas de pesquisa, geração de comprovantes em PDF com QR Code, upload direto em AWS S3 via URLs pré-assinadas, disparos de e-mail transacional e trilha completa de auditoria.",
           ],
           figure: {
             type: "image",
-            src: "/projects/e-ppgfil/screen-phone.png",
-            title: "Interface Mobile: Discentes e docentes acompanham o status de protocolos em tempo real.",
+            src: "/projects/e-ppgfil/02-nova-solicitacao.webp",
+            title: "Fluxo de abertura de solicitação com categorias oficiais e anexos seguros",
+          },
+        },
+        {
+          kicker: "02 // IMPACTO NO MERCADO E PARA QUEM",
+          title: "Eficiência e transparência para universidades, institutos e secretarias públicas",
+          paragraphs: [
+            "Projetado especificamente para coordenações de pós-graduação, secretarias acadêmicas e departamentos universitários, o e-PPGFIL elimina extravios de documentos, reduz filas de atendimento presencial e cria memória institucional estruturada para avaliações da CAPES e auditorias internas.",
+            "A arquitetura baseada em Next.js, PostgreSQL, Redis e S3 oferece baixo custo operacional e pode ser replicada com rapidez para outros programas e faculdades que precisam digitalizar seus protocolos.",
+          ],
+          quote: "Abrir e consultar um protocolo acadêmico sem precisar criar senha reduziu drasticamente o volume de e-mails repetitivos na secretaria e deu previsibilidade real aos discentes.",
+          figure: {
+            type: "image",
+            src: "/projects/e-ppgfil/04-formularios-oficiais.webp",
+            title: "Catálogo centralizado de formulários oficiais e normas do PPGFIL/UERJ",
           },
         },
       ],
     },
   },
   {
-    slug: "fila-cadunico",
-    name: "Fila CadÚnico",
+    slug: "sr-ifch",
+    name: "SR-IFCH · UERJ",
     category: "software",
-    tagline: "Aplicativo Android de fila de atendimento e triagem social para gestão municipal.",
+    tagline:
+      "Sistema institucional de reserva de auditórios, salas e espaços acadêmicos para o Instituto de Filosofia e Ciências Humanas (UERJ).",
     context:
-      "Secretaria de Assistência Social municipal atendendo diariamente centenas de famílias para atualização e inclusão no Cadastro Único em postos descentralizados.",
+      "Institutos universitários com múltiplos departamentos, cursos e eventos simultâneos sofrem constantemente com choques de horário, reservas feitas por telefone ou cadernos físicos e falta de controle sobre quem pode agendar cada auditório ou laboratório.",
     challenge:
-      "Organizar o fluxo presencial de atendimento em postos públicos com interface acessível para públicos diversos e painel de controle em tempo real para os agentes.",
+      "Construir uma plataforma institucional segura, com acesso restrito a servidores e docentes convidados pela administração, capaz de gerir múltiplos espaços e grupos departamentais sem conflito de agenda e com governança rigorosa de usuários.",
     solution:
-      "Aplicativo Android otimizado para celulares populares e totens, com emissão de senhas digitais, chamadas sonoras, estimativa de tempo e painel web administrativo.",
+      "Aplicação web em Next.js, TypeScript e Supabase (PostgreSQL + SSR Auth) com calendário mensal interativo em fuso horário oficial de São Paulo, gestão de reservas por grupo ativo, painel administrativo de auditórios, grupos e usuários (com criação via convite autenticado e bloqueio de cadastros públicos indevidos) e registro de auditoria.",
     result:
-      "Redução expressiva no tempo percebido de espera e controle transparente da capacidade diária de cada unidade de atendimento.",
-    stack: ["React Native", "Android", "Node.js", "Redis", "Docker"],
-    defaultDevice: "phone",
+      "Fim dos conflitos de agendamento em auditórios e salas do IFCH, autonomia organizada para departamentos e segurança institucional alinhada às boas práticas de controle de acesso.",
+    stack: ["Next.js", "React", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS"],
+    defaultDevice: "laptop",
     gridSpan: "wide",
-    year: "2024",
+    year: "2026",
     screens: {
-      phone: {
+      laptop: {
         type: "image",
-        src: "/projects/fila-cadunico/screen-phone.png",
+        src: "/projects/sr-ifch/01-acesso-portal.webp",
       },
     },
     media: [
       {
         type: "image",
-        src: "/projects/fila-cadunico/screen-phone.png",
-        title: "Totem de Senhas Digitais e Chamadas Sonoras",
+        src: "/projects/sr-ifch/01-acesso-portal.webp",
+        title: "01 · Portal Autenticado SR-IFCH — Controle de Acesso Institucional",
       },
       {
-        type: "image",
-        src: "/projects/erp-multiusuario/screen-laptop.png",
-        title: "Painel Web Administrativo da Secretaria Municipal",
+        type: "video",
+        src: "/projects/sr-ifch/presentation.mp4",
+        poster: "/projects/sr-ifch/01-acesso-portal.webp",
+        title: "Apresentação do Portal SR-IFCH em Produção (Vídeo)",
       },
     ],
     editorial: {
       summary: [
-        "Criado para modernizar o atendimento presencial das unidades municipais do CRAS, o Fila CadÚnico organiza mais de 3.200 atendimentos mensais, eliminando filas na calçada e garantindo triagem prioritária humanizada com controle real da capacidade diária de cada unidade.",
-        "Operando em totens e smartphones acessíveis, o aplicativo emite senhas digitais com estimativa transparente e 100% de acessibilidade sonora via chamada por voz para idosos e pessoas com deficiência visual — reduzindo em 45% o tempo percebido de espera.",
+        "O SR-IFCH (Sistema de Reservas do Instituto de Filosofia e Ciências Humanas da UERJ) foi criado pela Zuse Labs para digitalizar e organizar o agendamento de auditórios, salas de aula especiais e espaços compartilhados no ambiente universitário público.",
+        "Para instituições de ensino, centros culturais e prédios corporativos com alta rotatividade de eventos, o sistema resolve um gargalo clássico: substitui planilhas compartilhadas e pedidos informais por um calendário único, validado em tempo real e protegido por governança de grupos e permissões.",
       ],
       sections: [
         {
-          kicker: "01 // IMPACTO SOCIAL E HUMANIZAÇÃO",
-          title: "Organização do Atendimento ao Cidadão",
+          kicker: "01 // O QUE O SISTEMA FAZ",
+          title: "Calendário inteligente por espaço, gestão de grupos e painel administrativo",
           paragraphs: [
-            "A inscrição no Cadastro Único é a porta de entrada para programas como Bolsa Família e Tarifa Social de Energia. Anteriormente, cidadãos enfrentavam filas físicas na madrugada para conseguir uma ficha de atendimento.",
-            "O aplicativo estabeleceu uma fila virtual transparente. Ao retirar a senha no totem ou no balcão de acolhimento, o usuário sabe exatamente quantas pessoas estão à sua frente e a previsão de atendimento por tipo de serviço.",
-          ],
-          quote: "A chamada sonora e o telão central deram dignidade ao processo de acolhimento social das famílias.",
-        },
-        {
-          kicker: "02 // ENGENHARIA DE BAIXO CONSUMO",
-          title: "Resiliência em Dispositivos Populares e Cache em Redis",
-          paragraphs: [
-            "O frontend foi construído em React Native com design de alto contraste e tipografia ampliada, garantindo legibilidade em totens táteis e celulares populares. A mensageria em tempo real é sustentada por Redis Pub/Sub e WebSockets, assegurando atualização instantânea em milissegundos nos telões da sala de espera.",
+            "Após a autenticação segura via Supabase Auth, docentes e técnicos visualizam o calendário mensal de disponibilidade de todos os espaços vinculados ao seu grupo departamental, consultam suas reservas futuras e solicitam novos horários sem risco de sobreposição.",
+            "Para a administração do instituto, o sistema oferece módulos dedicados para cadastrar e ativar auditórios, organizar grupos de permissão e criar contas por convite direto — mantendo cadastros públicos desabilitados e gravando perfil e trilha de auditoria de forma atômica.",
           ],
           figure: {
             type: "image",
-            src: "/projects/fila-cadunico/screen-phone.png",
-            title: "Interface do Usuário: Telas claras de senha e estimativa de chamada.",
+            src: "/projects/sr-ifch/01-acesso-portal.webp",
+            title: "Interface de acesso restrito do SR-IFCH com proteção de identidade via Supabase Auth",
           },
+        },
+        {
+          kicker: "02 // SOLUÇÃO PARA O MERCADO E PARA QUEM",
+          title: "Governança de espaços físicos para universidades, órgãos públicos e empresas",
+          paragraphs: [
+            "Desenvolvido para direções de institutos, prefeituras de campus, secretarias administrativas e gestores de facilities, o SR-IFCH elimina retrabalho operacional, garante rastreabilidade de quem reservou cada auditório e assegura que apenas usuários autorizados operem o calendário institucional.",
+          ],
         },
       ],
     },
   },
   {
     slug: "cortana",
-    name: "Cortana",
+    name: "CORTANA",
     category: "ia",
-    tagline: "Assistente inteligente com busca web profunda e geração automatizada de relatórios técnicos.",
+    tagline:
+      "Assistente pessoal cibernética por IA 100% local-first com HUD 3D em Three.js, voz offline (whisper.cpp + Piper), reconhecimento facial em CPU e ecossistema de plugins.",
     context:
-      "Equipes de engenharia e inteligência operacional que demandavam consolidação analítica de normas técnicas, mercado setorial e auditoria de fontes públicas.",
+      "Profissionais executivos, engenheiros e empresas preocupadas com sigilo de dados hesitam em adotar assistentes de voz e visão baseados exclusivamente em nuvem, onde gravações de microfone, câmera e credenciais trafegam por servidores de terceiros.",
     challenge:
-      "Superar os limites de chatbots convencionais, garantindo raciocínio em múltiplos passos, busca ativa em tempo real na web e zero tolerância a alucinações críticas.",
+      "Construir uma estação assistente de altíssimo impacto visual e resposta quase instantânea que processe voz (STT/TTS) e visão computacional 100% no hardware local do usuário, com isolamento rigoroso de segurança e extensibilidade via plugins.",
     solution:
-      "Agente cognitivo com busca vetorial híbrida (RAG), orquestração de sub-tarefas de pesquisa, citação auditável de fontes e sintetizador de relatórios técnicos prontos para exportação.",
+      "Monorepo em Turborepo + pnpm Workspaces reunindo interface HUD cibernética em Next.js 16 + React 19 + Three.js (orbe volumétrico 3D com 2.400 partículas internas + 700 externas e 22 filamentos sinápticos), runtime desktop Electron isolado (sandbox + CSP + safeStorage), Fastify Core Supervisor com WebSocket/SQLite, pipeline de voz local (whisper.cpp AVX2 6.2x realtime + Piper neural TTS em 88ms + Silero VAD), reconhecimento facial opt-in em CPU (RetinaFace + ArcFace ONNX com embeddings cifrados em AES-256-GCM) e SDK oficial de plugins (@cortana/plugin-sdk).",
     result:
-      "Automação de relatórios de mercado que antes demandavam dias de compilação manual, agora gerados em minutos com rastreabilidade total.",
-    stack: ["Python", "FastAPI", "OpenAI / OpenRouter", "Qdrant", "Next.js"],
+      "Assistente desktop privada de baixa latência (88ms em síntese neural), zero envio de áudio bruto ou imagens para a nuvem, empacotamento leve (~90-120 MB) e arquitetura modular pronta para automações corporativas sob medida.",
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Electron",
+      "Three.js",
+      "Python",
+      "Fastify",
+      "SQLite",
+    ],
     defaultDevice: "laptop",
     gridSpan: "wide",
-    year: "2025",
+    year: "2026",
     screens: {
       laptop: {
         type: "image",
-        src: "/projects/cortana/screen-laptop.png",
+        src: "/projects/cortana/01-hud-orbe-3d.webp",
       },
       phone: {
         type: "image",
-        src: "/projects/cortana/screen-phone.png",
+        src: "/projects/cortana/05-design-system-hud.webp",
       },
     },
     media: [
       {
         type: "image",
-        src: "/projects/cortana/screen-laptop.png",
-        title: "Workspace de Pesquisa com Citação de Fontes",
+        src: "/projects/cortana/01-hud-orbe-3d.webp",
+        title: "01 · HUD Cibernética — Orbe Volumétrico 3D (Three.js) & Filamentos Sinápticos",
+      },
+      {
+        type: "video",
+        src: "/projects/cortana/presentation.mp4",
+        poster: "/projects/cortana/01-hud-orbe-3d.webp",
+        title: "Demonstração em Tempo Real da HUD 3D e Design System CORTANA (Vídeo)",
       },
       {
         type: "image",
-        src: "/projects/cortana/screen-phone.png",
-        title: "Interface Conversacional Mobile",
+        src: "/projects/cortana/05-design-system-hud.webp",
+        title: "02 · Galeria de Componentes @cortana/ui-kit (Segredos, Telemetria e Controles)",
       },
       {
         type: "image",
-        src: "/projects/erp-multiusuario/screen-laptop.png",
-        title: "Sintetizador Automatizado de Relatórios",
+        src: "/projects/cortana/02-hud-interacao-2.webp",
+        title: "03 · Painel de Conexão e Diagnóstico do Núcleo Fastify",
       },
     ],
     editorial: {
       summary: [
-        "A Cortana é um agente autônomo de inteligência artificial desenvolvido para acelerar em 10x a análise regulatória, a auditoria de normas técnicas e a compilação de dossiês de mercado que antes levavam dias de pesquisa manual.",
-        "Diferente de chatbots comuns, ela consulta mais de 50 mil vetores indexados com busca híbrida e verificação cruzada entre múltiplos modelos, entregando 100% de citação rastreável em cada parágrafo e eliminando alucinações críticas em pareceres técnicos.",
+        "A CORTANA é uma assistente pessoal cibernética por inteligência artificial projetada pela Zuse Labs com três pilares inegociáveis: privacidade absoluta, processamento local-first de baixíssima latência e uma interface espacial HUD de alto impacto construída em Three.js, React 19 e Next.js 16.",
+        "Para o mercado corporativo e de produtividade avançada, a CORTANA inaugura uma alternativa concreta aos assistentes dependentes de nuvem: microfone e webcam são processados exclusivamente na máquina do usuário (com zero gravação de fotos em disco e zero envio de áudio bruto), enquanto um SDK desacoplado permite conectar ferramentas internas, APIs e fluxos de trabalho via plugins auditados.",
       ],
       sections: [
         {
-          kicker: "01 // O PROBLEMA DA ALUCINAÇÃO EM IA",
-          title: "Inteligência Artificial que Responde por Fatos, Não por Probabilidades",
+          kicker: "01 // O QUE O SISTEMA FAZ",
+          title: "Orbe 3D hiper-reativo, voz neural local em 88ms e visão em CPU",
           paragraphs: [
-            "Para advogados corporativos e engenheiros de normas regulatórias, um dado falso em um parecer técnico pode acarretar multas milionárias ou cancelamento de projetos. Chatbots tradicionais de linguagem não foram construídos para auditoria factual rígida.",
-            "Desenvolvemos a Cortana para trabalhar como um analista investigativo: ela divide uma pergunta complexa em sub-perguntas, pesquisa ativamente na web em bases públicas e privadas, sintetiza os achados e referencia numericamente cada afirmação no documento final.",
-          ],
-          quote: "A precisão matemática na citação de fontes permitiu adotar IA generativa em processos de auditoria que antes eram 100% manuais.",
-        },
-        {
-          kicker: "02 // ENGENHARIA DE AGENTES COGNITIVOS",
-          title: "Pipeline RAG Híbrido com Orquestração em FastAPI",
-          paragraphs: [
-            "O backend é construído em Python com FastAPI assíncrono conectado a um banco vetorial Qdrant de baixa latência. Documentos técnicos são divididos em chunks semânticos com embeddings densos e esparsos (BM25 + Dense Vectors) para garantir máxima recuperação de termos técnicos exatos.",
+            "A interface combina um orbe 3D volumétrico em Three.js — composto por 2.400 partículas internas, 700 externas em AdditiveBlending e 22 filamentos sinápticos 2D — com janelas HUD orbitais, dock inteligente e biblioteca proprietária @cortana/ui-kit.",
+            "No motor de voz, a transcrição contínua roda em CPU AVX2 com whisper.cpp quantizado (6,2x tempo real), acompanhada de síntese neural Piper com latência de 88 ms e barge-in em 300 ms. O módulo opcional de reconhecimento facial opera via RetinaFace + ArcFace (ONNX Runtime) com processamento volátil em RAM e embeddings criptografados em AES-256-GCM no SQLite.",
           ],
           figure: {
             type: "image",
-            src: "/projects/cortana/screen-laptop.png",
-            title: "Painel de Análise: Rastreamento detalhado de cada fonte citada e árvore de raciocínio.",
+            src: "/projects/cortana/01-hud-orbe-3d.webp",
+            title: "HUD espacial com orbe volumétrico 3D e monitoramento do núcleo local",
+          },
+        },
+        {
+          kicker: "02 // SOLUÇÃO PARA O MERCADO E PARA QUEM",
+          title: "IA desktop privada e extensível para times de engenharia, executivos e operações sensíveis",
+          paragraphs: [
+            "Construída sobre Electron com isolamento total de contexto (sandbox, CSP rigorosa e cofre de credenciais via safeStorage do sistema operacional) e um Fastify Core Supervisor protegido contra DNS rebinding, a CORTANA atende executivos, laboratórios de P&D e empresas sob compliance estrito que precisam de automação por voz e LLMs sem abrir mão da soberania de dados.",
+            "Com os pacotes @cortana/plugin-sdk e @cortana/plugin-testkit, equipes podem criar novas extensões com manifesto explícito de permissões em minutos.",
+          ],
+          quote: "Microfone e câmera nunca deixam o hardware do usuário: apenas o texto sanitizado das intenções transita para os modelos de linguagem configurados.",
+          figure: {
+            type: "image",
+            src: "/projects/cortana/05-design-system-hud.webp",
+            title: "Sistema de design @cortana/ui-kit com campos write-only para segredos e telemetria de workers",
           },
         },
       ],
     },
   },
   {
-    slug: "nexus-telemetry",
-    name: "Nexus Telemetry",
+    slug: "erp-multiusuario",
+    name: "Zuse Labs ERP",
     category: "software",
     tagline:
-      "Plataforma de telemetria industrial IoT em tempo real para parques fabris e cadeias refrigeradas.",
+      "Aplicativo desktop nativo para gestão empresarial integrada: financeiro, notas fiscais (NFS-e), clientes PJ, tarefas, cofre de credenciais e auditoria.",
     context:
-      "Desenvolvida para operadores industriais que precisam monitorar centenas de sensores críticos com latência sub-segundo e alertas preditivos.",
+      "Empresas de serviços B2B, estúdios de tecnologia e pequenas/médias operações costumam fragmentar sua gestão entre planilhas financeiras, emissores fiscais, ferramentas de tarefas e gerenciadores de senhas desconectados — perdendo visibilidade de margem real e enquadramento tributário.",
     challenge:
-      "Substituir planilhas e sistemas SCADA legados sem visibilidade em nuvem por um painel unificado capaz de ingerir milhares de eventos por segundo.",
+      "Consolidar em um único aplicativo desktop multiplataforma (Windows, Linux e macOS) o controle executivo de receita recorrente (MRR), despesas fixas e variáveis, alertas preventivos de teto fiscal, emissão/armazenamento de NFS-e, carteira de clientes B2B, gestão de tarefas da equipe, cofre seguro de credenciais e logs administrativos.",
     solution:
-      "Arquitetura orientada a eventos com MQTT, TimescaleDB e painel reativo em Next.js com gráficos de alta frequência e disparo automático de alertas.",
+      "Aplicação desktop construída em Electron, React 19, TypeScript, Vite, Tailwind CSS e Recharts, com arquitetura modular de alto desempenho, busca global por atalho (Ctrl+K), monitoramento automático de enquadramento fiscal (MEI / Simples Nacional) e trilha completa de auditoria administrativa.",
     result:
-      "Redução de 42% em paradas não planejadas de linha e rastreabilidade completa de conformidade térmica.",
-    stack: ["Next.js", "TypeScript", "TimescaleDB", "MQTT", "Go"],
+      "Visibilidade instantânea do fluxo de caixa, margem operacional líquida e saúde contratual dos clientes em um único ambiente criptografado, reduzindo o tempo gasto em rotinas administrativas e eliminando surpresas tributárias.",
+    stack: ["Electron", "React 19", "TypeScript", "Vite", "Tailwind CSS", "Recharts"],
     defaultDevice: "laptop",
+    gridSpan: "wide",
     year: "2026",
     screens: {
       laptop: {
         type: "image",
-        src: "/projects/mock/nexus-telemetry.svg",
+        src: "/projects/erp-multiusuario/01-dashboard.webp",
       },
-    },
-  },
-  {
-    slug: "medcore-prontuario",
-    name: "MedCore Prontuário",
-    category: "software",
-    tagline:
-      "Prontuário eletrônico hospitalar com prescrição digital assinada, triagem e faturamento TISS.",
-    context:
-      "Sistema clínico completo projetado para hospitais de médio porte e clínicas cirúrgicas que exigem rastreabilidade integral do paciente.",
-    challenge:
-      "Eliminar retrabalho entre enfermagem, corpo clínico e faturamento convênio mantendo interface limpa sob alta pressão operacional.",
-    solution:
-      "Aplicação web modular com assinatura ICP-Brasil, protocolo de Manchester integrado e validação automática de guias TISS antes do envio.",
-    result:
-      "Queda de 68% nas glosas hospitalares e redução de 4 minutos no tempo médio de triagem.",
-    stack: ["Next.js", "PostgreSQL", "NestJS", "FHIR", "Docker"],
-    defaultDevice: "laptop",
-    year: "2025",
-    screens: {
-      laptop: {
+      phone: {
         type: "image",
-        src: "/projects/mock/medcore-prontuario.svg",
+        src: "/projects/erp-multiusuario/03-financeiro.webp",
       },
+    },
+    media: [
+      {
+        type: "image",
+        src: "/projects/erp-multiusuario/01-dashboard.webp",
+        title: "01 · Dashboard Executivo — Receita, MRR, Margem e Enquadramento Fiscal",
+      },
+      {
+        type: "video",
+        src: "/projects/erp-multiusuario/presentation.mp4",
+        poster: "/projects/erp-multiusuario/01-dashboard.webp",
+        title: "Navegação Completa pelos Módulos do Zuse Labs ERP (Vídeo)",
+      },
+      {
+        type: "image",
+        src: "/projects/erp-multiusuario/02-clientes.webp",
+        title: "02 · Gestão de Clientes PJ, Contratos e Health Score",
+      },
+      {
+        type: "image",
+        src: "/projects/erp-multiusuario/03-financeiro.webp",
+        title: "03 · Visão Geral Financeira, Receitas e Despesas",
+      },
+      {
+        type: "image",
+        src: "/projects/erp-multiusuario/04-notas-fiscais.webp",
+        title: "04 · Central de Notas Fiscais (NFS-e / XML)",
+      },
+      {
+        type: "image",
+        src: "/projects/erp-multiusuario/05-tarefas.webp",
+        title: "05 · Gestão de Tarefas e Entregas da Equipe",
+      },
+      {
+        type: "image",
+        src: "/projects/erp-multiusuario/06-cofre.webp",
+        title: "06 · Cofre Seguro de Credenciais Corporativas",
+      },
+      {
+        type: "image",
+        src: "/projects/erp-multiusuario/07-logs-auditoria.webp",
+        title: "07 · Logs Administrativos e Auditoria de Acessos",
+      },
+    ],
+    editorial: {
+      summary: [
+        "O Zuse Labs ERP é o aplicativo desktop multiplataforma desenvolvido internamente pela Zuse Labs para unificar a gestão financeira, fiscal, comercial e operacional de empresas B2B e prestadoras de serviço. Em vez de pagar por cinco SaaS desconexos, a diretoria acompanha receita recorrente (MRR), despesas, margem líquida, notas fiscais, tarefas e credenciais em uma única estação desktop rápida.",
+        "Para o mercado de PMEs, consultorias e software houses, o sistema entrega governança real: monitora automaticamente o limite de faturamento fiscal com alertas preventivos, vincula notas fiscais (NFS-e/XML) aos contratos ativos e registra cada ação sensível em logs administrativos auditáveis.",
+      ],
+      sections: [
+        {
+          kicker: "01 // O QUE O SISTEMA FAZ",
+          title: "Painel executivo, controle fiscal preventivo e gestão de clientes B2B",
+          paragraphs: [
+            "Logo na abertura, o Dashboard Executivo consolida receita mensal, composição entre MRR recorrente e projetos pontuais, despesas fixas e variáveis, saldo líquido, margem operacional, notas fiscais pendentes e monitoramento em barra do teto fiscal (MEI / Simples Nacional).",
+            "Os módulos integrados cobrem toda a rotina da empresa: cadastro de clientes PJ com contratos vigentes, receitas e despesas detalhadas, repositório de notas fiscais (NFS-e), gestão de tarefas distribuídas por responsável, cofre de credenciais com controle de acesso e trilha completa de logs administrativos.",
+          ],
+          figure: {
+            type: "image",
+            src: "/projects/erp-multiusuario/01-dashboard.webp",
+            title: "Dashboard Executivo do Zuse Labs ERP com métricas financeiras e alerta fiscal",
+          },
+        },
+        {
+          kicker: "02 // SOLUÇÃO PARA O MERCADO E PARA QUEM",
+          title: "Velocidade de aplicativo nativo para founders, gestores financeiros e operações B2B",
+          paragraphs: [
+            "Desenhado para sócios-diretores, gerentes administrativos e equipes enxutas que precisam de controle rigoroso sem a lentidão de ERPs legados, o aplicativo roda nativamente em Windows, Linux e macOS via Electron + React 19, oferecendo busca instantânea (Ctrl+K) entre clientes, tarefas, notas e segredos.",
+          ],
+          figure: {
+            type: "image",
+            src: "/projects/erp-multiusuario/04-notas-fiscais.webp",
+            title: "Central de Notas Fiscais (NFS-e) e organização documental integrada",
+          },
+        },
+      ],
     },
   },
   {
-    slug: "veritas-aml",
-    name: "Veritas AML Engine",
+    slug: "poupabyte",
+    name: "PoupaByte",
     category: "ia",
     tagline:
-      "Motor de inteligência artificial para detecção de lavagem de dinheiro e análise de grafos transacionais.",
+      "Plataforma web e Android (Capacitor) de inteligência financeira com planejamento de fluxo de caixa, leitura de extratos PDF e assistente IA P.E.N.N.Y.",
     context:
-      "Construído para instituições financeiras e fintechs que processam bilhões em volume mensal sob regulação rigorosa do Banco Central.",
+      "Pessoas físicas, profissionais autônomos e microempreendedores enfrentam grande dificuldade para transformar extratos bancários em decisões práticas: aplicativos tradicionais exigem preenchimento manual exaustivo e não oferecem orientação contextual sobre limites, metas e patrimônio.",
     challenge:
-      "Reduzir o excesso de falsos positivos dos motores baseados apenas em regras estáticas sem perder sensibilidade a esquemas complexos.",
+      "Entregar uma experiência financeira multiplataforma (Web + app Android nativo) com onboarding guiado, importação inteligente de extratos em PDF, visualizações claras de fluxo de caixa e uma assistente de inteligência artificial capaz de analisar gastos e responder dúvidas financeiras em linguagem natural.",
     solution:
-      "Pipeline de Graph Neural Networks combinado a scoring explicável em tempo real e console investigativo para analistas de compliance.",
+      "Aplicação construída em Next.js 16, React 19, TypeScript, Tailwind CSS e Capacitor (Android), combinando painéis interativos em Recharts, parser de extratos bancários com pdfjs-dist, gestão de lançamentos, orçamentos por categoria, metas, patrimônio e a assistente virtual P.E.N.N.Y. conectada via OpenRouter.",
     result:
-      "Queda de 71% em falsos positivos e geração automática de dossiês auditáveis para reporte regulatório.",
-    stack: ["Python", "PyTorch", "Neo4j", "Kafka", "React"],
+      "Controle financeiro completo acessível tanto no navegador quanto no celular Android, reduzindo o atrito de registro manual por meio da importação de extratos e oferecendo orientação personalizada sob demanda via IA.",
+    stack: ["Next.js", "React 19", "TypeScript", "Capacitor", "Android", "OpenRouter"],
     defaultDevice: "laptop",
+    gridSpan: "wide",
     year: "2026",
     screens: {
       laptop: {
         type: "image",
-        src: "/projects/mock/veritas-aml.svg",
+        src: "/projects/poupabyte/01-entrada.webp",
+      },
+      phone: {
+        type: "image",
+        src: "/projects/poupabyte/02-dashboard.webp",
       },
     },
-  },
-  {
-    slug: "sentinel-soc",
-    name: "Sentinel SOC 360",
-    category: "seguranca",
-    tagline:
-      "Central de operações de cibersegurança (SIEM/SOAR) com correlação automática e resposta a incidentes.",
-    context:
-      "Plataforma de defesa cibernética para equipes de segurança monitorarem endpoints, clouds híbridas e perímetros de rede em um único painel.",
-    challenge:
-      "Consolidar logs fragmentados de múltiplos provedores e conter ameaças laterais em minutos, não em horas.",
-    solution:
-      "Ingestão distribuída com correlação de regras MITRE ATT&CK e playbooks automatizados de isolamento de host e revogação de sessões.",
-    result:
-      "Tempo médio de contenção (MTTR) reduzido para menos de 3 minutos em incidentes críticos.",
-    stack: ["Rust", "ClickHouse", "OpenTelemetry", "Next.js", "Kubernetes"],
-    defaultDevice: "laptop",
-    year: "2026",
-    screens: {
-      laptop: {
+    media: [
+      {
         type: "image",
-        src: "/projects/mock/sentinel-soc.svg",
+        src: "/projects/poupabyte/01-entrada.webp",
+        title: "01 · Apresentação PoupaByte — Inteligência Financeira Multiplataforma",
       },
-    },
-  },
-  {
-    slug: "agroflow-erp",
-    name: "AgroFlow Gestão Agrícola",
-    category: "software",
-    tagline:
-      "Gestão de safras, maquinário, custos por talhão e rastreabilidade de grãos para cooperativas.",
-    context:
-      "Plataforma operacional voltada ao agronegócio de larga escala, conectando apontamentos de campo ao controle financeiro da safra.",
-    challenge:
-      "Operar com sincronização confiável em fazendas sem conectividade estável e consolidar margem real por hectare.",
-    solution:
-      "ERP web + coletor offline-first com georreferenciamento de talhões, controle de insumos e apuração automática de custo por saca.",
-    result:
-      "Visibilidade diária de produtividade em mais de 48 mil hectares monitorados.",
-    stack: ["TypeScript", "Next.js", "PostGIS", "PostgreSQL", "PWA"],
-    defaultDevice: "laptop",
-    year: "2025",
-    screens: {
-      laptop: {
+      {
+        type: "video",
+        src: "/projects/poupabyte/presentation.mp4",
+        poster: "/projects/poupabyte/01-entrada.webp",
+        title: "Navegação Completa do PoupaByte e Assistente P.E.N.N.Y. (Vídeo)",
+      },
+      {
         type: "image",
-        src: "/projects/mock/agroflow-erp.svg",
+        src: "/projects/poupabyte/02-dashboard.webp",
+        title: "02 · Visão Geral Mensal e Saldo Disponível",
       },
-    },
-  },
-  {
-    slug: "aura-copilot-juridico",
-    name: "Aura Copiloto Jurídico",
-    category: "ia",
-    tagline:
-      "Assistente jurídico com RAG sobre jurisprudência do STJ/STF, revisão contratual e controle de prazos.",
-    context:
-      "Criado para escritórios corporativos e departamentos jurídicos que revisam centenas de contratos e pareceres por mês.",
-    challenge:
-      "Acelerar a revisão de cláusulas de risco garantindo citações verificáveis e sigilo absoluto dos documentos dos clientes.",
-    solution:
-      "Arquitetura RAG isolada por tenant com indexação híbrida de precedentes, comparação automática de minutas e trilha de auditoria.",
-    result:
-      "Redução de 74% no tempo médio de análise contratual com 99,1% de aderência documental.",
-    stack: ["Python", "FastAPI", "Qdrant", "Next.js", "TypeScript"],
-    defaultDevice: "laptop",
-    year: "2026",
-    screens: {
-      laptop: {
+      {
         type: "image",
-        src: "/projects/mock/aura-copilot-juridico.svg",
+        src: "/projects/poupabyte/03-movimentacoes.webp",
+        title: "03 · Gestão de Lançamentos e Importação de Extrato PDF",
       },
-    },
-  },
-  {
-    slug: "vortex-fleet",
-    name: "Vortex Gestão de Frotas",
-    category: "software",
-    tagline:
-      "Torre de controle logística com roteirização dinâmica, telemetria embarcada e manutenção preditiva.",
-    context:
-      "Sistema desenvolvido para transportadoras rodoviárias que operam rotas interestaduais com cargas de alto valor agregado.",
-    challenge:
-      "Reduzir ociosidade de veículos, consumo de combustível e atrasos de entrega causados por falhas mecânicas inesperadas.",
-    solution:
-      "Painel geoespacial em tempo real integrado a rastreadores OBD-II, motor de roteirização e alertas automáticos de revisão preventiva.",
-    result:
-      "Economia de 14% em diesel e índice OTIF elevado para 97,4% nas entregas.",
-    stack: ["Next.js", "Node.js", "Mapbox", "Redis", "PostgreSQL"],
-    defaultDevice: "laptop",
-    year: "2025",
-    screens: {
-      laptop: {
+      {
         type: "image",
-        src: "/projects/mock/vortex-fleet.svg",
+        src: "/projects/poupabyte/04-planejamento.webp",
+        title: "04 · Planejamento de Fluxo de Caixa e Limites",
       },
-    },
-  },
-  {
-    slug: "aegis-vault-iam",
-    name: "Aegis Vault & IAM",
-    category: "seguranca",
-    tagline:
-      "Cofre corporativo de credenciais, gestão de identidades Zero Trust e auditoria de acessos privilegiados.",
-    context:
-      "Solução de governança de acessos para empresas com equipes distribuídas e ambientes multi-cloud sujeitos à ISO 27001 e LGPD.",
-    challenge:
-      "Eliminar senhas compartilhadas, chaves estáticas em repositórios e aprovações manuais sem fricção para a engenharia.",
-    solution:
-      "Cofre criptografado com rotação automática de segredos, acesso Just-in-Time (JIT) e logs imutáveis de cada sessão privilegiada.",
-    result:
-      "100% das identidades protegidas com MFA e aprovação direta em auditoria externa de segurança.",
-    stack: ["Go", "HSM / KMS", "OIDC", "Next.js", "PostgreSQL"],
-    defaultDevice: "laptop",
-    year: "2025",
-    screens: {
-      laptop: {
+      {
         type: "image",
-        src: "/projects/mock/aegis-vault-iam.svg",
+        src: "/projects/poupabyte/05-metas-patrimonio.webp",
+        title: "05 · Objetivos Financeiros e Evolução Patrimonial",
       },
-    },
-  },
-  {
-    slug: "pulse-noc-monitor",
-    name: "Pulse NOC Sustentação",
-    category: "suporte",
-    tagline:
-      "Monitoramento proativo 24/7 de infraestrutura híbrida, SLAs automatizados e gestão de incidentes.",
-    context:
-      "Console operacional utilizado para sustentar ambientes críticos de clientes em nuvem e on-premise com alta disponibilidade.",
-    challenge:
-      "Antecipar degradações de banco de dados, filas e certificados antes que impactem os usuários finais.",
-    solution:
-      "Coleta unificada via Prometheus/OpenTelemetry, correlação de alertas sem ruído e escalonamento automático com runbooks integrados.",
-    result:
-      "Disponibilidade sustentada de 99,99% e redução de 80% em alertas falsos na operação.",
-    stack: ["Prometheus", "Grafana", "Go", "Next.js", "Docker"],
-    defaultDevice: "laptop",
-    year: "2026",
-    screens: {
-      laptop: {
+      {
         type: "image",
-        src: "/projects/mock/pulse-noc-monitor.svg",
+        src: "/projects/poupabyte/06-assistente-penny.webp",
+        title: "06 · Assistente Virtual Financeira P.E.N.N.Y. (IA)",
       },
-    },
-  },
-  {
-    slug: "lumen-fintech-core",
-    name: "Lumen Core Bancário",
-    category: "software",
-    tagline:
-      "Ledger contábil de alta concorrência, conciliação Pix em tempo real e portal de tesouraria.",
-    context:
-      "Infraestrutura financeira sob medida para instituições de pagamento e marketplaces com split complexo de recebíveis.",
-    challenge:
-      "Garantir consistência contábil estrita sob picos de milhares de transações por segundo sem travamentos de banco.",
-    solution:
-      "Ledger double-entry idempotente em Go e PostgreSQL particionado, com conciliação automática D+0 e painel executivo de liquidez.",
-    result:
-      "Mais de R$ 180 milhões conciliados diariamente com 100% de integridade contábil.",
-    stack: ["Go", "PostgreSQL", "Kafka", "Next.js", "TypeScript"],
-    defaultDevice: "laptop",
-    year: "2026",
-    screens: {
-      laptop: {
-        type: "image",
-        src: "/projects/mock/lumen-fintech-core.svg",
-      },
-    },
-  },
-  {
-    slug: "synth-vision-qa",
-    name: "SynthVision Inspeção",
-    category: "ia",
-    tagline:
-      "Visão computacional embarcada para detecção de microdefeitos em linhas de montagem a 120 fps.",
-    context:
-      "Sistema de controle de qualidade industrial operando na borda (edge AI) para indústrias metalmecânicas e automotivas.",
-    challenge:
-      "Inspecionar peças em alta velocidade com precisão submilimétrica onde a inspeção humana sofria fadiga visual.",
-    solution:
-      "Modelos de segmentação otimizados em TensorRT rodando em gateways industriais com dashboard de rastreabilidade por lote.",
-    result:
-      "Precisão de 99,84% na detecção de microfissuras e queda de 63% no índice de retrabalho.",
-    stack: ["Python", "TensorRT", "CUDA", "FastAPI", "React"],
-    defaultDevice: "laptop",
-    year: "2025",
-    screens: {
-      laptop: {
-        type: "image",
-        src: "/projects/mock/synth-vision-qa.svg",
-      },
-    },
-  },
-  {
-    slug: "atlas-gov-compras",
-    name: "Atlas Compras Públicas",
-    category: "software",
-    tagline:
-      "Portal de licitações, pregões eletrônicos e compliance documental adaptado à Lei 14.133.",
-    context:
-      "Plataforma de governança para órgãos públicos e consórcios municipais digitalizarem todo o ciclo de compras e contratos.",
-    challenge:
-      "Integrar pesquisa de preços, pareceres, atas e publicação no PNCP sem planilhas paralelas ou risco de apontamento em tribunais de contas.",
-    solution:
-      "Workflow digital completo com geração automática de ETP/TR, assinatura eletrônica e sincronização nativa com a API do PNCP.",
-    result:
-      "Economia média de 19% nas aquisições e 100% dos processos auditáveis em clique único.",
-    stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Gov.br SSO"],
-    defaultDevice: "laptop",
-    year: "2025",
-    screens: {
-      laptop: {
-        type: "image",
-        src: "/projects/mock/atlas-gov-compras.svg",
-      },
-    },
-  },
-  {
-    slug: "bastion-pentest-hub",
-    name: "Bastion AppSec Hub",
-    category: "seguranca",
-    tagline:
-      "Gestão contínua de vulnerabilidades, SAST/DAST em pipelines CI/CD e relatórios executivos OWASP.",
-    context:
-      "Plataforma de segurança ofensiva e defensiva para times de engenharia corrigirem brechas antes do deploy em produção.",
-    challenge:
-      "Unificar achados de pentests manuais, scanners de dependências e análise de código em um fluxo acionável para desenvolvedores.",
-    solution:
-      "Orquestrador integrado ao GitHub Actions com priorização por explorabilidade real, SLAs de correção e reteste automatizado.",
-    result:
-      "Zero vulnerabilidades críticas em produção ao longo de 124 repositórios monitorados.",
-    stack: ["TypeScript", "Next.js", "Semgrep", "Docker", "PostgreSQL"],
-    defaultDevice: "laptop",
-    year: "2026",
-    screens: {
-      laptop: {
-        type: "image",
-        src: "/projects/mock/bastion-pentest-hub.svg",
-      },
-    },
-  },
-  {
-    slug: "echo-voice-agent",
-    name: "Echo Central de Voz IA",
-    category: "ia",
-    tagline:
-      "Agente conversacional de voz com baixa latência para triagem de sinistros e atendimento 24h.",
-    context:
-      "Desenvolvido para seguradoras e centrais de assistência que lidam com picos imprevisíveis de ligações emergenciais.",
-    challenge:
-      "Substituir URAs rígidas de teclas por conversas naturais em português brasileiro com resposta abaixo de 400ms.",
-    solution:
-      "Orquestração full-duplex via WebRTC com ASR/TTS neural, detecção de interrupção e integração direta ao CRM de sinistros.",
-    result:
-      "84% das ocorrências resolvidas no primeiro contato com nota média de satisfação 4,9/5.",
-    stack: ["Python", "WebRTC", "LiveKit", "OpenAI Realtime", "Next.js"],
-    defaultDevice: "laptop",
-    year: "2026",
-    screens: {
-      laptop: {
-        type: "image",
-        src: "/projects/mock/echo-voice-agent.svg",
-      },
-    },
-  },
-  {
-    slug: "helios-service-desk",
-    name: "Helios Enterprise Desk",
-    category: "suporte",
-    tagline:
-      "Central de sustentação de TI corporativa com catálogo ITIL v4, automação de chamados e gestão de ativos.",
-    context:
-      "Plataforma construída para operações de TI que atendem centenas de colaboradores em múltiplas filiais.",
-    challenge:
-      "Organizar chamados dispersos em e-mail e WhatsApp, controlar inventário de equipamentos e dar transparência aos SLAs.",
-    solution:
-      "Portal de autoatendimento com triagem inteligente, CMDB integrado, automação de onboarding e painéis executivos de desempenho.",
-    result:
-      "Cumprimento de 98,6% dos SLAs e tempo médio de primeira resposta reduzido para 11 minutos.",
-    stack: ["Next.js", "TypeScript", "PostgreSQL", "Redis", "Tailwind CSS"],
-    defaultDevice: "laptop",
-    year: "2025",
-    screens: {
-      laptop: {
-        type: "image",
-        src: "/projects/mock/helios-service-desk.svg",
-      },
+    ],
+    editorial: {
+      summary: [
+        "O PoupaByte é uma plataforma multiplataforma (Web e aplicativo Android via Capacitor) desenvolvida para simplificar o planejamento financeiro pessoal e de profissionais autônomos. Ele reúne visão geral mensal, lançamentos, fluxo de caixa, limites de orçamento, metas, patrimônio, relatórios analíticos e a assistente virtual P.E.N.N.Y. em uma interface limpa e responsiva.",
+        "No mercado de fintechs e educação financeira, o PoupaByte resolve a principal causa de abandono de apps de finanças: a fricção operacional. Com importação automatizada de extratos em PDF, arquitetura rápida com privacidade local e análises assistidas por IA, o usuário entende para onde o dinheiro está indo em segundos.",
+      ],
+      sections: [
+        {
+          kicker: "01 // O QUE O SISTEMA FAZ",
+          title: "Do extrato bancário em PDF ao planejamento assistido pela IA P.E.N.N.Y.",
+          paragraphs: [
+            "A plataforma oferece 10 módulos integrados: Visão Geral, Movimentações, Planejamento de Fluxo de Caixa, Objetivos, Orçamentos e Limites, Patrimônio/Investimentos, Análises Gráficas, Categorias, Perfil e a assistente conversacional P.E.N.N.Y.",
+            "Por meio da rota dedicada de importação de extratos (pdfjs-dist) e da API de IA (OpenRouter), o usuário evita digitação manual repetitiva e recebe insights claros sobre sobra mensal, estouro de limites e progresso das metas.",
+          ],
+          figure: {
+            type: "image",
+            src: "/projects/poupabyte/02-dashboard.webp",
+            title: "Dashboard mensal do PoupaByte com leitura rápida de saldo e atalhos para a IA Penny",
+          },
+        },
+        {
+          kicker: "02 // SOLUÇÃO PARA O MERCADO E PARA QUEM",
+          title: "Base única Web + Android para usuários finais, autônomos e programas de educação financeira",
+          paragraphs: [
+            "Desenvolvido para consumidores modernos, freelancers e empresas que buscam soluções white-label de bem-estar financeiro, o PoupaByte utiliza exportação estática em Next.js integrada ao Capacitor para distribuir o mesmo código tanto na web quanto em APK Android nativo — reduzindo custos de manutenção pela metade.",
+          ],
+          figure: {
+            type: "image",
+            src: "/projects/poupabyte/06-assistente-penny.webp",
+            title: "Assistente virtual P.E.N.N.Y. integrada ao contexto financeiro do usuário",
+          },
+        },
+      ],
     },
   },
 ]

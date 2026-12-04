@@ -1,0 +1,10 @@
+﻿{
+    "slug":  "chave-crm",
+    "compositionId":  "ChaveCrm",
+    "durationInFrames":  780,
+    "fps":  30,
+    "width":  1920,
+    "height":  1080,
+    "status":  "approved",
+    "entry":  "./projects/chave-crm/Composition"
+}

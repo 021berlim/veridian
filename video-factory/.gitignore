@@ -1,0 +1,5 @@
+node_modules/
+build-bundle/
+references/*.mp4
+references/frames/
+out/

@@ -1,0 +1,338 @@
+{
+  "generatedAt": "2026-12-04",
+  "sourceRegistry": "data/projects.ts",
+  "totalProjects": 9,
+  "projects": [
+    {
+      "slug": "fernanda-talavera",
+      "nomeSistema": "Fernanda Talavera — Vitrine Imobiliária",
+      "empresaCliente": "Fernanda Talavera Corretora",
+      "segmento": "Mercado Imobiliário de Alto Padrão",
+      "categoria": "software",
+      "funcionalidadesReais": [
+        "Hero editorial arquitetural com carregamento sub-segundo",
+        "Curadoria de empreendimentos com diferenciais construtivos e plantas",
+        "Seção de arquitetura inteligente e luz natural",
+        "Simulação de financiamento e agendamento consultivo direto",
+        "Experiência mobile calibrada para conversão de leads do Instagram"
+      ],
+      "stack": ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Vercel"],
+      "paleta": {
+        "mode": "light-editorial",
+        "background": "#0E0E10",
+        "surface": "#FFFFFF",
+        "primary": "#C9A86A",
+        "secondary": "#1A1A1E",
+        "text": "#0A0A0A",
+        "textOnDark": "#F5F5F5",
+        "muted": "#737373"
+      },
+      "fontes": {
+        "heading": "Inter, system-ui, sans-serif",
+        "body": "Inter, system-ui, sans-serif"
+      },
+      "logo": null,
+      "telasPrincipais": [
+        "Hero Editorial",
+        "Vitrine de Empreendimentos",
+        "Curadoria e Diferenciais",
+        "Simulação e Atendimento Consultivo",
+        "Versão Mobile"
+      ]
+    },
+    {
+      "slug": "chave-crm",
+      "nomeSistema": "C.H.A.V.E.",
+      "empresaCliente": "Operação Comercial Imobiliária (Cliente Zuse)",
+      "segmento": "CRM Desktop & IA para Mercado Imobiliário",
+      "categoria": "software",
+      "funcionalidadesReais": [
+        "Hub visual de empreendimentos com busca por bairro, distância e faixa de financiamento",
+        "Funil Kanban de vendas em 6 estágios integrado ao WhatsApp",
+        "Central de conversas WhatsApp com ficha lateral de lead (renda, FGTS, interesse)",
+        "Base de conhecimento RAG indexada (plantas, tabelas e regras comerciais)",
+        "Rodízio automático multi-provedor de IA e leitura OCR local",
+        "Agenda integrada de visitas e retornos"
+      ],
+      "stack": ["Electron", "React 19", "TypeScript", "SQLite", "Tailwind CSS", "Gemini / LLMs", "WhatsApp (Baileys)"],
+      "paleta": {
+        "mode": "dark",
+        "background": "#0B0F17",
+        "surface": "#121826",
+        "primary": "#22C55E",
+        "secondary": "#38BDF8",
+        "text": "#F8FAFC",
+        "muted": "#94A3B8"
+      },
+      "fontes": {
+        "heading": "Inter, system-ui, sans-serif",
+        "body": "Inter, system-ui, sans-serif"
+      },
+      "logo": null,
+      "telasPrincipais": [
+        "Hub de Empreendimentos",
+        "Funil Kanban 6 Estágios",
+        "Central de Conversas WhatsApp + CRM",
+        "Base de Conhecimento RAG",
+        "Configurações de IA Multi-Provedor e OCR",
+        "Agenda de Visitas"
+      ]
+    },
+    {
+      "slug": "maricafc-ecommerce",
+      "nomeSistema": "Maricá FC Store",
+      "empresaCliente": "Maricá Futebol Clube",
+      "segmento": "E-commerce Esportivo Oficial de Clube",
+      "categoria": "software",
+      "funcionalidadesReais": [
+        "Hero oficial de coleções de jogo com seleção rápida de variação e tamanho",
+        "Mega Menu hierárquico de categorias (Uniforme de Jogo, Treino, Torcedor, Outlet)",
+        "Prateleiras dinâmicas (Mais Vendidos, Lançamentos, Para Você)",
+        "Experiência Compre por Jogador vinculada ao elenco oficial",
+        "Página de produto com grade de estoque, 10% OFF no PIX e parcelamento",
+        "Camada StoreRepository desacoplada (JSON ou PostgreSQL)"
+      ],
+      "stack": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
+      "paleta": {
+        "mode": "dark-navy-garnet",
+        "background": "#0A1E46",
+        "surface": "#FFFFFF",
+        "primary": "#9E1B32",
+        "secondary": "#D5B576",
+        "accent": "#003882",
+        "text": "#FFFFFF",
+        "muted": "#94A3B8"
+      },
+      "fontes": {
+        "heading": "Inter, Helvetica Neue, Arial, sans-serif",
+        "body": "Inter, Helvetica Neue, Arial, sans-serif"
+      },
+      "logo": null,
+      "telasPrincipais": [
+        "Hero Coleção Oficial",
+        "Prateleiras de Lançamentos",
+        "Compre por Jogador",
+        "Catálogo de Uniformes com Filtros",
+        "Detalhe do Produto com PIX"
+      ]
+    },
+    {
+      "slug": "backstage-site",
+      "nomeSistema": "Backstage",
+      "empresaCliente": "Backstage",
+      "segmento": "Gerenciamento de Players de FiveM via Discord",
+      "categoria": "software",
+      "funcionalidadesReais": [
+        "Portal oficial com contador de players online no FiveM, guia Como Jogar e notícias/patch notes",
+        "Login integrado via Discord OAuth2 + JWT e vínculo Steam",
+        "Allowlist de players com sincronização automática de cargos no Discord",
+        "Loja de diamantes via PIX (AbacatePay) com controle de estoque e cupons",
+        "Suporte em tempo real via Socket.IO e painel administrativo para a staff"
+      ],
+      "stack": ["Next.js", "TypeScript", "Node.js", "Socket.IO", "Prisma", "MySQL", "Redis", "Docker"],
+      "paleta": {
+        "mode": "dark",
+        "background": "#090504",
+        "surface": "#16100D",
+        "primary": "#FB6018",
+        "secondary": "#DD4C07",
+        "text": "#FFF7F2",
+        "muted": "#D9B5A2"
+      },
+      "fontes": {
+        "heading": "Inter, system-ui, sans-serif",
+        "body": "Inter, system-ui, sans-serif"
+      },
+      "logo": "logos/backstage-site.png",
+      "telasPrincipais": [
+        "Portal Backstage & Players Online",
+        "Guia Como Jogar",
+        "Loja de Diamantes (PIX)",
+        "Notícias e Patch Notes",
+        "Login via Discord OAuth2"
+      ]
+    },
+    {
+      "slug": "e-ppgfil",
+      "nomeSistema": "e-PPGFIL · UERJ",
+      "empresaCliente": "PPGFIL — Programa de Pós-Graduação em Filosofia (UERJ)",
+      "segmento": "GovTech / EdTech — Gestão Acadêmica e Protocolos",
+      "categoria": "software",
+      "funcionalidadesReais": [
+        "Abertura de solicitações acadêmicas sem necessidade de cadastro ou senha (via CPF)",
+        "Consulta pública de andamento por CPF e número de protocolo",
+        "Catálogo centralizado dos 15 formulários oficiais e dúvidas frequentes regimentais",
+        "Painel administrativo com quadro Kanban drag-and-drop de tramitação",
+        "Upload seguro de anexos via AWS S3 presigned URLs e comprovante PDF com QR Code",
+        "Gestão de corpo docente, linhas de pesquisa e trilha de auditoria"
+      ],
+      "stack": ["Next.js", "React", "TypeScript", "PostgreSQL", "Redis", "AWS S3"],
+      "paleta": {
+        "mode": "light",
+        "background": "#F9F8F6",
+        "surface": "#FFFFFF",
+        "primary": "#7A1C32",
+        "secondary": "#1E293B",
+        "text": "#171717",
+        "muted": "#64748B"
+      },
+      "fontes": {
+        "heading": "Nunito, Inter, system-ui, sans-serif",
+        "body": "Nunito, Inter, system-ui, sans-serif"
+      },
+      "logo": null,
+      "telasPrincipais": [
+        "Portal de Serviços Acadêmicos",
+        "Abertura de Solicitação sem Senha",
+        "Consulta de Protocolo em Tempo Real",
+        "Catálogo de Formulários Oficiais",
+        "Kanban da Secretaria & Auditoria"
+      ]
+    },
+    {
+      "slug": "sr-ifch",
+      "nomeSistema": "SR-IFCH · UERJ",
+      "empresaCliente": "IFCH — Instituto de Filosofia e Ciências Humanas (UERJ)",
+      "segmento": "GovTech / Facilities — Gestão Institucional de Espaços",
+      "categoria": "software",
+      "funcionalidadesReais": [
+        "Portal autenticado com governança de acesso (Supabase Auth sem cadastros públicos)",
+        "Calendário mensal interativo de reservas de auditórios e salas (fuso São Paulo)",
+        "Gestão de reservas filtradas por grupo departamental ativo",
+        "Painel de Minhas Reservas com prevenção automática de conflitos de horário",
+        "Módulo administrativo de auditórios, grupos e usuários por convite com auditoria"
+      ],
+      "stack": ["Next.js", "React", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS"],
+      "paleta": {
+        "mode": "light",
+        "background": "#F8FAFC",
+        "surface": "#FFFFFF",
+        "primary": "#0F172A",
+        "secondary": "#2563EB",
+        "text": "#0F172A",
+        "muted": "#64748B"
+      },
+      "fontes": {
+        "heading": "Inter, system-ui, sans-serif",
+        "body": "Inter, system-ui, sans-serif"
+      },
+      "logo": null,
+      "telasPrincipais": [
+        "Portal de Acesso Institucional",
+        "Calendário Mensal de Auditórios",
+        "Fluxo de Nova Reserva sem Conflito",
+        "Gestão Administrativa de Grupos e Usuários"
+      ]
+    },
+    {
+      "slug": "cortana",
+      "nomeSistema": "CORTANA",
+      "empresaCliente": "Zuse Labs — Divisão de IA Local-First",
+      "segmento": "Assistente Pessoal por IA Local & Privacidade",
+      "categoria": "ia",
+      "funcionalidadesReais": [
+        "HUD cibernética 3D em Three.js com orbe volumétrico (2.400+700 partículas) e 22 filamentos sinápticos",
+        "Processamento de voz 100% local (whisper.cpp AVX2 6.2x realtime + Piper TTS neural 88ms)",
+        "Reconhecimento facial opt-in em CPU (RetinaFace + ArcFace ONNX) com embeddings cifrados em AES-256-GCM",
+        "Runtime Electron com sandbox rigoroso, safeStorage e Fastify Core Supervisor",
+        "Ecossistema modular de plugins (@cortana/plugin-sdk) com manifesto de permissões"
+      ],
+      "stack": ["Next.js", "React", "TypeScript", "Electron", "Three.js", "Python", "Fastify", "SQLite"],
+      "paleta": {
+        "mode": "dark-cyber",
+        "background": "#040B24",
+        "surface": "#071A4D",
+        "primary": "#1E6BFF",
+        "secondary": "#4DE3FF",
+        "accent": "#8A7BFF",
+        "ok": "#3DFFB5",
+        "text": "#EAF6FF",
+        "muted": "#8FB8FF"
+      },
+      "fontes": {
+        "heading": "Inter, system-ui, sans-serif",
+        "body": "Inter, system-ui, sans-serif"
+      },
+      "logo": null,
+      "telasPrincipais": [
+        "HUD Espacial com Orbe Volumétrico 3D",
+        "Pipeline de Voz Local em Tempo Real",
+        "Visão Computacional & Criptografia Local",
+        "Design System @cortana/ui-kit e Plugins"
+      ]
+    },
+    {
+      "slug": "erp-multiusuario",
+      "nomeSistema": "Zuse Labs ERP",
+      "empresaCliente": "Operação Corporativa B2B (Zuse Labs)",
+      "segmento": "ERP Desktop Multiplataforma — Gestão Financeira e Fiscal",
+      "categoria": "software",
+      "funcionalidadesReais": [
+        "Dashboard executivo com receita mensal, MRR recorrente, despesas e margem líquida",
+        "Monitoramento preventivo de enquadramento fiscal (teto MEI / Simples Nacional)",
+        "Gestão de clientes PJ com contratos vigentes e Health Score",
+        "Central de Notas Fiscais (NFS-e / XML) e fluxo financeiro de receitas e despesas",
+        "Gestão de tarefas da equipe, cofre criptografado de credenciais e logs administrativos",
+        "Busca global instantânea (Ctrl+K) em aplicativo desktop Electron"
+      ],
+      "stack": ["Electron", "React 19", "TypeScript", "Vite", "Tailwind CSS", "Recharts"],
+      "paleta": {
+        "mode": "dark",
+        "background": "#0B0B0D",
+        "surface": "#121316",
+        "primary": "#C72C3B",
+        "secondary": "#10B981",
+        "text": "#FFFFFF",
+        "muted": "#8A8F98"
+      },
+      "fontes": {
+        "heading": "Space Grotesk, Inter, system-ui, sans-serif",
+        "body": "Inter, system-ui, sans-serif"
+      },
+      "logo": null,
+      "telasPrincipais": [
+        "Dashboard Executivo & Alerta Fiscal",
+        "Carteira de Clientes PJ & Contratos",
+        "Financeiro & Notas Fiscais (NFS-e)",
+        "Tarefas, Cofre de Credenciais e Auditoria"
+      ]
+    },
+    {
+      "slug": "poupabyte",
+      "nomeSistema": "PoupaByte",
+      "empresaCliente": "PoupaByte Finanças Inteligentes",
+      "segmento": "Fintech — Inteligência Financeira Web & Android",
+      "categoria": "ia",
+      "funcionalidadesReais": [
+        "Visão geral mensal com saldo disponível, sobra do mês e resumo rápido",
+        "Gestão de movimentações e importação automatizada de extratos bancários em PDF",
+        "Planejamento de fluxo de caixa, limites de orçamento por categoria e alertas",
+        "Acompanhamento de objetivos financeiros e evolução patrimonial",
+        "Assistente virtual financeira P.E.N.N.Y. integrada via IA (OpenRouter)",
+        "Base única Web + aplicativo Android nativo via Capacitor"
+      ],
+      "stack": ["Next.js", "React 19", "TypeScript", "Capacitor", "Android", "OpenRouter"],
+      "paleta": {
+        "mode": "dark",
+        "background": "#14161A",
+        "surface": "#1E2128",
+        "primary": "#C72C3B",
+        "secondary": "#166534",
+        "accent": "#22C55E",
+        "text": "#F5F7FB",
+        "muted": "#9CA3AF"
+      },
+      "fontes": {
+        "heading": "Inter, system-ui, sans-serif",
+        "body": "Inter, system-ui, sans-serif"
+      },
+      "logo": null,
+      "telasPrincipais": [
+        "Dashboard Mensal & Saldo Disponível",
+        "Lançamentos e Importação de Extrato PDF",
+        "Planejamento de Fluxo de Caixa & Metas",
+        "Assistente Virtual IA P.E.N.N.Y."
+      ]
+    }
+  ]
+}

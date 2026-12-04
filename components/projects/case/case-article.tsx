@@ -3,7 +3,7 @@
 import { useState } from "react"
 import Image from "next/image"
 import { motion } from "framer-motion"
-import { Code2, Database, Layers, Sparkles } from "lucide-react"
+import { Code2, Database, Layers, Maximize2, Sparkles } from "lucide-react"
 import {
   SiAndroid,
   SiDocker,
@@ -232,27 +232,40 @@ export function CaseArticle({ project }: CaseArticleProps) {
             <div className="space-y-6">
               {videoItems.map((vid) => (
                 <figure key={vid.src} className="space-y-2.5">
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#2b2d31] bg-[#0c0d10]">
+                  <div
+                    onClick={() => handleOpenZoom(vid.src)}
+                    className="group relative aspect-video w-full cursor-zoom-in overflow-hidden rounded-xl border border-[#2b2d31] bg-[#0c0d10] transition-colors hover:border-[#c72c3b]"
+                  >
                     <video
                       src={vid.src}
                       poster={vid.poster}
-                      controls
+                      autoPlay
+                      loop
                       muted
                       playsInline
-                      preload="metadata"
-                      className="h-full w-full object-cover"
+                      controls={false}
+                      disablePictureInPicture
+                      preload="auto"
+                      onPause={(e) => {
+                        void e.currentTarget.play().catch(() => {})
+                      }}
+                      className="pointer-events-none h-full w-full select-none bg-[#0b0b0d] object-contain"
                     />
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        handleOpenZoom(vid.src)
+                      }}
+                      aria-label="Expandir vídeo em tela cheia"
+                      className="absolute right-4 bottom-4 text-white/85 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] transition-transform duration-200 hover:scale-110 hover:text-white"
+                    >
+                      <Maximize2 className="h-5 w-5" />
+                    </button>
                   </div>
                   {vid.title && (
-                    <figcaption className="flex items-center justify-between px-0.5 font-mono text-xs text-[#8a8f98]">
+                    <figcaption className="px-0.5 font-mono text-xs text-[#8a8f98]">
                       <span>{vid.title}</span>
-                      <button
-                        type="button"
-                        onClick={() => handleOpenZoom(vid.src)}
-                        className="text-[#c72c3b] hover:underline"
-                      >
-                        Abrir em tela cheia ↗
-                      </button>
                     </figcaption>
                   )}
                 </figure>

@@ -1,0 +1,10 @@
+﻿{
+    "slug":  "backstage-site",
+    "compositionId":  "BackstageVault",
+    "durationInFrames":  780,
+    "fps":  30,
+    "width":  1920,
+    "height":  1080,
+    "status":  "approved",
+    "entry":  "./projects/backstage-site/Composition"
+}

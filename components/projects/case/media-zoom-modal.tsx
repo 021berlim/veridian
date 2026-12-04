@@ -204,16 +204,26 @@ export function MediaZoomModal({
               title={scale > 1 ? "Arraste para mover / Duplo clique para redefinir" : "Scroll do mouse para zoom / Duplo clique para aproximar"}
             >
               {currentItem.type === "video" ? (
-                <video
-                  src={currentItem.src}
-                  poster={currentItem.poster}
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  controls={false}
-                  className="max-w-full max-h-[82vh] w-auto h-auto object-contain select-none pointer-events-none"
-                />
+                <div
+                  onClick={onClose}
+                  title="Clique para reduzir o vídeo"
+                  className="relative cursor-zoom-out"
+                >
+                  <video
+                    src={currentItem.src}
+                    poster={currentItem.poster}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    controls={false}
+                    disablePictureInPicture
+                    onPause={(e) => {
+                      void e.currentTarget.play().catch(() => {})
+                    }}
+                    className="max-w-full max-h-[82vh] w-auto h-auto object-contain select-none pointer-events-none"
+                  />
+                </div>
               ) : (
                 <Image
                   src={currentItem.src}
