@@ -19,10 +19,6 @@ const OFFICIAL_SAME_AS = [
 
 const AREA_SERVED = [
   {
-    "@type": "AdministrativeArea",
-    name: "Rio de Janeiro",
-  },
-  {
     "@type": "Country",
     name: "Brasil",
   },

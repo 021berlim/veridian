@@ -7,7 +7,7 @@ export const siteConfig = {
   name: "Zuse Labs",
   tagline: "Você sonha, a gente compila.",
   description:
-    "A Zuse Labs é uma empresa de engenharia de software, infraestrutura de TI, cibersegurança e inteligência artificial que atende empresas no Rio de Janeiro e de forma remota em todo o Brasil. Desenvolvemos sistemas sob medida, plataformas web, ERP/CRM, sites corporativos e automações com IA para digitalizar processos, eliminar retrabalho e sustentar operações críticas em produção. Você sonha, a gente compila.",
+    "A Zuse Labs é uma empresa de engenharia de software, infraestrutura de TI, cibersegurança e inteligência artificial com atuação remota para empresas em todo o Brasil. Desenvolvemos sistemas sob medida, plataformas web, ERP/CRM, sites corporativos e automações com IA para digitalizar processos, eliminar retrabalho e sustentar operações críticas em produção.",
   url: "https://zuselabs.vercel.app",
   contact: {
     email: "atendimento.zuse@gmail.com",
@@ -32,7 +32,7 @@ export const siteConfig = {
     home: {
       title: "Zuse Labs | Software sob Medida, Sites, TI e IA para Empresas",
       description:
-        "Engenharia de software sob medida, sistemas ERP/CRM, sites corporativos, suporte de TI, cibersegurança e automação com IA no RJ e em todo o Brasil.",
+        "Engenharia de software sob medida, sistemas ERP/CRM, sites corporativos, suporte de TI, cibersegurança e automação com IA para empresas em todo o Brasil.",
     },
     contato: {
       title: "Iniciar Projeto e Diagnóstico Técnico | Zuse Labs",
@@ -221,9 +221,9 @@ export const faqs = [
       "Atendemos pequenas, médias e grandes empresas que precisam sair de planilhas e processos manuais, construir sistemas sob medida, lançar sites corporativos rápidos ou profissionalizar a sustentação e a segurança de TI.",
   },
   {
-    question: "A Zuse Labs atende apenas no Rio de Janeiro ou em todo o Brasil?",
+    question: "A Zuse Labs atende empresas em todo o Brasil?",
     answer:
-      "Atendemos empresas no Rio de Janeiro (presencial ou híbrido quando necessário) e operamos de forma 100% remota para clientes em todo o Brasil, com o mesmo rigor de acompanhamento e entregas.",
+      "Sim. Operamos de forma 100% remota para clientes em todo o Brasil, com acompanhamento próximo, comunicação transparente e o mesmo rigor de engenharia em cada entrega.",
   },
   {
     question: "Vocês desenvolvem sistemas do zero ou também modernizam sistemas legados?",

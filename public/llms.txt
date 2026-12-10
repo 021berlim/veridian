@@ -1,6 +1,6 @@
 # Zuse Labs
 
-> Você sonha, a gente compila. A Zuse Labs é uma empresa de engenharia de software sob medida, sustentação e manutenção de TI, cibersegurança e automação com inteligência artificial, sediada no Rio de Janeiro com atuação remota para empresas em todo o Brasil.
+> Você sonha, a gente compila. A Zuse Labs é uma empresa de engenharia de software sob medida, sustentação e manutenção de TI, cibersegurança e automação com inteligência artificial, com atendimento remoto para empresas em todo o Brasil.
 
 ## Serviços
 
@@ -19,18 +19,21 @@
 
 ## Área de atuação
 
-- Rio de Janeiro (RJ) e atendimento remoto para empresas em todo o Brasil.
+- Atendimento remoto para empresas em todo o Brasil.
 
 ## Páginas-chave
 
 - [Página inicial](https://zuselabs.vercel.app/): visão geral, serviços, método de engenharia, projetos e perguntas frequentes.
 - [Iniciar projeto / Contato](https://zuselabs.vercel.app/contato): briefing técnico guiado em 4 etapas para diagnóstico de operação.
-- [Case — Fernanda Talavera](https://zuselabs.vercel.app/projetos/fernanda-talavera): vitrine imobiliária de alto padrão em Next.js.
+- [Case — Fernanda Talavera](https://zuselabs.vercel.app/projetos/fernanda-talavera): plataforma digital e vitrine imobiliária de alto padrão em Next.js.
 - [Case — C.H.A.V.E.](https://zuselabs.vercel.app/projetos/chave-crm): CRM desktop nativo com WhatsApp integrado, funil Kanban, base RAG e motor multi-provedor de IA.
-- [Case — ERP multiusuário](https://zuselabs.vercel.app/projetos/erp-multiusuario): aplicativo desktop multiplataforma com emissão fiscal SEFAZ e central de chamados.
-- [Case — e-PPGFIL](https://zuselabs.vercel.app/projetos/e-ppgfil): gestão eletrônica de protocolos, trâmites e defesas acadêmicas.
-- [Case — Fila CadÚnico](https://zuselabs.vercel.app/projetos/fila-cadunico): aplicativo Android de fila de atendimento e triagem social.
-- [Case — Cortana](https://zuselabs.vercel.app/projetos/cortana): agente de IA com busca vetorial híbrida (RAG) e geração de relatórios técnicos auditáveis.
+- [Case — Maricá FC Store](https://zuselabs.vercel.app/projetos/maricafc-ecommerce): e-commerce oficial de varejo esportivo com vitrine por jogador e arquitetura desacoplada.
+- [Case — Backstage](https://zuselabs.vercel.app/projetos/backstage-site): portal de gerenciamento de players FiveM integrado ao Discord, allowlist, loja PIX e suporte em tempo real.
+- [Case — e-PPGFIL | UERJ](https://zuselabs.vercel.app/projetos/e-ppgfil): plataforma institucional de protocolos eletrônicos, formulários oficiais e gestão acadêmica.
+- [Case — SR-IFCH | UERJ](https://zuselabs.vercel.app/projetos/sr-ifch): sistema institucional de reserva de auditórios, salas e espaços acadêmicos.
+- [Case — CORTANA](https://zuselabs.vercel.app/projetos/cortana): assistente pessoal por IA local-first com HUD 3D em Three.js, voz offline e ecossistema de plugins.
+- [Case — Zuse Labs ERP](https://zuselabs.vercel.app/projetos/erp-multiusuario): aplicativo desktop multiplataforma de gestão empresarial integrada (financeiro, NFS-e, clientes PJ, tarefas e auditoria).
+- [Case — PoupaByte](https://zuselabs.vercel.app/projetos/poupabyte): plataforma web e Android de inteligência financeira com leitura de extratos PDF e assistente IA P.E.N.N.Y.
 
 ## Contato e presença oficial
 

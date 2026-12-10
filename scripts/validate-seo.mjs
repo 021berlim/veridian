@@ -148,6 +148,11 @@ function validateStaticFiles() {
   }
 
   // public/llms.txt e public/llms-full.txt
+  const projectsContent = readText("data/projects.ts") || ""
+  const validProjectSlugs = new Set(
+    [...projectsContent.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]),
+  )
+
   for (const llmsFile of ["public/llms.txt", "public/llms-full.txt"]) {
     const content = readText(llmsFile) || ""
     if (content.trim().length > 200) {
@@ -161,6 +166,22 @@ function validateStaticFiles() {
     if (content.includes("#capacidades")) {
       fail(`${llmsFile} referencia âncora inexistente (#capacidades)`)
     }
+    if (/rio de janeiro/i.test(content)) {
+      fail(`${llmsFile} ainda menciona "Rio de Janeiro"`)
+    } else {
+      pass(`${llmsFile} não menciona Rio de Janeiro`)
+    }
+
+    const referencedSlugs = [
+      ...content.matchAll(/\/projetos\/([a-z0-9-]+)/gi),
+    ].map((m) => m[1])
+    const invalidSlugs = referencedSlugs.filter((slug) => !validProjectSlugs.has(slug))
+    if (invalidSlugs.length === 0 && referencedSlugs.length > 0) {
+      pass(`${llmsFile} referencia apenas projetos reais (${referencedSlugs.length} link(s))`)
+    } else {
+      fail(`${llmsFile} referencia projeto(s) inexistente(s): ${invalidSlugs.join(", ")}`)
+    }
+
     if (
       content.includes("atendimento.zuse@gmail.com") &&
       content.includes("instagram.com/getzuse") &&

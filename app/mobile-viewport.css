@@ -483,34 +483,27 @@
      11. FOOTER
      ------------------------------------------------------------------------ */
   .zuse-m-footer {
-    padding-block: 5.63vh;
-    padding-block: 5.63dvh;
+    padding-block: 4vh;
+    padding-block: 4dvh;
   }
 
   .zuse-m-footer-grid {
-    gap: 4.22vh;
-    gap: 4.22dvh;
-    padding-bottom: 5.63vh;
-    padding-bottom: 5.63dvh;
+    gap: 2.8vh;
+    gap: 2.8dvh;
+    padding-bottom: 3.2vh;
+    padding-bottom: 3.2dvh;
   }
 
   .zuse-m-footer-desc {
-    margin-top: 2.35vh;
-    margin-top: 2.35dvh;
+    margin-top: 1.2vh;
+    margin-top: 1.2dvh;
     font-size: clamp(0.8125rem, min(3.56vw, 1.64vh), 0.9375rem);
     font-size: clamp(0.8125rem, min(3.56vw, 1.64dvh), 0.9375rem);
   }
 
-  .zuse-m-footer-cols {
-    gap: 3.29vh min(6.11vw, 2.82vh);
-    gap: 3.29dvh min(6.11vw, 2.82dvh);
-  }
-
   .zuse-m-footer-bottom {
-    padding-top: 3.29vh;
-    padding-top: 3.29dvh;
-    gap: 1.41vh;
-    gap: 1.41dvh;
+    padding-top: 2.4vh;
+    padding-top: 2.4dvh;
   }
 }
 
