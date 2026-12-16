@@ -153,16 +153,15 @@ export async function getWebsiteCmsConfig(): Promise<WebsiteCmsPayload> {
       projects?: RemoteWebsiteProject[]
     }
 
-    const remoteProjects = (remote.projects ?? [])
-      .filter((p) => p && p.slug && p.name && p.published !== false)
-      .map(mapRemoteProject)
+    // Quando a API do ERP responde 200 OK, ela é a fonte única da verdade:
+    // editar, despublicar ou apagar qualquer projeto no ERP reflete diretamente no site.
+    const resolvedProjects = Array.isArray(remote.projects)
+      ? remote.projects
+          .filter((p) => p && p.slug && p.name && p.published !== false)
+          .map(mapRemoteProject)
+      : fallback.projects
 
-    // Projetos cadastrados no ERP aparecem primeiro; projetos estáticos cujo slug não foi sobrescrito continuam disponíveis
-    const remoteSlugs = new Set(remoteProjects.map((p) => p.slug))
-    const mergedProjects = [
-      ...remoteProjects,
-      ...staticProjects.filter((p) => !remoteSlugs.has(p.slug)),
-    ]
+    const resolvedFaqs = Array.isArray(remote.faqs) ? remote.faqs : fallback.faqs
 
     return {
       contact: {
@@ -189,9 +188,9 @@ export async function getWebsiteCmsConfig(): Promise<WebsiteCmsPayload> {
         primaryCta: remote.hero?.primaryCta || fallback.hero.primaryCta,
         secondaryCta: remote.hero?.secondaryCta || fallback.hero.secondaryCta,
       },
-      faqs: remote.faqs && remote.faqs.length > 0 ? remote.faqs : fallback.faqs,
+      faqs: resolvedFaqs,
       testimonials: remote.testimonials ?? [],
-      projects: mergedProjects,
+      projects: resolvedProjects,
     }
   } catch {
     return fallback
