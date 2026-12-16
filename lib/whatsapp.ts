@@ -4,6 +4,26 @@ export const WHATSAPP_DISPLAY_NUMBER = "+55 (21) 97129-8668"
 export const DEFAULT_WHATSAPP_MESSAGE =
   "Olá! Vim pelo site da Zuse Labs e gostaria de conversar com um especialista."
 
+let runtimeWhatsappNumber = WHATSAPP_NUMBER
+let runtimeWhatsappDisplay = WHATSAPP_DISPLAY_NUMBER
+let runtimeDefaultMessage = DEFAULT_WHATSAPP_MESSAGE
+
+export function configureWhatsAppRuntime(opts?: {
+  number?: string | null
+  displayNumber?: string | null
+  defaultMessage?: string | null
+}): void {
+  if (!opts) return
+  const cleanDigits = opts.number?.replace(/\D/g, "")
+  if (cleanDigits) runtimeWhatsappNumber = cleanDigits
+  if (opts.displayNumber?.trim()) runtimeWhatsappDisplay = opts.displayNumber.trim()
+  if (opts.defaultMessage?.trim()) runtimeDefaultMessage = opts.defaultMessage.trim()
+}
+
+export function getRuntimeWhatsAppDisplay(): string {
+  return runtimeWhatsappDisplay
+}
+
 export interface WhatsAppLeadContext {
   fullName?: string
   company?: string
@@ -16,8 +36,8 @@ export function setWhatsAppLeadContext(ctx: WhatsAppLeadContext | null): void {
   currentLeadContext = ctx
 }
 
-export function buildWhatsAppHref(message = DEFAULT_WHATSAPP_MESSAGE): string {
-  return `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(message)}`
+export function buildWhatsAppHref(message = runtimeDefaultMessage): string {
+  return `https://api.whatsapp.com/send?phone=${runtimeWhatsappNumber}&text=${encodeURIComponent(message)}`
 }
 
 export function buildBriefingWhatsAppMessage(ctx: WhatsAppLeadContext): string {
@@ -44,7 +64,7 @@ export function getContextualWhatsApp(): { href: string; isPersonalized: boolean
 
   if (!ctx || !hasIdentity) {
     return {
-      href: buildWhatsAppHref(DEFAULT_WHATSAPP_MESSAGE),
+      href: buildWhatsAppHref(runtimeDefaultMessage),
       isPersonalized: false,
     }
   }

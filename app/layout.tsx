@@ -5,6 +5,8 @@ import { Analytics } from "@vercel/analytics/next"
 import { SmoothScroll } from "@/components/layout/smooth-scroll"
 import { Intro } from "@/components/ui/intro"
 import { WhatsAppButton } from "@/components/ui/whatsapp-button"
+import { WebsiteCmsProvider } from "@/components/providers/cms-provider"
+import { getWebsiteCmsConfig } from "@/lib/cms"
 import { getPageMetadata } from "@/lib/seo"
 import "./globals.css"
 
@@ -24,20 +26,24 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const cmsConfig = await getWebsiteCmsConfig()
+
   return (
     <html lang="pt-BR" className="dark select-none">
       <body className={`${spaceGrotesk.variable} font-sans antialiased bg-[#0b0b0d] text-white select-none`}>
-        <Intro />
-        <SmoothScroll>
-          {children}
-          <WhatsAppButton />
-          <Analytics />
-        </SmoothScroll>
+        <WebsiteCmsProvider initialConfig={cmsConfig}>
+          <Intro />
+          <SmoothScroll>
+            {children}
+            <WhatsAppButton />
+            <Analytics />
+          </SmoothScroll>
+        </WebsiteCmsProvider>
       </body>
     </html>
   )

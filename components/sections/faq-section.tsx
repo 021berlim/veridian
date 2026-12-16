@@ -7,9 +7,11 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion"
 import { Container } from "@/components/layout/container"
-import { faqs, landingContent } from "@/data/site"
+import { useWebsiteCms } from "@/components/providers/cms-provider"
+import { landingContent } from "@/data/site"
 
 export function FAQSection() {
+  const { faqs } = useWebsiteCms()
   return (
     <section
       id="faq"

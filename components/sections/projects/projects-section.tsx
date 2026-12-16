@@ -6,9 +6,9 @@ import { Container } from "@/components/layout/container"
 import { ScrollTrigger, usePrefersReducedMotion } from "@/lib/motion"
 import { getLenis } from "@/lib/scroll"
 import {
-  projects as allProjects,
   type ProjectCategory,
 } from "@/data/projects"
+import { useWebsiteCms } from "@/components/providers/cms-provider"
 import { FilterTabs } from "./filter-tabs"
 import { CustomCursor } from "./custom-cursor"
 import { MobileProjectsCarousel } from "./mobile-projects-carousel"
@@ -19,6 +19,7 @@ import {
 } from "./desktop-bento-grid"
 
 export function ProjectsSection() {
+  const { projects: allProjects } = useWebsiteCms()
   const sectionRef = useRef<HTMLElement>(null)
   const isSectionInView = useInView(sectionRef, { once: false, margin: "200px" })
   const reducedMotion = usePrefersReducedMotion()
@@ -41,7 +42,7 @@ export function ProjectsSection() {
     const categoriesSet = new Set<ProjectCategory>()
     allProjects.forEach((p) => categoriesSet.add(p.category))
     return Array.from(categoriesSet)
-  }, [])
+  }, [allProjects])
 
   // Projetos filtrados
   const filteredProjects = useMemo(() => {

@@ -6,6 +6,7 @@ import { FaInstagram, FaLinkedinIn } from "react-icons/fa6"
 import { Container } from "@/components/layout/container"
 import { Logo } from "@/components/layout/logo"
 import { siteConfig } from "@/data/site"
+import { useWebsiteCms } from "@/components/providers/cms-provider"
 import { scrollToSection } from "@/lib/scroll"
 
 const footerLinks = [
@@ -17,6 +18,7 @@ const footerLinks = [
 ] as const
 
 export function Footer() {
+  const { contact, socialLinks } = useWebsiteCms()
   const currentYear = new Date().getFullYear()
 
   return (
@@ -64,32 +66,36 @@ export function Footer() {
             </nav>
 
             <div className="flex items-center gap-5">
-              <a
-                href="https://www.instagram.com/getzuse/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram da Zuse Labs"
-                title="Instagram"
-                className="text-[#8a8f98] transition-colors hover:text-white"
-              >
-                <FaInstagram className="h-[18px] w-[18px]" />
-              </a>
+              {socialLinks.instagram && (
+                <a
+                  href={socialLinks.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram da Zuse Labs"
+                  title="Instagram"
+                  className="text-[#8a8f98] transition-colors hover:text-white"
+                >
+                  <FaInstagram className="h-[18px] w-[18px]" />
+                </a>
+              )}
+
+              {socialLinks.linkedin && (
+                <a
+                  href={socialLinks.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn da Zuse Labs"
+                  title="LinkedIn"
+                  className="text-[#8a8f98] transition-colors hover:text-white"
+                >
+                  <FaLinkedinIn className="h-[18px] w-[18px]" />
+                </a>
+              )}
 
               <a
-                href="https://www.linkedin.com/company/zuselabs/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn da Zuse Labs"
-                title="LinkedIn"
-                className="text-[#8a8f98] transition-colors hover:text-white"
-              >
-                <FaLinkedinIn className="h-[18px] w-[18px]" />
-              </a>
-
-              <a
-                href={`mailto:${siteConfig.contact.email}`}
-                aria-label={`Enviar e-mail para ${siteConfig.contact.email}`}
-                title={siteConfig.contact.email}
+                href={`mailto:${contact.email}`}
+                aria-label={`Enviar e-mail para ${contact.email}`}
+                title={contact.email}
                 className="text-[#8a8f98] transition-colors hover:text-white"
               >
                 <Mail className="h-[18px] w-[18px]" />

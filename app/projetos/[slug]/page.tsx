@@ -7,22 +7,25 @@ import { CaseHeader } from "@/components/projects/case/case-header"
 import { CaseArticle } from "@/components/projects/case/case-article"
 import { CaseNext } from "@/components/projects/case/case-next"
 import { JsonLd } from "@/components/seo/json-ld"
-import { projects } from "@/data/projects"
+import { projects as staticProjects } from "@/data/projects"
+import { getWebsiteCmsConfig } from "@/lib/cms"
 import { getProjectMetadata, getProjectStructuredData } from "@/lib/seo"
 
 interface PageProps {
   params: Promise<{ slug: string }>
 }
 
-export const dynamicParams = false
+export const dynamicParams = true
+export const revalidate = 60
 
 export async function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }))
+  return staticProjects.map((p) => ({ slug: p.slug }))
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params
-  const project = projects.find((p) => p.slug === slug)
+  const cms = await getWebsiteCmsConfig()
+  const project = cms.projects.find((p) => p.slug === slug)
   if (!project) return {}
 
   return getProjectMetadata(project)
@@ -30,11 +33,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function ProjectPage({ params }: PageProps) {
   const { slug } = await params
-  const currentIndex = projects.findIndex((p) => p.slug === slug)
+  const cms = await getWebsiteCmsConfig()
+  const allProjects = cms.projects
+  const currentIndex = allProjects.findIndex((p) => p.slug === slug)
   if (currentIndex === -1) notFound()
 
-  const project = projects[currentIndex]
-  const nextProject = projects[(currentIndex + 1) % projects.length]
+  const project = allProjects[currentIndex]
+  const nextProject = allProjects[(currentIndex + 1) % allProjects.length]
 
   return (
     <div className="min-h-screen bg-[#0b0b0d] text-white">
