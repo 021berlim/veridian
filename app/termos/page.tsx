@@ -1,24 +1,18 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
 import { Container } from "@/components/layout/container"
 import { Navbar } from "@/components/layout/navbar"
 import { Footer } from "@/components/layout/footer"
+import { JsonLd } from "@/components/seo/json-ld"
+import { getLegalStructuredData, getPageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: "Termos de Serviço | Zuse Labs",
-  description:
-    "Termos de Serviço da Zuse Labs aplicáveis ao site institucional zuselabs.com.br e ao sistema corporativo ZUSE//SHADE ERP.",
-  alternates: {
-    canonical: "/termos",
-  },
-}
+export const metadata = getPageMetadata("termos")
 
 const SECTIONS = [
   {
     title: "1. Aceitação dos Termos",
     body: [
-      "Ao acessar o site institucional da Zuse Labs (zuselabs.com.br) ou utilizar o aplicativo corporativo ZUSE//SHADE ERP, você concorda integralmente com estes Termos de Serviço e com nossa Política de Privacidade.",
+      "Ao acessar o site institucional da Zuse Labs (www.zuselabs.com.br) ou utilizar o aplicativo corporativo ZUSE//SHADE ERP, você concorda integralmente com estes Termos de Serviço e com nossa Política de Privacidade.",
       "O uso do ZUSE//SHADE ERP é restrito a colaboradores, gestores e usuários expressamente autorizados pela Zuse Labs.",
     ],
   },
@@ -39,7 +33,7 @@ const SECTIONS = [
   {
     title: "4. Propriedade Intelectual",
     body: [
-      "Todo o código-fonte, marcas, logotipos, interfaces, textos e ativos visuais do site zuselabs.com.br e do ZUSE//SHADE ERP são de propriedade exclusiva da Zuse Labs, protegidos pela legislação brasileira de direitos autorais e propriedade industrial.",
+      "Todo o código-fonte, marcas, logotipos, interfaces, textos e ativos visuais do site www.zuselabs.com.br e do ZUSE//SHADE ERP são de propriedade exclusiva da Zuse Labs, protegidos pela legislação brasileira de direitos autorais e propriedade industrial.",
     ],
   },
   {
@@ -52,7 +46,7 @@ const SECTIONS = [
     title: "6. Alterações e Foro",
     body: [
       "Estes Termos de Serviço podem ser atualizados a qualquer momento, com a data de revisão exibida no topo desta página.",
-      "Fica eleito o foro da comarca sede da Zuse Labs no Brasil para dirimir quaisquer controvérsias oriundas destes Termos.",
+      "Fica eleito o foro da comarca do Rio de Janeiro, RJ, sede da Zuse Labs no Brasil, para dirimir quaisquer controvérsias oriundas destes Termos.",
     ],
   },
 ] as const
@@ -60,6 +54,7 @@ const SECTIONS = [
 export default function TermosPage() {
   return (
     <div className="min-h-[100dvh] bg-[#0b0b0d] text-white select-text">
+      <JsonLd data={getLegalStructuredData("termos")} />
       <Navbar />
 
       <main className="pt-28 pb-20 sm:pt-36 sm:pb-28">

@@ -1,24 +1,18 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
 import { Container } from "@/components/layout/container"
 import { Navbar } from "@/components/layout/navbar"
 import { Footer } from "@/components/layout/footer"
+import { JsonLd } from "@/components/seo/json-ld"
+import { getLegalStructuredData, getPageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: "Política de Privacidade | Zuse Labs",
-  description:
-    "Política de Privacidade da Zuse Labs e do sistema ZUSE//SHADE ERP, incluindo tratamento de dados conforme a LGPD e a Política de Dados de Usuário dos Serviços de API do Google.",
-  alternates: {
-    canonical: "/privacidade",
-  },
-}
+export const metadata = getPageMetadata("privacidade")
 
 const SECTIONS = [
   {
     title: "1. Controlador e Escopo",
     body: [
-      "Esta Política de Privacidade descreve como a Zuse Labs coleta, utiliza, armazena e protege dados pessoais em seu site institucional (zuselabs.com.br) e em seus aplicativos corporativos, incluindo o ZUSE//SHADE ERP.",
+      "Esta Política de Privacidade descreve como a Zuse Labs coleta, utiliza, armazena e protege dados pessoais em seu site institucional (www.zuselabs.com.br) e em seus aplicativos corporativos, incluindo o ZUSE//SHADE ERP.",
       "O tratamento de dados segue integralmente a Lei Geral de Proteção de Dados Pessoais (LGPD — Lei nº 13.709/2018) e os padrões internacionais de segurança da informação.",
     ],
   },
@@ -64,6 +58,7 @@ const SECTIONS = [
 export default function PrivacidadePage() {
   return (
     <div className="min-h-[100dvh] bg-[#0b0b0d] text-white select-text">
+      <JsonLd data={getLegalStructuredData("privacidade")} />
       <Navbar />
 
       <main className="pt-28 pb-20 sm:pt-36 sm:pb-28">

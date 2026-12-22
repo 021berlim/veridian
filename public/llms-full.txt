@@ -1,100 +1,88 @@
 # Zuse Labs — Guia Completo de Contexto (GEO/AEO)
 
 > **Slogan oficial:** "Você sonha, a gente compila."  
-> **Site oficial:** https://zuselabs.vercel.app  
-> **Atuação:** Atendimento remoto para empresas em todo o Brasil.  
-> **Contato:** atendimento.zuse@gmail.com · Telefone / WhatsApp: +55 21 97129-8668  
-> **Redes oficiais:** Instagram https://www.instagram.com/getzuse/ · LinkedIn https://www.linkedin.com/company/zuselabs/
+> **Site oficial:** https://www.zuselabs.com.br/  
+> **Base e atuação:** Rio de Janeiro, RJ · Atendimento remoto e no local do cliente em todo o Brasil.  
+> **CNPJ:** 69.776.145/0001-85  
+> **Contato:** contato@zuselabs.com.br · Telefone / WhatsApp: (21) 97129-8668 (+55 21 97129-8668)  
+> **Redes oficiais:** Instagram https://www.instagram.com/getzuse/ (@getzuse) · LinkedIn https://www.linkedin.com/company/zuselabs/
 
 ---
 
 ## 1. Quem é a Zuse Labs
 
-A **Zuse Labs** é uma empresa brasileira de engenharia de software, sustentação de TI, cibersegurança e automação com inteligência artificial. Transforma desafios operacionais em sistemas sob medida, plataformas digitais e infraestrutura confiável para digitalizar processos, eliminar retrabalho e escalar operações empresariais com estabilidade e longevidade técnica.
+A **Zuse Labs** é uma empresa brasileira de engenharia de software sob medida, consultoria de TI, sustentação de infraestrutura, cibersegurança e inteligência artificial sob medida, com base no Rio de Janeiro, RJ e atuação em todo o Brasil.
 
-Atende desde empresas consolidadas que precisam modernizar sistemas legados ou estruturar sustentação de infraestrutura até operações em crescimento que demandam plataformas sob medida com padrões rigorosos de engenharia.
-
----
-
-## 2. Serviços e Especialidades
-
-### 01. Desenvolvimento de Software sob medida (`/#servico-software`)
-- **Resumo:** Sistemas web de alto desempenho e plataformas escaláveis.
-- **Escopo:** Arquiteturas modernas projetadas com foco em longevidade técnica, interfaces responsivas e código sustentável. Inclui plataformas web, sistemas de gestão empresarial (ERP/CRM), portais corporativos, aplicativos, sites institucionais e landing pages de alta conversão.
-- **Briefing direto:** https://zuselabs.vercel.app/contato?area=software
-
-### 02. Suporte e Manutenção de TI (`/#servico-suporte`)
-- **Resumo:** Monitoramento ativo, sustentação e resolução ágil.
-- **Escopo:** Acompanhamento preventivo de servidores, resolução técnica de incidentes, atualizações de segurança e sustentação contínua da infraestrutura para operações sem atrito.
-- **Briefing direto:** https://zuselabs.vercel.app/contato?area=suporte
-
-### 03. Cibersegurança (`/#servico-seguranca`)
-- **Resumo:** Proteção ativa de dados, auditorias e blindagem operacional.
-- **Escopo:** Diagnósticos de segurança, identificação de vulnerabilidades, implementação de políticas de proteção da informação e defesa em camadas para proteger os ativos críticos da organização.
-- **Briefing direto:** https://zuselabs.vercel.app/contato?area=seguranca
-
-### 04. Automação e Inteligência Artificial (`/#servico-ia`)
-- **Resumo:** Agentes inteligentes e fluxos automatizados de processos.
-- **Escopo:** Integração de modelos de linguagem (LLMs), pipelines de dados, busca vetorial (RAG) e automações orientadas aos processos internos para reduzir retrabalho e ampliar produtividade.
-- **Briefing direto:** https://zuselabs.vercel.app/contato?area=ia
+A Zuse Labs **não vende sistema pronto**. Moldamos e construímos o sistema do zero conforme a necessidade de cada empresa — transformando processos fragmentados e planilhas em plataformas estáveis, seguras e com propriedade intelectual do cliente. Em inteligência artificial, vamos além de automações genéricas: implementamos o modelo de IA onde o cliente quiser, dentro da operação dele.
 
 ---
 
-## 3. Método de Engenharia e Diferenciais Técnicos
+## 2. Serviços e Páginas Dedicadas
 
-A Zuse Labs conduz projetos em quatro etapas estruturadas:
+### 01. Desenvolvimento de Software sob Medida
+- **URL:** https://www.zuselabs.com.br/servicos/desenvolvimento-de-software-sob-medida
+- **Escopo:** Aplicações web, plataformas corporativas, portais, integrações de API e modernização de sistemas legados moldados ao fluxo real da empresa.
+- **Briefing direto:** https://www.zuselabs.com.br/contato?area=software
+
+### 02. Sistemas sob Medida
+- **URL:** https://www.zuselabs.com.br/servicos/sistemas-sob-medida
+- **Escopo:** Sistemas internos desenhados do zero para substituir planilhas e controles fragmentados, com controle de permissões, trilha de auditoria e módulos moldados à rotina da operação.
+- **Briefing direto:** https://www.zuselabs.com.br/contato?area=software
+
+### 03. Sites Corporativos e Landing Pages
+- **URL:** https://www.zuselabs.com.br/servicos/sites-corporativos
+- **Escopo:** Sites institucionais exclusivos e landing pages rápidos, com código limpo, SEO técnico e dados estruturados preparados para busca orgânica no Google.
+- **Briefing direto:** https://www.zuselabs.com.br/contato?area=software
+
+### 04. Consultoria de TI
+- **URL:** https://www.zuselabs.com.br/servicos/consultoria-de-ti
+- **Escopo:** Diagnóstico arquitetural, revisão de sistemas e nuvem, redução de gargalos, especificação técnica e plano prático de evolução tecnológica.
+- **Briefing direto:** https://www.zuselabs.com.br/contato?area=suporte
+
+### 05. Suporte e Manutenção de TI
+- **URL:** https://www.zuselabs.com.br/servicos/suporte-e-manutencao-de-ti
+- **Escopo:** Monitoramento preventivo, gestão de servidores, backups, atualizações de segurança e atendimento ágil a incidentes.
+- **Briefing direto:** https://www.zuselabs.com.br/contato?area=suporte
+
+### 06. Cibersegurança
+- **URL:** https://www.zuselabs.com.br/servicos/ciberseguranca
+- **Escopo:** Diagnóstico de vulnerabilidades, hardening de servidores e aplicações, controle de acesso, auditoria e proteção de dados alinhada à LGPD.
+- **Briefing direto:** https://www.zuselabs.com.br/contato?area=seguranca
+
+### 07. Inteligência Artificial sob Medida
+- **URL:** https://www.zuselabs.com.br/servicos/inteligencia-artificial-sob-medida
+- **Escopo:** Implementação do modelo de IA onde o cliente quiser, dentro da operação dele — integrado a sistemas internos, bases privadas de conhecimento (RAG), processamento de documentos/áudio e execução em nuvem privada ou local-first.
+- **Briefing direto:** https://www.zuselabs.com.br/contato?area=ia
+
+---
+
+## 3. Método de Engenharia
+
 1. **Diagnóstico:** mapeamento rigoroso de requisitos, gargalos operacionais e arquitetura antes de qualquer linha de código.
 2. **Construção:** desenvolvimento modular com design system, foco em usabilidade e código sustentável orientado a testes.
 3. **Homologação:** testes rigorosos, validação de segurança e revisão técnica antes da entrada em produção.
 4. **Sustentação:** monitoramento contínuo, observabilidade, automação de deploys e documentação clara para autonomia da equipe.
 
-**Stack tecnológica recorrente:** Next.js, React, TypeScript, Node.js, Python, PostgreSQL, Redis, Docker, Go, GraphQL, Tailwind CSS e nuvem (AWS/Vercel).
-
 ---
 
 ## 4. Páginas-Chave e Portfólio Real (`/projetos/[slug]`)
 
-### Páginas principais
-- **Home:** https://zuselabs.vercel.app/
-- **Contato / Briefing Técnico (4 etapas):** https://zuselabs.vercel.app/contato
-
-### Projetos em produção
-- **Fernanda Talavera** (`software`): https://zuselabs.vercel.app/projetos/fernanda-talavera — Plataforma digital e vitrine imobiliária de alto padrão com foco em conversão consultiva.
-- **C.H.A.V.E.** (`software`): https://zuselabs.vercel.app/projetos/chave-crm — Central Híbrida de Atendimento, Vendas e Estratégia: CRM desktop nativo (Electron + SQLite) com WhatsApp integrado, funil Kanban, base RAG e motor multi-provedor de IA.
-- **Maricá FC Store** (`software`): https://zuselabs.vercel.app/projetos/maricafc-ecommerce — E-commerce oficial de varejo esportivo com vitrine por jogador, filtros, descontos PIX e camada de dados desacoplada.
-- **Backstage** (`software`): https://zuselabs.vercel.app/projetos/backstage-site — Portal de gerenciamento de players FiveM integrado ao Discord (OAuth2 + Steam), allowlist, loja PIX de diamantes, suporte em tempo real e painel admin.
-- **e-PPGFIL | UERJ** (`software`): https://zuselabs.vercel.app/projetos/e-ppgfil — Plataforma institucional de protocolos eletrônicos, formulários oficiais e gestão acadêmica com Kanban de tramitação.
-- **SR-IFCH | UERJ** (`software`): https://zuselabs.vercel.app/projetos/sr-ifch — Sistema institucional de reserva de auditórios, salas e espaços acadêmicos com governança de grupos e auditoria.
-- **CORTANA** (`ia`): https://zuselabs.vercel.app/projetos/cortana — Assistente pessoal cibernética por IA 100% local-first com HUD 3D em Three.js, voz offline (whisper.cpp + Piper), reconhecimento facial em CPU e ecossistema de plugins.
-- **Zuse Labs ERP** (`software`): https://zuselabs.vercel.app/projetos/erp-multiusuario — Aplicativo desktop nativo multiplataforma para gestão empresarial integrada: financeiro, NFS-e, clientes PJ, tarefas, cofre de credenciais e auditoria.
-- **PoupaByte** (`ia`): https://zuselabs.vercel.app/projetos/poupabyte — Plataforma web e Android (Capacitor) de inteligência financeira com planejamento de fluxo de caixa, leitura de extratos PDF e assistente IA P.E.N.N.Y.
+- **Home:** https://www.zuselabs.com.br/
+- **Contato / Briefing Técnico:** https://www.zuselabs.com.br/contato
+- **Fernanda Talavera:** https://www.zuselabs.com.br/projetos/fernanda-talavera
+- **C.H.A.V.E.:** https://www.zuselabs.com.br/projetos/chave-crm
+- **Maricá FC Store:** https://www.zuselabs.com.br/projetos/maricafc-ecommerce
+- **Backstage:** https://www.zuselabs.com.br/projetos/backstage-site
+- **e-PPGFIL | UERJ:** https://www.zuselabs.com.br/projetos/e-ppgfil
+- **SR-IFCH | UERJ:** https://www.zuselabs.com.br/projetos/sr-ifch
+- **CORTANA:** https://www.zuselabs.com.br/projetos/cortana
+- **Zuse Labs ERP:** https://www.zuselabs.com.br/projetos/erp-multiusuario
+- **PoupaByte:** https://www.zuselabs.com.br/projetos/poupabyte
 
 ---
 
-## 5. Perguntas Frequentes (FAQ)
+## 5. Recursos Técnicos
 
-**Como funciona o início de um projeto com a Zuse Labs?**  
-Inicia com um alinhamento técnico e de negócios para compreender desafios, requisitos e arquitetura necessária, resultando em uma proposta com escopo claro e cronograma realista.
-
-**Qual perfil de empresa a Zuse Labs atende?**  
-Atende desde empresas consolidadas que precisam de modernização ou sustentação de infraestrutura até operações em crescimento que demandam sistemas sob medida com padrões rigorosos de engenharia.
-
-**A Zuse Labs atende empresas em todo o Brasil?**  
-Sim. Operamos de forma 100% remota para clientes em todo o Brasil, com o mesmo rigor de acompanhamento, comunicação próxima e entregas contínuas.
-
-**Vocês desenvolvem sistemas do zero ou também modernizam sistemas legados?**  
-A Zuse Labs atua nas duas frentes: criação de novas plataformas desde a concepção arquitetural e refatoração, migração e reforço de segurança em sistemas já em operação.
-
-**Qual é a diferença entre suporte recorrente e projeto pontual?**  
-Projetos pontuais focam na construção e entrega de uma solução com início, meio e fim. O suporte recorrente foca em sustentação preventiva, atualizações de segurança e monitoramento contínuo.
-
-**Como solicitar uma proposta ou conversar com o time de engenharia?**  
-Pelo formulário de briefing técnico em https://zuselabs.vercel.app/contato ou pelo e-mail atendimento.zuse@gmail.com.
-
----
-
-## 6. Recursos Técnicos
-
-- **Versão resumida:** https://zuselabs.vercel.app/llms.txt
-- **Sitemap XML:** https://zuselabs.vercel.app/sitemap.xml
-- **Robots:** https://zuselabs.vercel.app/robots.txt
+- **Versão resumida:** https://www.zuselabs.com.br/llms.txt
+- **Sitemap XML:** https://www.zuselabs.com.br/sitemap.xml
+- **Robots:** https://www.zuselabs.com.br/robots.txt

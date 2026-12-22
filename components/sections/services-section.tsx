@@ -10,6 +10,12 @@ const SERVICE_AREA_MAP: Record<string, string> = {
   "04": "ia",
 }
 
+const COMPLEMENTARY_SERVICES = [
+  { label: "Sistemas sob medida", href: "/servicos/sistemas-sob-medida" },
+  { label: "Sites corporativos", href: "/servicos/sites-corporativos" },
+  { label: "Consultoria de TI", href: "/servicos/consultoria-de-ti" },
+] as const
+
 export function ServicesSection() {
   return (
     <section
@@ -31,7 +37,7 @@ export function ServicesSection() {
         <div className="border-t border-[#2b2d31]">
           {services.map((service) => {
             const area = SERVICE_AREA_MAP[service.number]
-            const href = area ? `/contato?area=${area}` : "/contato"
+            const href = `/servicos/${service.slug}`
             return (
               <Link
                 key={service.number}
@@ -71,6 +77,33 @@ export function ServicesSection() {
               </Link>
             )
           })}
+        </div>
+
+        {/* Frentes dedicadas complementares */}
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-[#8a8f98]">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <span className="uppercase tracking-[0.18em] text-[#6b707a]">
+              Frentes dedicadas:
+            </span>
+            {COMPLEMENTARY_SERVICES.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="inline-flex items-center gap-1 text-[#b4b9c2] transition-colors hover:text-white"
+              >
+                <span>{item.label}</span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-[#c72c3b]" aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
+
+          <Link
+            href="/contato"
+            className="inline-flex items-center gap-1.5 text-white transition-colors hover:text-[#c72c3b]"
+          >
+            <span>Solicitar diagnóstico</span>
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
         </div>
       </Container>
     </section>

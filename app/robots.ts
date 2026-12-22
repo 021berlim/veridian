@@ -28,6 +28,5 @@ export default function robots(): MetadataRoute.Robots {
       disallow: DISALLOWED_PATHS,
     })),
     sitemap: `${baseUrl}/sitemap.xml`,
-    host: new URL(baseUrl).host,
   }
 }

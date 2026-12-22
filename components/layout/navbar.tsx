@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { ArrowRight, Menu } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { navItems } from "@/data/site"
@@ -11,6 +12,7 @@ import { NavLink } from "@/components/layout/nav-link"
 import { MobileMenu } from "@/components/layout/mobile-menu"
 
 export function Navbar() {
+  const router = useRouter()
   const headerRef = useRef<HTMLElement>(null)
   const [isScrolled, setIsScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -72,7 +74,11 @@ export function Navbar() {
   const handleNavClick = (href: string) => {
     setMobileOpen(false)
     if (href === "#contato") {
-      window.location.href = "/contato"
+      router.push("/contato")
+      return
+    }
+    if (href.startsWith("/")) {
+      router.push(href)
       return
     }
     requestAnimationFrame(() => scrollToSection(href))

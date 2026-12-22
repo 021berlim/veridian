@@ -149,7 +149,7 @@ async function runQA() {
 
   // Preenche dados válidos de teste
   await page1.fill("#name", "Engenheiro Teste")
-  await page1.fill("#email", "teste@zuselabs.com")
+  await page1.fill("#email", "teste@zuselabs.com.br")
   await page1.fill("#company", "Zuse Alpha Corp")
   await page1.fill("#message", "Teste automatizado de integração e envio de cenário técnico para Zuse Labs.")
 

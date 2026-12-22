@@ -61,7 +61,7 @@ export function getFallbackCmsPayload(): WebsiteCmsPayload {
     socialLinks: {
       instagram: "https://www.instagram.com/getzuse/",
       linkedin: "https://www.linkedin.com/company/zuselabs/",
-      github: "https://github.com/zuselabs",
+      github: "",
     },
     flags: {
       showWork: siteFlags.showWork,
@@ -163,15 +163,24 @@ export async function getWebsiteCmsConfig(): Promise<WebsiteCmsPayload> {
 
     const resolvedFaqs = Array.isArray(remote.faqs) ? remote.faqs : fallback.faqs
 
+    const rawInstagram = remote.socialLinks?.instagram || fallback.socialLinks.instagram
+    const normalizedInstagram = /zuse\.labs/i.test(rawInstagram)
+      ? fallback.socialLinks.instagram
+      : rawInstagram
+    const rawEmail = remote.contact?.email || fallback.contact.email
+    const normalizedEmail = /atendimento\.zuse@gmail\.com/i.test(rawEmail)
+      ? fallback.contact.email
+      : rawEmail
+
     return {
       contact: {
         whatsappNumber: remote.contact?.whatsappNumber || fallback.contact.whatsappNumber,
         whatsappDisplay: remote.contact?.whatsappDisplay || fallback.contact.whatsappDisplay,
         whatsappDefaultMessage: remote.contact?.whatsappDefaultMessage || fallback.contact.whatsappDefaultMessage,
-        email: remote.contact?.email || fallback.contact.email,
+        email: normalizedEmail,
       },
       socialLinks: {
-        instagram: remote.socialLinks?.instagram || fallback.socialLinks.instagram,
+        instagram: normalizedInstagram,
         linkedin: remote.socialLinks?.linkedin || fallback.socialLinks.linkedin,
         github: remote.socialLinks?.github || fallback.socialLinks.github,
       },

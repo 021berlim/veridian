@@ -7,11 +7,11 @@ import { gsap, usePrefersReducedMotion } from "@/lib/motion"
 const WORDS = [
   {
     title: "Software.",
-    desc: "Aplicações sob medida com arquitetura moderna e escalabilidade real.",
+    desc: "Sistemas sob medida moldados do zero à rotina real da sua empresa.",
   },
   {
-    title: "Suporte.",
-    desc: "Sustentação contínua de TI e monitoramento preventivo da sua infraestrutura.",
+    title: "TI.",
+    desc: "Consultoria de TI, sustentação contínua e monitoramento preventivo da sua infraestrutura.",
   },
   {
     title: "Segurança.",
@@ -19,7 +19,7 @@ const WORDS = [
   },
   {
     title: "IA.",
-    desc: "Automação e agentes inteligentes integrados às operações diárias da sua empresa.",
+    desc: "Inteligência artificial sob medida implementada onde a sua operação precisa.",
   },
 ] as const
 

@@ -309,7 +309,7 @@ function buildOgHtml({ width, height, headlineHtml, subtitle, footerRight, logot
       </div>
 
       <div class="og-footer">
-        <span class="og-domain">zuselabs.com</span>
+        <span class="og-domain">zuselabs.com.br</span>
         <span class="mono" style="font-size: 13px; color: #8a8f98;">${footerRight}</span>
       </div>
     </div>
@@ -503,7 +503,7 @@ function buildDesktopPreviewHtml({ screenUri, logotypeUri }) {
         ${laptopMockupHtml({ screenUri, widthPx: 1120 })}
       </div>
       <div class="footer">
-        <span style="color:#f1f1f1; font-weight:500;">zuselabs.com</span>
+        <span style="color:#f1f1f1; font-weight:500;">zuselabs.com.br</span>
         <span class="mono" style="font-size:12px;">@getzuse · ENGENHARIA DIGITAL</span>
       </div>
     </div>
@@ -570,7 +570,7 @@ function buildMobilePreviewHtml({ screenUri, logotypeUri }) {
         ${phoneMockupHtml({ screenUri, widthPx: 410 })}
       </div>
       <div class="footer">
-        <span style="color:#f1f1f1; font-weight:500;">zuselabs.com</span>
+        <span style="color:#f1f1f1; font-weight:500;">zuselabs.com.br</span>
         <span class="mono" style="font-size:12px;">@getzuse</span>
       </div>
     </div>
@@ -651,7 +651,7 @@ function buildShowcasePreviewHtml({ desktopUri, mobileUri, logotypeUri }) {
       </div>
       <div class="footer">
         <span style="color:#f1f1f1; font-weight:500;">Você sonha, a gente compila.</span>
-        <span class="mono" style="font-size:12px;">zuselabs.com · @getzuse</span>
+        <span class="mono" style="font-size:12px;">zuselabs.com.br · @getzuse</span>
       </div>
     </div>
   </div>
@@ -851,7 +851,7 @@ function buildFeedGoogleHtml({ desktopUri, logotypeUri }) {
       </div>
 
       <div class="footer">
-        <span style="color:#f1f1f1; font-weight:500;">zuselabs.com</span>
+        <span style="color:#f1f1f1; font-weight:500;">zuselabs.com.br</span>
         <span class="mono" style="font-size:13px;">@getzuse</span>
       </div>
     </div>
@@ -979,7 +979,7 @@ function buildStoryNivelHtml({ mobileUri, logotypeUri }) {
       <div class="cta-bar">
         <div>
           <div class="mono cta-label">DIAGNÓSTICO TÉCNICO</div>
-          <div class="cta-link">zuselabs.com/contato</div>
+          <div class="cta-link">zuselabs.com.br/contato</div>
         </div>
         <div class="cta-arrow">→</div>
       </div>

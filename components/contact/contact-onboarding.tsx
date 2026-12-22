@@ -57,8 +57,8 @@ const SERVICE_PILLARS: readonly DropdownOption[] = [
   },
   {
     value: "it-support",
-    label: "Suporte e Manutenção de TI",
-    description: "Monitoramento ativo, servidores e sustentação",
+    label: "Consultoria, Suporte e Manutenção de TI",
+    description: "Diagnóstico arquitetural, servidores e sustentação",
     icon: <Cpu className="h-4 w-4" />,
   },
   {
@@ -69,8 +69,8 @@ const SERVICE_PILLARS: readonly DropdownOption[] = [
   },
   {
     value: "ai-automation",
-    label: "Automação e Inteligência Artificial",
-    description: "Agentes inteligentes e fluxos automatizados",
+    label: "Inteligência Artificial sob medida",
+    description: "Modelos de IA integrados à operação da empresa",
     icon: <Sparkles className="h-4 w-4" />,
   },
   {
@@ -205,6 +205,9 @@ export function ContactOnboarding() {
     if (!area) return
     const map: Record<string, string> = {
       software: "software",
+      sistemas: "software",
+      sites: "software",
+      consultoria: "it-support",
       suporte: "it-support",
       seguranca: "cybersecurity",
       ia: "ai-automation",

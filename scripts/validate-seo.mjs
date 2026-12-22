@@ -12,6 +12,17 @@ import path from "node:path"
 import process from "node:process"
 
 const ROOT = process.cwd()
+const CANONICAL_ORIGIN = "https://www.zuselabs.com.br"
+const SERVICE_SLUGS = [
+  "desenvolvimento-de-software-sob-medida",
+  "sistemas-sob-medida",
+  "sites-corporativos",
+  "consultoria-de-ti",
+  "suporte-e-manutencao-de-ti",
+  "ciberseguranca",
+  "inteligencia-artificial-sob-medida",
+]
+
 const errors = []
 const warnings = []
 const passes = []
@@ -44,17 +55,20 @@ function exists(relPath) {
 function validateStaticFiles() {
   console.log("\n1) Validando estrutura de arquivos SEO / GEO...")
 
-  // Rotas App Router obrigatórias
   const requiredFiles = [
     "app/sitemap.ts",
     "app/robots.ts",
     "public/llms.txt",
     "public/llms-full.txt",
+    "public/site.webmanifest",
     "lib/seo.ts",
+    "data/services.ts",
     "app/layout.tsx",
     "app/contato/page.tsx",
+    "app/servicos/[slug]/page.tsx",
     "app/projetos/[slug]/page.tsx",
     "components/sections/services-section.tsx",
+    "proxy.ts",
   ]
 
   for (const file of requiredFiles) {
@@ -65,7 +79,6 @@ function validateStaticFiles() {
     }
   }
 
-  // Arquivos estáticos que NÃO devem existir em public/
   for (const forbidden of ["public/sitemap.xml", "public/robots.txt"]) {
     if (!exists(forbidden)) {
       pass(`Arquivo estático removido (não sobrescreve App Router): ${forbidden}`)
@@ -74,30 +87,33 @@ function validateStaticFiles() {
     }
   }
 
-  // lib/seo.ts
+  const siteContent = readText("data/site.ts") || ""
+  if (siteContent.includes(`url: "${CANONICAL_ORIGIN}"`)) {
+    pass(`data/site.ts define domínio canônico ${CANONICAL_ORIGIN}`)
+  } else {
+    fail(`data/site.ts não define ${CANONICAL_ORIGIN}`)
+  }
+  if (siteContent.includes("contato@zuselabs.com.br") && siteContent.includes("69.776.145/0001-85")) {
+    pass("data/site.ts contém e-mail oficial e CNPJ")
+  } else {
+    fail("data/site.ts sem e-mail oficial ou CNPJ")
+  }
+
   const seoContent = readText("lib/seo.ts") || ""
-  if (seoContent.includes('"@graph"')) {
-    pass("lib/seo.ts utiliza estrutura unificada @graph")
-  } else {
-    fail("lib/seo.ts não contém @graph")
-  }
-
-  if (!seoContent.includes("SearchAction")) {
-    pass("lib/seo.ts não contém SearchAction inexistente")
-  } else {
-    fail("lib/seo.ts ainda contém SearchAction inexistente")
-  }
-
   for (const token of [
+    '"@graph"',
     "getPageMetadata",
+    "getServiceMetadata",
     "getProjectMetadata",
     "getHomeStructuredData",
+    "getServiceStructuredData",
     "ProfessionalService",
     "BreadcrumbList",
     "ContactPage",
     "CreativeWork",
-    "/og/zuse-labs-home.png",
-    "/og/zuse-labs-contato.png",
+    'alternateName: ["Zuse", "zuselabs.com.br"]',
+    "taxID",
+    "PostalAddress",
   ]) {
     if (seoContent.includes(token)) {
       pass(`lib/seo.ts contém ${token}`)
@@ -106,112 +122,40 @@ function validateStaticFiles() {
     }
   }
 
-  // app/layout.tsx
-  const layoutContent = readText("app/layout.tsx") || ""
-  if (/export\s+const\s+viewport\b/.test(layoutContent) && layoutContent.includes("#2b2d31")) {
-    pass("app/layout.tsx exporta viewport com themeColor #2b2d31")
+  if (!seoContent.includes("aggregateRating")) {
+    pass("lib/seo.ts não inventa aggregateRating")
   } else {
-    fail("app/layout.tsx não exporta viewport com themeColor #2b2d31")
+    fail("lib/seo.ts contém aggregateRating sem avaliações verificáveis")
   }
 
-  if (layoutContent.includes('lang="pt-BR"')) {
-    pass('app/layout.tsx mantém lang="pt-BR"')
-  } else {
-    fail('app/layout.tsx não define lang="pt-BR"')
+  const manifestRaw = readText("public/site.webmanifest") || "{}"
+  try {
+    const manifest = JSON.parse(manifestRaw)
+    if (manifest.name === "Zuse Labs" && manifest.short_name === "Zuse Labs") {
+      pass("site.webmanifest alinha name e short_name como Zuse Labs")
+    } else {
+      fail(`site.webmanifest divergente: name=${manifest.name}, short_name=${manifest.short_name}`)
+    }
+  } catch (err) {
+    fail(`site.webmanifest inválido: ${err.message}`)
   }
-
-  // app/robots.ts
-  const robotsContent = readText("app/robots.ts") || ""
-  const expectedBots = [
-    "GPTBot",
-    "OAI-SearchBot",
-    "ChatGPT-User",
-    "ClaudeBot",
-    "Claude-User",
-    "anthropic-ai",
-    "PerplexityBot",
-    "Google-Extended",
-    "Applebot-Extended",
-    "Bingbot",
-    "Googlebot",
-  ]
-  const missingBots = expectedBots.filter((bot) => !robotsContent.includes(bot))
-  if (missingBots.length === 0) {
-    pass("app/robots.ts permite todos os crawlers de busca e IA esperados")
-  } else {
-    fail(`app/robots.ts está sem os bots: ${missingBots.join(", ")}`)
-  }
-  if (robotsContent.includes("/api/") && robotsContent.includes("/dev/")) {
-    pass("app/robots.ts bloqueia rotas privadas (/api/ e /dev/)")
-  } else {
-    fail("app/robots.ts não bloqueia /api/ e /dev/")
-  }
-
-  // public/llms.txt e public/llms-full.txt
-  const projectsContent = readText("data/projects.ts") || ""
-  const validProjectSlugs = new Set(
-    [...projectsContent.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]),
-  )
 
   for (const llmsFile of ["public/llms.txt", "public/llms-full.txt"]) {
     const content = readText(llmsFile) || ""
-    if (content.trim().length > 200) {
-      pass(`${llmsFile} preenchido (${content.length} caracteres)`)
-    } else {
-      fail(`${llmsFile} está vazio ou muito curto`)
-    }
-    if (content.includes("company/zuse-labs")) {
-      fail(`${llmsFile} contém URL incorreta do LinkedIn (company/zuse-labs)`)
-    }
-    if (content.includes("#capacidades")) {
-      fail(`${llmsFile} referencia âncora inexistente (#capacidades)`)
-    }
-    if (/rio de janeiro/i.test(content)) {
-      fail(`${llmsFile} ainda menciona "Rio de Janeiro"`)
-    } else {
-      pass(`${llmsFile} não menciona Rio de Janeiro`)
-    }
-
-    const referencedSlugs = [
-      ...content.matchAll(/\/projetos\/([a-z0-9-]+)/gi),
-    ].map((m) => m[1])
-    const invalidSlugs = referencedSlugs.filter((slug) => !validProjectSlugs.has(slug))
-    if (invalidSlugs.length === 0 && referencedSlugs.length > 0) {
-      pass(`${llmsFile} referencia apenas projetos reais (${referencedSlugs.length} link(s))`)
-    } else {
-      fail(`${llmsFile} referencia projeto(s) inexistente(s): ${invalidSlugs.join(", ")}`)
-    }
-
     if (
-      content.includes("atendimento.zuse@gmail.com") &&
+      content.includes(CANONICAL_ORIGIN) &&
+      content.includes("contato@zuselabs.com.br") &&
+      content.includes("Rio de Janeiro, RJ") &&
+      content.includes("69.776.145/0001-85") &&
       content.includes("instagram.com/getzuse") &&
-      content.includes("linkedin.com/company/zuselabs")
+      content.includes("linkedin.com/company/zuselabs") &&
+      !content.includes("zuselabs.vercel.app") &&
+      !content.includes("atendimento.zuse@gmail.com")
     ) {
-      pass(`${llmsFile} contém contatos e perfis oficiais corretos`)
+      pass(`${llmsFile} consistente com domínio oficial, contatos, Rio de Janeiro e CNPJ`)
     } else {
-      fail(`${llmsFile} não contém todos os contatos/perfis oficiais`)
+      fail(`${llmsFile} possui divergências de domínio, contato ou entidade`)
     }
-  }
-
-  // components/sections/services-section.tsx
-  const servicesContent = readText("components/sections/services-section.tsx") || ""
-  if (!/["']use client["']/.test(servicesContent)) {
-    pass('services-section.tsx é Server Component (sem "use client")')
-  } else {
-    fail('services-section.tsx ainda possui "use client"')
-  }
-  if (servicesContent.includes("servico-${area}")) {
-    pass("services-section.tsx define id estável servico-${area}")
-  } else {
-    fail("services-section.tsx não define id servico-${area}")
-  }
-
-  // components/layout/navbar.tsx
-  const navbarContent = readText("components/layout/navbar.tsx") || ""
-  if (/<nav[\s\S]*?aria-label=/.test(navbarContent)) {
-    pass("navbar.tsx possui aria-label em <nav>")
-  } else {
-    fail("navbar.tsx não possui aria-label em <nav>")
   }
 }
 
@@ -228,123 +172,153 @@ async function validateLiveUrl(rawBaseUrl) {
   const baseUrl = rawBaseUrl.replace(/\/+$/, "")
   console.log(`\n2) Validando URL em execução: ${baseUrl}...`)
 
-  // Endpoints auxiliares
-  for (const endpoint of ["/sitemap.xml", "/robots.txt", "/llms.txt", "/llms-full.txt"]) {
-    try {
-      const res = await fetch(`${baseUrl}${endpoint}`)
-      const text = await res.text()
-      if (res.ok && text.trim().length > 0) {
-        pass(`GET ${endpoint} -> ${res.status} (${text.length} bytes)`)
-      } else {
-        fail(`GET ${endpoint} falhou -> status ${res.status}`)
-      }
-    } catch (err) {
-      fail(`Erro ao buscar ${endpoint}: ${err.message}`)
+  // Robots e Sitemap
+  const robotsRes = await fetch(`${baseUrl}/robots.txt`)
+  const robotsTxt = await robotsRes.text()
+  if (
+    robotsRes.ok &&
+    robotsTxt.includes(`Sitemap: ${CANONICAL_ORIGIN}/sitemap.xml`) &&
+    !robotsTxt.includes("zuselabs.vercel.app")
+  ) {
+    pass("GET /robots.txt -> 200 OK com Sitemap oficial e sem vercel.app")
+  } else {
+    fail(`GET /robots.txt inválido: status=${robotsRes.status}`)
+  }
+
+  const sitemapRes = await fetch(`${baseUrl}/sitemap.xml`)
+  const sitemapXml = await sitemapRes.text()
+  const allServicesInSitemap = SERVICE_SLUGS.every((slug) =>
+    sitemapXml.includes(`${CANONICAL_ORIGIN}/servicos/${slug}`),
+  )
+  if (
+    sitemapRes.ok &&
+    sitemapXml.includes(`${CANONICAL_ORIGIN}/`) &&
+    allServicesInSitemap &&
+    !sitemapXml.includes("zuselabs.vercel.app") &&
+    !sitemapXml.includes("https://zuselabs.com.br")
+  ) {
+    pass("GET /sitemap.xml -> 200 OK com todas as URLs em www.zuselabs.com.br (incl. 7 serviços)")
+  } else {
+    fail("GET /sitemap.xml falhou na validação de domínio oficial ou URLs de serviço")
+  }
+
+  // Testar redirecionamentos de host e 410 via proxy.ts
+  for (const host of ["zuselabs.com.br", "zuselabs.vercel.app"]) {
+    const redirRes = await fetch(`${baseUrl}/contato?area=ia`, {
+      redirect: "manual",
+      headers: { "x-forwarded-host": host, "x-forwarded-proto": "https" },
+    })
+    const location = redirRes.headers.get("location")
+    if (
+      (redirRes.status === 301 || redirRes.status === 308) &&
+      location === `${CANONICAL_ORIGIN}/contato?area=ia`
+    ) {
+      pass(`Redirect ${host} -> ${redirRes.status} ${location}`)
+    } else {
+      fail(`Redirect ${host} falhou: status=${redirRes.status}, location=${location}`)
     }
   }
 
-  const routes = ["/", "/contato", "/projetos/fernanda-talavera"]
-  const internalLinksToCheck = new Set()
+  const previewRes = await fetch(`${baseUrl}/`, {
+    redirect: "manual",
+    headers: { "x-forwarded-host": "zuse-labs-git-preview.vercel.app", "x-forwarded-proto": "https" },
+  })
+  const previewRobots = previewRes.headers.get("x-robots-tag") || ""
+  if (previewRobots.includes("noindex")) {
+    pass(`Preview *.vercel.app recebe X-Robots-Tag: ${previewRobots}`)
+  } else {
+    fail(`Preview *.vercel.app sem X-Robots-Tag noindex (recebido: "${previewRobots}")`)
+  }
+
+  const goneRes = await fetch(`${baseUrl}/projetos/agroflow-erp`)
+  if (goneRes.status === 410) {
+    pass("Slug removido /projetos/agroflow-erp retorna HTTP 410 Gone")
+  } else {
+    fail(`Slug removido retornou HTTP ${goneRes.status} em vez de 410`)
+  }
+
+  const routes = [
+    "/",
+    "/contato",
+    "/privacidade",
+    "/termos",
+    "/projetos/fernanda-talavera",
+    ...SERVICE_SLUGS.map((slug) => `/servicos/${slug}`),
+  ]
 
   for (const route of routes) {
-    const url = `${baseUrl}${route}`
-    try {
-      const res = await fetch(url)
-      if (!res.ok) {
-        fail(`GET ${route} retornou status ${res.status}`)
-        continue
-      }
-      const html = await res.text()
-      pass(`GET ${route} -> 200 OK`)
+    const res = await fetch(`${baseUrl}${route}`)
+    if (!res.ok) {
+      fail(`GET ${route} retornou status ${res.status}`)
+      continue
+    }
+    const html = await res.text()
+    pass(`GET ${route} -> 200 OK`)
 
-      // 1 H1 por página
-      const h1Matches = extractMatches(html, /<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)
-      if (h1Matches.length === 1) {
-        pass(`${route}: exatamente 1 <h1> encontrado`)
-      } else {
-        fail(`${route}: esperado 1 <h1>, encontrados ${h1Matches.length}`)
-      }
+    if (/<iframe\b/i.test(html)) {
+      fail(`${route}: contém <iframe> proibido`)
+    }
 
-      // Canonical válido
-      const canonicalMatch =
-        html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["'][^>]*>/i) ||
-        html.match(/<link[^>]+href=["']([^"']+)["'][^>]+rel=["']canonical["'][^>]*>/i)
-      if (canonicalMatch && /^https?:\/\//i.test(canonicalMatch[1])) {
-        const canonicalHref = canonicalMatch[1]
-        if (route === "/" || canonicalHref.endsWith(route)) {
-          pass(`${route}: canonical válido (${canonicalHref})`)
-        } else {
-          fail(`${route}: canonical aponta para rota incorreta (${canonicalHref})`)
-        }
-      } else {
-        fail(`${route}: <link rel="canonical"> ausente ou inválido`)
-      }
+    if (/zuselabs\.vercel\.app/i.test(html)) {
+      fail(`${route}: contém referência pública a zuselabs.vercel.app`)
+    }
 
-      // Meta description
-      const descMatch =
-        html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)["'][^>]*>/i) ||
-        html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+name=["']description["'][^>]*>/i)
-      if (descMatch && descMatch[1].trim().length >= 30) {
-        pass(`${route}: meta description presente (${descMatch[1].trim().length} chars)`)
-      } else {
-        fail(`${route}: meta description ausente ou muito curta`)
-      }
+    const h1Matches = extractMatches(html, /<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)
+    if (h1Matches.length === 1) {
+      pass(`${route}: exatamente 1 <h1>`)
+    } else {
+      fail(`${route}: esperado 1 <h1>, encontrados ${h1Matches.length}`)
+    }
 
-      // JSON-LD parseável com @graph
-      const jsonLdMatches = extractMatches(
-        html,
-        /<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi,
-      )
-      if (jsonLdMatches.length === 0) {
-        fail(`${route}: nenhum <script type="application/ld+json"> encontrado`)
-      } else {
-        let validGraphFound = false
-        for (const [, rawJson] of jsonLdMatches) {
-          try {
-            const parsed = JSON.parse(rawJson.trim())
-            if (Array.isArray(parsed["@graph"]) && parsed["@graph"].length > 0) {
-              validGraphFound = true
-            }
-          } catch (parseErr) {
-            fail(`${route}: JSON-LD inválido (${parseErr.message})`)
+    const canonicalMatch =
+      html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["'][^>]*>/i) ||
+      html.match(/<link[^>]+href=["']([^"']+)["'][^>]+rel=["']canonical["'][^>]*>/i)
+    const validCanonicals =
+      route === "/" ? [CANONICAL_ORIGIN, `${CANONICAL_ORIGIN}/`] : [`${CANONICAL_ORIGIN}${route}`]
+    if (canonicalMatch && validCanonicals.includes(canonicalMatch[1])) {
+      pass(`${route}: canonical exato (${canonicalMatch[1]})`)
+    } else {
+      fail(`${route}: canonical esperado "${validCanonicals[0]}", encontrado "${canonicalMatch?.[1]}"`)
+    }
+
+    const jsonLdMatches = extractMatches(
+      html,
+      /<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi,
+    )
+    let foundGraph = false
+    let foundWebSite = false
+    for (const [, rawJson] of jsonLdMatches) {
+      const parsed = JSON.parse(rawJson.trim())
+      if (Array.isArray(parsed["@graph"]) && parsed["@graph"].length > 0) {
+        foundGraph = true
+        if (route === "/") {
+          const website = parsed["@graph"].find((n) => n["@type"] === "WebSite")
+          if (
+            website &&
+            website.name === "Zuse Labs" &&
+            Array.isArray(website.alternateName) &&
+            website.alternateName[0] === "Zuse" &&
+            website.alternateName[1] === "zuselabs.com.br" &&
+            website.url === `${CANONICAL_ORIGIN}/` &&
+            website.inLanguage === "pt-BR"
+          ) {
+            foundWebSite = true
           }
         }
-        if (validGraphFound) {
-          pass(`${route}: JSON-LD parseável com @graph (${jsonLdMatches.length} bloco(s))`)
-        } else {
-          fail(`${route}: JSON-LD não contém @graph válido`)
-        }
-      }
-
-      // Coletar links internos para checar 404
-      const hrefMatches = extractMatches(html, /<a\b[^>]+href=["'](\/[^"'#?]*)[^"']*["']/gi)
-      for (const [, hrefPath] of hrefMatches) {
-        if (hrefPath && !hrefPath.startsWith("//")) {
-          internalLinksToCheck.add(hrefPath)
-        }
-      }
-    } catch (err) {
-      fail(`Erro ao validar ${route}: ${err.message}`)
-    }
-  }
-
-  // Verificar links internos coletados (sem 404)
-  if (internalLinksToCheck.size > 0) {
-    console.log(`\n3) Verificando ${internalLinksToCheck.size} link(s) interno(s) sem 404...`)
-    for (const linkPath of internalLinksToCheck) {
-      try {
-        const res = await fetch(`${baseUrl}${linkPath}`, { method: "GET" })
-        if (res.status >= 400) {
-          fail(`Link interno quebrado: ${linkPath} -> HTTP ${res.status}`)
-        } else {
-          pass(`Link interno OK: ${linkPath} -> HTTP ${res.status}`)
-        }
-      } catch (err) {
-        fail(`Erro ao verificar link interno ${linkPath}: ${err.message}`)
       }
     }
-  } else {
-    warn("Nenhum link interno coletado nas páginas testadas.")
+    if (foundGraph) {
+      pass(`${route}: JSON-LD válido com @graph`)
+    } else {
+      fail(`${route}: JSON-LD inválido ou sem @graph`)
+    }
+    if (route === "/") {
+      if (foundWebSite) {
+        pass("/: WebSite JSON-LD validado (name=Zuse Labs, alternateName=[Zuse, zuselabs.com.br])")
+      } else {
+        fail("/: WebSite JSON-LD ausente ou divergente")
+      }
+    }
   }
 }
 

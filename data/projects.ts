@@ -57,9 +57,9 @@ export const CATEGORY_LABELS: Record<ProjectCategory, string> = {
 
 export const CATEGORY_SERVICE_MAP: Record<ProjectCategory, string> = {
   software: "Desenvolvimento de Software sob medida",
-  suporte: "Suporte e Manutenção de TI",
+  suporte: "Consultoria, Suporte e Manutenção de TI",
   seguranca: "Cibersegurança",
-  ia: "Automação e Inteligência Artificial",
+  ia: "Inteligência Artificial sob medida",
 }
 
 export function getProjectMedia(project: Project): ScreenSource[] {

@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import Link from "next/link"
 import { ChevronDown } from "lucide-react"
 import { cn } from "@/lib/utils"
 import type { NavItem } from "@/data/site"
@@ -87,25 +88,37 @@ export function NavLink({ item, onNavigate }: NavLinkProps) {
       </button>
 
       {open && (
-        <div className="absolute top-full left-1/2 z-50 min-w-[12rem] -translate-x-1/2 pt-3">
+        <div className="absolute top-full left-1/2 z-50 min-w-[14rem] -translate-x-1/2 pt-3">
           <div
             role="menu"
             className="overflow-hidden rounded-xl border border-white/10 bg-[#141416] py-1 shadow-2xl"
           >
-            {item.items.map((subItem) => (
-              <button
-                key={subItem.href}
-                type="button"
-                role="menuitem"
-                onClick={() => {
-                  onNavigate(subItem.href)
-                  setOpen(false)
-                }}
-                className="group relative block w-full px-4 py-2.5 text-left font-sans text-xs tracking-wide text-[#8a8f98] transition-colors hover:bg-white/5 hover:text-white"
-              >
-                {subItem.label}
-              </button>
-            ))}
+            {item.items.map((subItem) =>
+              subItem.href.startsWith("/") ? (
+                <Link
+                  key={subItem.href}
+                  href={subItem.href}
+                  role="menuitem"
+                  onClick={() => setOpen(false)}
+                  className="group relative block w-full px-4 py-2.5 text-left font-sans text-xs tracking-wide text-[#8a8f98] transition-colors hover:bg-white/5 hover:text-white"
+                >
+                  {subItem.label}
+                </Link>
+              ) : (
+                <button
+                  key={subItem.href}
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    onNavigate(subItem.href)
+                    setOpen(false)
+                  }}
+                  className="group relative block w-full px-4 py-2.5 text-left font-sans text-xs tracking-wide text-[#8a8f98] transition-colors hover:bg-white/5 hover:text-white"
+                >
+                  {subItem.label}
+                </button>
+              ),
+            )}
           </div>
         </div>
       )}

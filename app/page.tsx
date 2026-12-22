@@ -10,12 +10,15 @@ import { ServicesSection } from "@/components/sections/services-section"
 import { FAQSection } from "@/components/sections/faq-section"
 import { ContactSection } from "@/components/sections/contact-section"
 import { JsonLd } from "@/components/seo/json-ld"
+import { getWebsiteCmsConfig } from "@/lib/cms"
 import { getHomeStructuredData } from "@/lib/seo"
 
-export default function Home() {
+export default async function Home() {
+  const cmsConfig = await getWebsiteCmsConfig()
+
   return (
     <>
-      <JsonLd data={getHomeStructuredData()} />
+      <JsonLd data={getHomeStructuredData(cmsConfig.faqs)} />
       <main className="min-h-screen overflow-x-clip bg-[#0b0b0d]">
         <Navbar />
         <Hero />
