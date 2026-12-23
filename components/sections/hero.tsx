@@ -7,6 +7,7 @@ import { Container } from "@/components/layout/container"
 import { PhoneMockup } from "@/components/sections/phone-mockup"
 import { landingContent } from "@/data/site"
 import { scrollToSection } from "@/lib/scroll"
+import { trackCtaClick } from "@/lib/analytics/events"
 import { gsap, usePrefersReducedMotion } from "@/lib/motion"
 
 export function Hero() {
@@ -145,7 +146,14 @@ export function Hero() {
           >
             <button
               type="button"
-              onClick={() => scrollToSection("#servicos")}
+              onClick={() => {
+                trackCtaClick({
+                  ctaText: landingContent.hero.secondaryCta,
+                  destination: "#servicos",
+                  buttonPosition: "hero_secondary",
+                })
+                scrollToSection("#servicos")
+              }}
               className="zuse-m-hero-cta group flex items-center gap-2 rounded-full border border-white bg-white px-7 py-3 text-sm font-medium text-black transition-all hover:bg-white/90"
             >
               {landingContent.hero.secondaryCta}
@@ -153,6 +161,13 @@ export function Hero() {
             </button>
             <Link
               href="/contato"
+              onClick={() =>
+                trackCtaClick({
+                  ctaText: landingContent.hero.primaryCta,
+                  destination: "/contato",
+                  buttonPosition: "hero_primary",
+                })
+              }
               className="zuse-m-hero-cta rounded-full border border-white/20 bg-transparent px-7 py-3 text-sm font-medium text-white transition-colors hover:border-white/40 hover:bg-white/5"
             >
               {landingContent.hero.primaryCta}

@@ -4,6 +4,7 @@ import { Container } from "@/components/layout/container"
 import { Navbar } from "@/components/layout/navbar"
 import { Footer } from "@/components/layout/footer"
 import { JsonLd } from "@/components/seo/json-ld"
+import { TrackedEmailLink } from "@/components/analytics/tracked-links"
 import { getLegalStructuredData, getPageMetadata } from "@/lib/seo"
 
 export const metadata = getPageMetadata("termos")
@@ -104,12 +105,13 @@ export default function TermosPage() {
                 Política de Privacidade
               </Link>{" "}
               ou fale conosco pelo e-mail{" "}
-              <a
+              <TrackedEmailLink
                 href="mailto:contato@zuselabs.com.br"
+                buttonPosition="terms_page"
                 className="text-white underline underline-offset-4 hover:opacity-80"
               >
                 contato@zuselabs.com.br
-              </a>
+              </TrackedEmailLink>
               .
             </div>
           </div>

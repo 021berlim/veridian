@@ -1,4 +1,5 @@
 import { projectTypes } from "@/data/site"
+import type { AttributionSnapshot } from "@/lib/analytics/types"
 import type { WhatsAppLeadPayload } from "./types"
 
 const PROJECT_TYPE_OPTIONS = [...projectTypes]
@@ -61,6 +62,9 @@ export function normalizeWhatsAppLead(
   const referenceUrl = pickString(body, ["referenceUrl"])
   const preferredChannel = pickString(body, ["preferredChannel"])
   const protocolId = pickString(body, ["protocolId"])
+  const eventId = pickString(body, ["eventId", "event_id"])
+  const marketingConsent = body.marketingConsent === true
+  const attribution = normalizeAttribution(body.attribution)
   const servicePillars = Array.isArray(body.servicePillars)
     ? body.servicePillars.filter((item): item is string => typeof item === "string" && item.trim().length > 0)
     : undefined
@@ -86,7 +90,49 @@ export function normalizeWhatsAppLead(
       ...(protocolId ? { protocolId } : {}),
       ...(remoteJid ? { remoteJid } : {}),
       ...(pushName ? { pushName } : {}),
+      ...(attribution ? { attribution } : {}),
+      ...(eventId ? { eventId } : {}),
+      ...(marketingConsent ? { marketingConsent: true } : {}),
     },
+  }
+}
+
+function normalizeAttribution(raw: unknown): AttributionSnapshot | undefined {
+  if (!raw || typeof raw !== "object") return undefined
+  const obj = raw as Record<string, unknown>
+
+  const pick = (key: string): string | undefined => {
+    const val = obj[key]
+    if (typeof val !== "string") return undefined
+    const trimmed = val.trim().slice(0, 160)
+    return trimmed || undefined
+  }
+
+  const landing_page = pick("landing_page") || "/"
+  const initial_referrer = pick("initial_referrer") || "direct"
+  const captured_at = pick("captured_at") || new Date().toISOString()
+
+  const utm_source = pick("utm_source")
+  const utm_medium = pick("utm_medium")
+  const utm_campaign = pick("utm_campaign")
+  const utm_content = pick("utm_content")
+  const utm_term = pick("utm_term")
+  const gclid = pick("gclid")
+  const fbclid = pick("fbclid")
+  const entry_service = pick("entry_service")
+
+  return {
+    landing_page,
+    initial_referrer,
+    captured_at,
+    ...(utm_source ? { utm_source } : {}),
+    ...(utm_medium ? { utm_medium } : {}),
+    ...(utm_campaign ? { utm_campaign } : {}),
+    ...(utm_content ? { utm_content } : {}),
+    ...(utm_term ? { utm_term } : {}),
+    ...(gclid ? { gclid } : {}),
+    ...(fbclid ? { fbclid } : {}),
+    ...(entry_service ? { entry_service } : {}),
   }
 }
 

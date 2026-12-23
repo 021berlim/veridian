@@ -1,5 +1,6 @@
 import { normalizeWhatsAppLead } from "@/lib/leads/validation"
 import { isConfiguredWebhookUrl } from "@/lib/leads/webhook"
+import { sendMetaConversionEvent } from "@/lib/analytics/meta-capi"
 import type { LeadRecord } from "@/lib/leads/types"
 
 export async function POST(request: Request) {
@@ -27,12 +28,15 @@ export async function POST(request: Request) {
       )
     }
 
-    const lead = result.data
+    const { marketingConsent, ...lead } = result.data
+    const isContactForm =
+      body.source === "contact-form" ||
+      (typeof lead.origem === "string" && /website|briefing|formulário/i.test(lead.origem))
 
     const record: LeadRecord = {
       ...lead,
       id: crypto.randomUUID(),
-      source: "whatsapp",
+      source: isContactForm ? "contact-form" : "whatsapp",
       submittedAt: new Date().toISOString(),
     }
 
@@ -50,6 +54,7 @@ export async function POST(request: Request) {
     //     project: record.project,
     //     source: record.source,
     //     origem: record.origem ?? "WhatsApp",
+    //     attribution: record.attribution,
     //     remoteJid: record.remoteJid,
     //     pushName: record.pushName,
     //     submittedAt: new Date(record.submittedAt),
@@ -75,12 +80,42 @@ export async function POST(request: Request) {
         )
       }
     } else {
-      console.log("[/api/leads] Lead WhatsApp recebido:", record)
+      console.log("[/api/leads] Lead recebido:", {
+        id: record.id,
+        source: record.source,
+        project: record.project,
+        origem: record.origem,
+        attribution: record.attribution,
+        submittedAt: record.submittedAt,
+      })
+    }
+
+    // Meta Conversions API (server-side) com deduplicação via event_id.
+    // Só dispara com consentimento explícito de marketing e com dados pessoais em hash SHA-256.
+    if (marketingConsent === true) {
+      const eventId = record.eventId || record.id
+      const origin = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") || "https://www.zuselabs.com.br"
+      await sendMetaConversionEvent({
+        eventName: "Lead",
+        eventId,
+        eventSourceUrl: `${origin}/contato`,
+        marketingConsent: true,
+        request,
+        userData: {
+          email: record.email,
+          phone: record.whatsapp,
+        },
+        customData: {
+          content_name: record.project,
+          content_category: record.attribution?.entry_service || "diagnostico_tecnico",
+        },
+      })
     }
 
     return Response.json({
       success: true,
       leadId: record.id,
+      eventId: record.eventId || record.id,
       message: "Lead registrado com sucesso.",
     })
   } catch (error) {

@@ -6,6 +6,7 @@ import { FaWhatsapp } from "react-icons/fa6"
 import { Container } from "@/components/layout/container"
 import { landingContent } from "@/data/site"
 import { openWhatsApp } from "@/lib/whatsapp"
+import { trackCtaClick, trackWhatsAppClick } from "@/lib/analytics/events"
 
 const ENGAGEMENT_SPECS = [
   {
@@ -46,6 +47,13 @@ export function ContactSection() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link
                 href="/contato"
+                onClick={() =>
+                  trackCtaClick({
+                    ctaText: "Iniciar diagnóstico do projeto",
+                    destination: "/contato",
+                    buttonPosition: "home_contact_section",
+                  })
+                }
                 className="zuse-m-contact-btn group inline-flex items-center justify-center gap-2.5 rounded-full bg-[#c72c3b] px-8 py-4 text-sm font-medium text-white transition-colors hover:bg-[#a61f2c]"
               >
                 Iniciar diagnóstico do projeto
@@ -54,7 +62,10 @@ export function ContactSection() {
 
               <button
                 type="button"
-                onClick={() => openWhatsApp()}
+                onClick={() => {
+                  trackWhatsAppClick({ buttonPosition: "home_contact_section" })
+                  openWhatsApp()
+                }}
                 className="inline-flex items-center justify-center gap-2.5 rounded-full border border-[#2b2d31] px-7 py-4 text-sm font-medium text-[#d4d7dd] transition-colors hover:border-[#c72c3b] hover:text-white"
               >
                 <FaWhatsapp className="h-4 w-4 text-[#c72c3b]" />

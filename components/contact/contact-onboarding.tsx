@@ -39,6 +39,9 @@ import {
   buildWhatsAppHref,
   setWhatsAppLeadContext,
 } from "@/lib/whatsapp"
+import { hasMarketingConsent } from "@/lib/analytics/consent"
+import { generateEventId, trackGenerateLead } from "@/lib/analytics/events"
+import { getAttributionSnapshot } from "@/lib/analytics/utm"
 import { cn } from "@/lib/utils"
 
 const STEP_LABELS = [
@@ -335,24 +338,36 @@ export function ContactOnboarding() {
     return () => setWhatsAppLeadContext(null)
   }, [])
 
+  const [submitError, setSubmitError] = useState<string | null>(null)
+
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault()
     if (!validateStep(4)) return
 
     setIsSubmitting(true)
+    setSubmitError(null)
+
+    const eventId = generateEventId()
+    const attribution = getAttributionSnapshot()
+    const marketingConsent = hasMarketingConsent()
+    const primaryInterest = selectedPillarLabels[0] ?? "Outro"
 
     try {
-      await fetch("/api/leads", {
+      const response = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          source: "contact-form",
+          eventId,
+          marketingConsent,
+          ...(attribution ? { attribution } : {}),
           name: form.fullName.trim(),
           email: form.workEmail.trim().toLowerCase(),
           company: form.role.trim()
             ? `${form.company.trim()} — ${form.role.trim()}`
             : form.company.trim(),
           whatsapp: form.whatsapp.trim(),
-          project: selectedPillarLabels[0] ?? "Outro",
+          project: primaryInterest,
           servicePillars: selectedPillarLabels,
           currentScenario: form.currentScenario,
           companySize: form.companySize,
@@ -365,11 +380,27 @@ export function ContactOnboarding() {
           origem: "Website — Briefing 4 Etapas",
         }),
       })
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`)
+      }
+
+      // Dispara generate_lead somente após confirmação real de sucesso (HTTP 2xx)
+      trackGenerateLead({
+        interestArea: primaryInterest,
+        servicePillarsCount: selectedPillarLabels.length,
+        preferredChannel: form.preferredChannel,
+        eventId,
+      })
+
+      setIsSubmitted(true)
     } catch (err) {
       console.error("[ContactOnboarding] Falha ao enviar lead:", err)
+      setSubmitError(
+        "Não foi possível enviar o briefing agora. Tente novamente ou fale direto pelo WhatsApp.",
+      )
     } finally {
       setIsSubmitting(false)
-      setIsSubmitted(true)
     }
   }
 
@@ -801,6 +832,12 @@ export function ContactOnboarding() {
                       </motion.div>
                     )}
                   </AnimatePresence>
+
+                  {submitError && (
+                    <p role="alert" className="mt-4 text-xs text-[#f87171]">
+                      {submitError}
+                    </p>
+                  )}
 
                   {/* Barra de navegação */}
                   <div className="mt-6 flex items-center justify-between gap-4 border-t border-[#2b2d31] pt-5">

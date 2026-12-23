@@ -7,7 +7,9 @@ import { Container } from "@/components/layout/container"
 import { Logo } from "@/components/layout/logo"
 import { siteConfig } from "@/data/site"
 import { useWebsiteCms } from "@/components/providers/cms-provider"
+import { CookieSettingsTrigger } from "@/components/analytics/cookie-settings-trigger"
 import { scrollToSection } from "@/lib/scroll"
+import { trackEmailClick, trackPhoneClick } from "@/lib/analytics/events"
 
 const footerLinks = [
   { label: "Início", href: "#hero" },
@@ -46,6 +48,7 @@ export function Footer() {
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-xs text-[#b4b9c2]">
               <a
                 href={phoneHref}
+                onClick={() => trackPhoneClick("footer")}
                 aria-label={`Ligar para Zuse Labs no ${siteConfig.contact.phoneDisplay}`}
                 className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
               >
@@ -54,6 +57,7 @@ export function Footer() {
               </a>
               <a
                 href={`mailto:${contact.email}`}
+                onClick={() => trackEmailClick("footer")}
                 aria-label={`Enviar e-mail para ${contact.email}`}
                 className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
               >
@@ -90,6 +94,12 @@ export function Footer() {
                     </li>
                   )
                 })}
+                <li>
+                  <CookieSettingsTrigger
+                    label="Cookies"
+                    className="text-sm font-light text-[#8a8f98] transition-colors hover:text-white"
+                  />
+                </li>
               </ul>
             </nav>
 

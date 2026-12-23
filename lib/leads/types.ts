@@ -1,3 +1,5 @@
+import type { AttributionSnapshot } from "@/lib/analytics/types"
+
 export type LeadSource = "whatsapp" | "contact-form"
 
 export type WhatsAppLeadPayload = {
@@ -19,9 +21,12 @@ export type WhatsAppLeadPayload = {
   origem?: string
   remoteJid?: string
   pushName?: string
+  attribution?: AttributionSnapshot
+  eventId?: string
+  marketingConsent?: boolean
 }
 
-export type LeadRecord = WhatsAppLeadPayload & {
+export type LeadRecord = Omit<WhatsAppLeadPayload, "marketingConsent"> & {
   id: string
   source: LeadSource
   submittedAt: string

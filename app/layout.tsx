@@ -6,6 +6,8 @@ import { SmoothScroll } from "@/components/layout/smooth-scroll"
 import { Intro } from "@/components/ui/intro"
 import { WhatsAppButton } from "@/components/ui/whatsapp-button"
 import { WebsiteCmsProvider } from "@/components/providers/cms-provider"
+import { GoogleTagManager } from "@/components/analytics/google-tag-manager"
+import { CookieConsentBanner } from "@/components/analytics/cookie-consent-banner"
 import { getWebsiteCmsConfig } from "@/lib/cms"
 import { getPageMetadata } from "@/lib/seo"
 import "./globals.css"
@@ -36,11 +38,13 @@ export default async function RootLayout({
   return (
     <html lang="pt-BR" className="dark select-none">
       <body className={`${spaceGrotesk.variable} font-sans antialiased bg-[#0b0b0d] text-white select-none`}>
+        <GoogleTagManager />
         <WebsiteCmsProvider initialConfig={cmsConfig}>
           <Intro />
           <SmoothScroll>
             {children}
             <WhatsAppButton />
+            <CookieConsentBanner />
             <Analytics />
           </SmoothScroll>
         </WebsiteCmsProvider>

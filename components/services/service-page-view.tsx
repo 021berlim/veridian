@@ -5,6 +5,8 @@ import { Navbar } from "@/components/layout/navbar"
 import { Footer } from "@/components/layout/footer"
 import { ServiceFaqAccordion } from "@/components/services/service-faq-accordion"
 import { ServiceWhatsAppButton } from "@/components/services/service-whatsapp-button"
+import { ServiceViewTracker } from "@/components/analytics/service-view-tracker"
+import { TrackedCtaLink } from "@/components/analytics/tracked-links"
 import type { ServicePageData } from "@/data/services"
 import { getRelatedServices } from "@/data/services"
 import type { Project } from "@/data/projects"
@@ -21,6 +23,11 @@ export function ServicePageView({ service, relatedProjects }: ServicePageViewPro
 
   return (
     <div className="min-h-[100dvh] bg-[#0b0b0d] text-white select-text">
+      <ServiceViewTracker
+        serviceSlug={service.slug}
+        serviceName={service.title}
+        serviceCategory={service.contactArea}
+      />
       <Navbar />
 
       <main className="pt-28 pb-16 sm:pt-36 sm:pb-24">
@@ -65,14 +72,16 @@ export function ServicePageView({ service, relatedProjects }: ServicePageViewPro
               <p className="mt-3 text-sm text-[#8a8f98]">{service.audienceNote}</p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <Link
+                <TrackedCtaLink
                   href={contactHref}
+                  ctaText="Iniciar diagnóstico técnico"
+                  buttonPosition="service_hero"
                   className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-[#c72c3b] px-8 py-4 text-sm font-medium text-white transition-colors hover:bg-[#a61f2c] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white"
                 >
                   Iniciar diagnóstico técnico
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                </Link>
-                <ServiceWhatsAppButton serviceTitle={service.title} />
+                </TrackedCtaLink>
+                <ServiceWhatsAppButton serviceTitle={service.title} position="service_hero" />
               </div>
             </header>
 
@@ -286,14 +295,16 @@ export function ServicePageView({ service, relatedProjects }: ServicePageViewPro
                 </div>
 
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-                  <Link
+                  <TrackedCtaLink
                     href={contactHref}
+                    ctaText="Solicitar diagnóstico"
+                    buttonPosition="service_bottom_cta"
                     className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-[#c72c3b] px-8 py-4 text-sm font-medium text-white transition-colors hover:bg-[#a61f2c] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white"
                   >
                     Solicitar diagnóstico
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                  </Link>
-                  <ServiceWhatsAppButton serviceTitle={service.title} />
+                  </TrackedCtaLink>
+                  <ServiceWhatsAppButton serviceTitle={service.title} position="service_bottom_cta" />
                 </div>
               </div>
             </section>

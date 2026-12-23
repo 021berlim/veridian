@@ -10,6 +10,7 @@ import { scrollToSection, scrollToTop, consumePendingScrollTarget } from "@/lib/
 import { Logo } from "@/components/layout/logo"
 import { NavLink } from "@/components/layout/nav-link"
 import { MobileMenu } from "@/components/layout/mobile-menu"
+import { trackCtaClick } from "@/lib/analytics/events"
 
 export function Navbar() {
   const router = useRouter()
@@ -131,6 +132,13 @@ export function Navbar() {
             <div className="flex items-center gap-2">
               <Link
                 href="/contato"
+                onClick={() =>
+                  trackCtaClick({
+                    ctaText: "Iniciar projeto",
+                    destination: "/contato",
+                    buttonPosition: "navbar_desktop",
+                  })
+                }
                 className="group relative hidden items-center gap-0 overflow-hidden rounded-full border border-white/15 bg-white/[0.04] py-1 pr-1 pl-5 transition-all duration-300 hover:border-[#c72c3b] md:flex"
               >
                 <span className="absolute inset-0 origin-right scale-x-0 rounded-full bg-[#c72c3b] transition-transform duration-300 group-hover:scale-x-100" />

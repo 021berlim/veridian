@@ -2,9 +2,20 @@
 
 import { FaWhatsapp } from "react-icons/fa6"
 import { buildWhatsAppHref, openWhatsApp } from "@/lib/whatsapp"
+import { trackWhatsAppClick } from "@/lib/analytics/events"
 
-export function ServiceWhatsAppButton({ serviceTitle }: { serviceTitle: string }) {
+export function ServiceWhatsAppButton({
+  serviceTitle,
+  position = "service_hero",
+}: {
+  serviceTitle: string
+  position?: string
+}) {
   const handleClick = () => {
+    trackWhatsAppClick({
+      buttonPosition: position,
+      relatedService: serviceTitle,
+    })
     const message = `Olá, time da Zuse Labs! Vim pela página de ${serviceTitle} e gostaria de conversar sobre um projeto.`
     openWhatsApp(buildWhatsAppHref(message), true)
   }

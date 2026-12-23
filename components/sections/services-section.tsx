@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 import { Container } from "@/components/layout/container"
+import { TrackedCtaLink } from "@/components/analytics/tracked-links"
 import { landingContent, services } from "@/data/site"
 
 const SERVICE_AREA_MAP: Record<string, string> = {
@@ -97,13 +98,15 @@ export function ServicesSection() {
             ))}
           </div>
 
-          <Link
+          <TrackedCtaLink
             href="/contato"
+            ctaText="Solicitar diagnóstico"
+            buttonPosition="home_services_footer"
             className="inline-flex items-center gap-1.5 text-white transition-colors hover:text-[#c72c3b]"
           >
             <span>Solicitar diagnóstico</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
+          </TrackedCtaLink>
         </div>
       </Container>
     </section>

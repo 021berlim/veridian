@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils"
 import { navItems } from "@/data/site"
 import type { NavItem } from "@/data/site"
 import { scrollToTop } from "@/lib/scroll"
+import { trackCtaClick } from "@/lib/analytics/events"
 
 interface MobileMenuProps {
   open: boolean
@@ -230,7 +231,14 @@ export function MobileMenu({ open, onOpenChange, onNavigate }: MobileMenuProps) 
             >
               <button
                 type="button"
-                onClick={() => onNavigate("#contato")}
+                onClick={() => {
+                  trackCtaClick({
+                    ctaText: "Iniciar projeto",
+                    destination: "/contato",
+                    buttonPosition: "navbar_mobile",
+                  })
+                  onNavigate("#contato")
+                }}
                 className="group relative flex w-full max-w-xs items-center gap-0 overflow-hidden rounded-full border border-white/20 bg-[#c72c3b] py-1.5 pr-1.5 pl-6 transition-all duration-300 hover:bg-[#a6222f]"
               >
                 <span className="relative z-10 flex-1 pr-3 text-left font-sans text-xs font-medium uppercase tracking-[0.06em] text-white">

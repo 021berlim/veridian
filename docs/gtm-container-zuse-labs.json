@@ -1,0 +1,658 @@
+{
+  "exportFormatVersion": 2,
+  "exportTime": "2026-12-23 14:30:00",
+  "containerVersion": {
+    "name": "Zuse Labs - Medicao Completa v1",
+    "description": "Template pronto para importacao no Google Tag Manager da Zuse Labs (GA4, Meta Pixel com deduplicacao por event_id, Google Ads Conversion Linker e Consent Mode v2). Substitua os valores das variaveis CONST antes de publicar.",
+    "variable": [
+      {
+        "name": "CONST - GA4 Measurement ID",
+        "type": "c",
+        "parameter": [{ "type": "TEMPLATE", "key": "value", "value": "G-SUBSTITUIR_AQUI" }]
+      },
+      {
+        "name": "CONST - Meta Pixel ID",
+        "type": "c",
+        "parameter": [{ "type": "TEMPLATE", "key": "value", "value": "SUBSTITUIR_PIXEL_ID" }]
+      },
+      {
+        "name": "CONST - Google Ads Conversion ID",
+        "type": "c",
+        "parameter": [{ "type": "TEMPLATE", "key": "value", "value": "AW-SUBSTITUIR_AQUI" }]
+      },
+      {
+        "name": "CONST - Google Ads Lead Label",
+        "type": "c",
+        "parameter": [{ "type": "TEMPLATE", "key": "value", "value": "SUBSTITUIR_LEAD_LABEL" }]
+      },
+      {
+        "name": "CONST - Google Ads WhatsApp Label",
+        "type": "c",
+        "parameter": [{ "type": "TEMPLATE", "key": "value", "value": "SUBSTITUIR_WHATSAPP_LABEL" }]
+      },
+      {
+        "name": "DLV - event_id",
+        "type": "v",
+        "parameter": [
+          { "type": "INTEGER", "key": "dataLayerVersion", "value": "2" },
+          { "type": "TEMPLATE", "key": "name", "value": "event_id" }
+        ]
+      },
+      {
+        "name": "DLV - source_page",
+        "type": "v",
+        "parameter": [
+          { "type": "INTEGER", "key": "dataLayerVersion", "value": "2" },
+          { "type": "TEMPLATE", "key": "name", "value": "source_page" }
+        ]
+      },
+      {
+        "name": "DLV - button_position",
+        "type": "v",
+        "parameter": [
+          { "type": "INTEGER", "key": "dataLayerVersion", "value": "2" },
+          { "type": "TEMPLATE", "key": "name", "value": "button_position" }
+        ]
+      },
+      {
+        "name": "DLV - related_service",
+        "type": "v",
+        "parameter": [
+          { "type": "INTEGER", "key": "dataLayerVersion", "value": "2" },
+          { "type": "TEMPLATE", "key": "name", "value": "related_service" }
+        ]
+      },
+      {
+        "name": "DLV - interest_area",
+        "type": "v",
+        "parameter": [
+          { "type": "INTEGER", "key": "dataLayerVersion", "value": "2" },
+          { "type": "TEMPLATE", "key": "name", "value": "interest_area" }
+        ]
+      },
+      {
+        "name": "DLV - preferred_channel",
+        "type": "v",
+        "parameter": [
+          { "type": "INTEGER", "key": "dataLayerVersion", "value": "2" },
+          { "type": "TEMPLATE", "key": "name", "value": "preferred_channel" }
+        ]
+      },
+      {
+        "name": "DLV - service_slug",
+        "type": "v",
+        "parameter": [
+          { "type": "INTEGER", "key": "dataLayerVersion", "value": "2" },
+          { "type": "TEMPLATE", "key": "name", "value": "service_slug" }
+        ]
+      },
+      {
+        "name": "DLV - service_name",
+        "type": "v",
+        "parameter": [
+          { "type": "INTEGER", "key": "dataLayerVersion", "value": "2" },
+          { "type": "TEMPLATE", "key": "name", "value": "service_name" }
+        ]
+      },
+      {
+        "name": "DLV - service_category",
+        "type": "v",
+        "parameter": [
+          { "type": "INTEGER", "key": "dataLayerVersion", "value": "2" },
+          { "type": "TEMPLATE", "key": "name", "value": "service_category" }
+        ]
+      },
+      {
+        "name": "DLV - cta_text",
+        "type": "v",
+        "parameter": [
+          { "type": "INTEGER", "key": "dataLayerVersion", "value": "2" },
+          { "type": "TEMPLATE", "key": "name", "value": "cta_text" }
+        ]
+      },
+      {
+        "name": "DLV - destination",
+        "type": "v",
+        "parameter": [
+          { "type": "INTEGER", "key": "dataLayerVersion", "value": "2" },
+          { "type": "TEMPLATE", "key": "name", "value": "destination" }
+        ]
+      },
+      {
+        "name": "DLV - page_path",
+        "type": "v",
+        "parameter": [
+          { "type": "INTEGER", "key": "dataLayerVersion", "value": "2" },
+          { "type": "TEMPLATE", "key": "name", "value": "page_path" }
+        ]
+      },
+      {
+        "name": "DLV - page_title",
+        "type": "v",
+        "parameter": [
+          { "type": "INTEGER", "key": "dataLayerVersion", "value": "2" },
+          { "type": "TEMPLATE", "key": "name", "value": "page_title" }
+        ]
+      },
+      {
+        "name": "DLV - page_location",
+        "type": "v",
+        "parameter": [
+          { "type": "INTEGER", "key": "dataLayerVersion", "value": "2" },
+          { "type": "TEMPLATE", "key": "name", "value": "page_location" }
+        ]
+      }
+    ],
+    "trigger": [
+      {
+        "triggerId": "101",
+        "name": "CE - virtual_page_view",
+        "type": "CUSTOM_EVENT",
+        "customEventFilter": [
+          {
+            "type": "EQUALS",
+            "parameter": [
+              { "type": "TEMPLATE", "key": "arg0", "value": "{{_event}}" },
+              { "type": "TEMPLATE", "key": "arg1", "value": "virtual_page_view" }
+            ]
+          }
+        ]
+      },
+      {
+        "triggerId": "102",
+        "name": "CE - whatsapp_click",
+        "type": "CUSTOM_EVENT",
+        "customEventFilter": [
+          {
+            "type": "EQUALS",
+            "parameter": [
+              { "type": "TEMPLATE", "key": "arg0", "value": "{{_event}}" },
+              { "type": "TEMPLATE", "key": "arg1", "value": "whatsapp_click" }
+            ]
+          }
+        ]
+      },
+      {
+        "triggerId": "103",
+        "name": "CE - generate_lead",
+        "type": "CUSTOM_EVENT",
+        "customEventFilter": [
+          {
+            "type": "EQUALS",
+            "parameter": [
+              { "type": "TEMPLATE", "key": "arg0", "value": "{{_event}}" },
+              { "type": "TEMPLATE", "key": "arg1", "value": "generate_lead" }
+            ]
+          }
+        ]
+      },
+      {
+        "triggerId": "104",
+        "name": "CE - phone_click",
+        "type": "CUSTOM_EVENT",
+        "customEventFilter": [
+          {
+            "type": "EQUALS",
+            "parameter": [
+              { "type": "TEMPLATE", "key": "arg0", "value": "{{_event}}" },
+              { "type": "TEMPLATE", "key": "arg1", "value": "phone_click" }
+            ]
+          }
+        ]
+      },
+      {
+        "triggerId": "105",
+        "name": "CE - email_click",
+        "type": "CUSTOM_EVENT",
+        "customEventFilter": [
+          {
+            "type": "EQUALS",
+            "parameter": [
+              { "type": "TEMPLATE", "key": "arg0", "value": "{{_event}}" },
+              { "type": "TEMPLATE", "key": "arg1", "value": "email_click" }
+            ]
+          }
+        ]
+      },
+      {
+        "triggerId": "106",
+        "name": "CE - service_view",
+        "type": "CUSTOM_EVENT",
+        "customEventFilter": [
+          {
+            "type": "EQUALS",
+            "parameter": [
+              { "type": "TEMPLATE", "key": "arg0", "value": "{{_event}}" },
+              { "type": "TEMPLATE", "key": "arg1", "value": "service_view" }
+            ]
+          }
+        ]
+      },
+      {
+        "triggerId": "107",
+        "name": "CE - cta_click",
+        "type": "CUSTOM_EVENT",
+        "customEventFilter": [
+          {
+            "type": "EQUALS",
+            "parameter": [
+              { "type": "TEMPLATE", "key": "arg0", "value": "{{_event}}" },
+              { "type": "TEMPLATE", "key": "arg1", "value": "cta_click" }
+            ]
+          }
+        ]
+      },
+      {
+        "triggerId": "108",
+        "name": "CE - consent_updated",
+        "type": "CUSTOM_EVENT",
+        "customEventFilter": [
+          {
+            "type": "EQUALS",
+            "parameter": [
+              { "type": "TEMPLATE", "key": "arg0", "value": "{{_event}}" },
+              { "type": "TEMPLATE", "key": "arg1", "value": "consent_updated" }
+            ]
+          }
+        ]
+      }
+    ],
+    "tag": [
+      {
+        "name": "Google Tag - GA4 Config",
+        "type": "googtag",
+        "parameter": [
+          { "type": "TEMPLATE", "key": "tagId", "value": "{{CONST - GA4 Measurement ID}}" }
+        ],
+        "firingTriggerId": ["2147479553"],
+        "consentSettings": { "consentStatus": "NOT_SET" }
+      },
+      {
+        "name": "Google Ads - Conversion Linker",
+        "type": "gclidw",
+        "firingTriggerId": ["2147479553"],
+        "consentSettings": {
+          "consentStatus": "NEEDED",
+          "consentType": { "type": "LIST", "list": [{ "type": "TEMPLATE", "value": "ad_storage" }] }
+        }
+      },
+      {
+        "name": "GA4 - Event - virtual_page_view",
+        "type": "gaawe",
+        "parameter": [
+          { "type": "TEMPLATE", "key": "measurementIdOverride", "value": "{{CONST - GA4 Measurement ID}}" },
+          { "type": "TEMPLATE", "key": "eventName", "value": "page_view" },
+          {
+            "type": "LIST",
+            "key": "eventParameters",
+            "list": [
+              {
+                "type": "MAP",
+                "map": [
+                  { "type": "TEMPLATE", "key": "name", "value": "page_location" },
+                  { "type": "TEMPLATE", "key": "value", "value": "{{DLV - page_location}}" }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  { "type": "TEMPLATE", "key": "name", "value": "page_title" },
+                  { "type": "TEMPLATE", "key": "value", "value": "{{DLV - page_title}}" }
+                ]
+              }
+            ]
+          }
+        ],
+        "firingTriggerId": ["101"]
+      },
+      {
+        "name": "GA4 - Event - whatsapp_click",
+        "type": "gaawe",
+        "parameter": [
+          { "type": "TEMPLATE", "key": "measurementIdOverride", "value": "{{CONST - GA4 Measurement ID}}" },
+          { "type": "TEMPLATE", "key": "eventName", "value": "whatsapp_click" },
+          {
+            "type": "LIST",
+            "key": "eventParameters",
+            "list": [
+              {
+                "type": "MAP",
+                "map": [
+                  { "type": "TEMPLATE", "key": "name", "value": "source_page" },
+                  { "type": "TEMPLATE", "key": "value", "value": "{{DLV - source_page}}" }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  { "type": "TEMPLATE", "key": "name", "value": "button_position" },
+                  { "type": "TEMPLATE", "key": "value", "value": "{{DLV - button_position}}" }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  { "type": "TEMPLATE", "key": "name", "value": "related_service" },
+                  { "type": "TEMPLATE", "key": "value", "value": "{{DLV - related_service}}" }
+                ]
+              }
+            ]
+          }
+        ],
+        "firingTriggerId": ["102"]
+      },
+      {
+        "name": "GA4 - Event - generate_lead",
+        "type": "gaawe",
+        "parameter": [
+          { "type": "TEMPLATE", "key": "measurementIdOverride", "value": "{{CONST - GA4 Measurement ID}}" },
+          { "type": "TEMPLATE", "key": "eventName", "value": "generate_lead" },
+          {
+            "type": "LIST",
+            "key": "eventParameters",
+            "list": [
+              {
+                "type": "MAP",
+                "map": [
+                  { "type": "TEMPLATE", "key": "name", "value": "interest_area" },
+                  { "type": "TEMPLATE", "key": "value", "value": "{{DLV - interest_area}}" }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  { "type": "TEMPLATE", "key": "name", "value": "preferred_channel" },
+                  { "type": "TEMPLATE", "key": "value", "value": "{{DLV - preferred_channel}}" }
+                ]
+              }
+            ]
+          }
+        ],
+        "firingTriggerId": ["103"]
+      },
+      {
+        "name": "GA4 - Event - phone_click",
+        "type": "gaawe",
+        "parameter": [
+          { "type": "TEMPLATE", "key": "measurementIdOverride", "value": "{{CONST - GA4 Measurement ID}}" },
+          { "type": "TEMPLATE", "key": "eventName", "value": "phone_click" },
+          {
+            "type": "LIST",
+            "key": "eventParameters",
+            "list": [
+              {
+                "type": "MAP",
+                "map": [
+                  { "type": "TEMPLATE", "key": "name", "value": "source_page" },
+                  { "type": "TEMPLATE", "key": "value", "value": "{{DLV - source_page}}" }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  { "type": "TEMPLATE", "key": "name", "value": "button_position" },
+                  { "type": "TEMPLATE", "key": "value", "value": "{{DLV - button_position}}" }
+                ]
+              }
+            ]
+          }
+        ],
+        "firingTriggerId": ["104"]
+      },
+      {
+        "name": "GA4 - Event - email_click",
+        "type": "gaawe",
+        "parameter": [
+          { "type": "TEMPLATE", "key": "measurementIdOverride", "value": "{{CONST - GA4 Measurement ID}}" },
+          { "type": "TEMPLATE", "key": "eventName", "value": "email_click" },
+          {
+            "type": "LIST",
+            "key": "eventParameters",
+            "list": [
+              {
+                "type": "MAP",
+                "map": [
+                  { "type": "TEMPLATE", "key": "name", "value": "source_page" },
+                  { "type": "TEMPLATE", "key": "value", "value": "{{DLV - source_page}}" }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  { "type": "TEMPLATE", "key": "name", "value": "button_position" },
+                  { "type": "TEMPLATE", "key": "value", "value": "{{DLV - button_position}}" }
+                ]
+              }
+            ]
+          }
+        ],
+        "firingTriggerId": ["105"]
+      },
+      {
+        "name": "GA4 - Event - service_view",
+        "type": "gaawe",
+        "parameter": [
+          { "type": "TEMPLATE", "key": "measurementIdOverride", "value": "{{CONST - GA4 Measurement ID}}" },
+          { "type": "TEMPLATE", "key": "eventName", "value": "service_view" },
+          {
+            "type": "LIST",
+            "key": "eventParameters",
+            "list": [
+              {
+                "type": "MAP",
+                "map": [
+                  { "type": "TEMPLATE", "key": "name", "value": "service_slug" },
+                  { "type": "TEMPLATE", "key": "value", "value": "{{DLV - service_slug}}" }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  { "type": "TEMPLATE", "key": "name", "value": "service_name" },
+                  { "type": "TEMPLATE", "key": "value", "value": "{{DLV - service_name}}" }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  { "type": "TEMPLATE", "key": "name", "value": "service_category" },
+                  { "type": "TEMPLATE", "key": "value", "value": "{{DLV - service_category}}" }
+                ]
+              }
+            ]
+          }
+        ],
+        "firingTriggerId": ["106"]
+      },
+      {
+        "name": "GA4 - Event - cta_click",
+        "type": "gaawe",
+        "parameter": [
+          { "type": "TEMPLATE", "key": "measurementIdOverride", "value": "{{CONST - GA4 Measurement ID}}" },
+          { "type": "TEMPLATE", "key": "eventName", "value": "cta_click" },
+          {
+            "type": "LIST",
+            "key": "eventParameters",
+            "list": [
+              {
+                "type": "MAP",
+                "map": [
+                  { "type": "TEMPLATE", "key": "name", "value": "cta_text" },
+                  { "type": "TEMPLATE", "key": "value", "value": "{{DLV - cta_text}}" }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  { "type": "TEMPLATE", "key": "name", "value": "destination" },
+                  { "type": "TEMPLATE", "key": "value", "value": "{{DLV - destination}}" }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  { "type": "TEMPLATE", "key": "name", "value": "source_page" },
+                  { "type": "TEMPLATE", "key": "value", "value": "{{DLV - source_page}}" }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  { "type": "TEMPLATE", "key": "name", "value": "button_position" },
+                  { "type": "TEMPLATE", "key": "value", "value": "{{DLV - button_position}}" }
+                ]
+              }
+            ]
+          }
+        ],
+        "firingTriggerId": ["107"]
+      },
+      {
+        "name": "Meta Pixel - Base + PageView",
+        "type": "html",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "html",
+            "value": "<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','{{CONST - Meta Pixel ID}}');fbq('track','PageView');</script>"
+          }
+        ],
+        "firingTriggerId": ["2147479553", "108"],
+        "tagFiringOption": "ONCE_PER_LOAD",
+        "consentSettings": {
+          "consentStatus": "NEEDED",
+          "consentType": {
+            "type": "LIST",
+            "list": [
+              { "type": "TEMPLATE", "value": "ad_storage" },
+              { "type": "TEMPLATE", "value": "ad_user_data" },
+              { "type": "TEMPLATE", "value": "ad_personalization" }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Meta Pixel - SPA PageView",
+        "type": "html",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "html",
+            "value": "<script>if(typeof window.fbq==='function'){window.fbq('track','PageView');}</script>"
+          }
+        ],
+        "firingTriggerId": ["101"],
+        "consentSettings": {
+          "consentStatus": "NEEDED",
+          "consentType": {
+            "type": "LIST",
+            "list": [{ "type": "TEMPLATE", "value": "ad_storage" }]
+          }
+        }
+      },
+      {
+        "name": "Meta Pixel - Lead (deduplicado)",
+        "type": "html",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "html",
+            "value": "<script>if(typeof window.fbq==='function'){window.fbq('track','Lead',{content_name:'{{DLV - interest_area}}'},{eventID:'{{DLV - event_id}}'});}</script>"
+          }
+        ],
+        "firingTriggerId": ["103"],
+        "consentSettings": {
+          "consentStatus": "NEEDED",
+          "consentType": {
+            "type": "LIST",
+            "list": [
+              { "type": "TEMPLATE", "value": "ad_storage" },
+              { "type": "TEMPLATE", "value": "ad_user_data" }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Meta Pixel - Contact (WhatsApp deduplicado)",
+        "type": "html",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "html",
+            "value": "<script>if(typeof window.fbq==='function'){window.fbq('track','Contact',{content_name:'{{DLV - related_service}}'||'WhatsApp Zuse Labs',content_category:'{{DLV - button_position}}'},{eventID:'{{DLV - event_id}}'});}</script>"
+          }
+        ],
+        "firingTriggerId": ["102"],
+        "consentSettings": {
+          "consentStatus": "NEEDED",
+          "consentType": {
+            "type": "LIST",
+            "list": [
+              { "type": "TEMPLATE", "value": "ad_storage" },
+              { "type": "TEMPLATE", "value": "ad_user_data" }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Meta Pixel - ViewContent (Service View)",
+        "type": "html",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "html",
+            "value": "<script>if(typeof window.fbq==='function'){window.fbq('track','ViewContent',{content_name:'{{DLV - service_name}}',content_category:'{{DLV - service_category}}'});}</script>"
+          }
+        ],
+        "firingTriggerId": ["106"],
+        "consentSettings": {
+          "consentStatus": "NEEDED",
+          "consentType": {
+            "type": "LIST",
+            "list": [{ "type": "TEMPLATE", "value": "ad_storage" }]
+          }
+        }
+      },
+      {
+        "name": "Google Ads - Conversion - Lead (Pausada por padrao)",
+        "type": "awct",
+        "paused": true,
+        "parameter": [
+          { "type": "TEMPLATE", "key": "conversionId", "value": "{{CONST - Google Ads Conversion ID}}" },
+          { "type": "TEMPLATE", "key": "conversionLabel", "value": "{{CONST - Google Ads Lead Label}}" }
+        ],
+        "firingTriggerId": ["103"],
+        "consentSettings": {
+          "consentStatus": "NEEDED",
+          "consentType": {
+            "type": "LIST",
+            "list": [
+              { "type": "TEMPLATE", "value": "ad_storage" },
+              { "type": "TEMPLATE", "value": "ad_user_data" }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Google Ads - Conversion - WhatsApp (Pausada por padrao)",
+        "type": "awct",
+        "paused": true,
+        "parameter": [
+          { "type": "TEMPLATE", "key": "conversionId", "value": "{{CONST - Google Ads Conversion ID}}" },
+          { "type": "TEMPLATE", "key": "conversionLabel", "value": "{{CONST - Google Ads WhatsApp Label}}" }
+        ],
+        "firingTriggerId": ["102"],
+        "consentSettings": {
+          "consentStatus": "NEEDED",
+          "consentType": {
+            "type": "LIST",
+            "list": [
+              { "type": "TEMPLATE", "value": "ad_storage" },
+              { "type": "TEMPLATE", "value": "ad_user_data" }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

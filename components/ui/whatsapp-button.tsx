@@ -11,6 +11,7 @@ import {
   WHATSAPP_DISPLAY_NUMBER,
   openWhatsApp,
 } from "@/lib/whatsapp"
+import { trackWhatsAppClick } from "@/lib/analytics/events"
 
 const EASE_EDITORIAL = [0.16, 1, 0.3, 1] as const
 
@@ -71,7 +72,10 @@ export function WhatsAppButton() {
         >
           <motion.button
             type="button"
-            onClick={() => openWhatsApp()}
+            onClick={() => {
+              trackWhatsAppClick({ buttonPosition: "floating_button" })
+              openWhatsApp()
+            }}
             whileHover={{
               scale: 1.05,
               transition: { duration: 0.28, ease: [0.22, 1, 0.36, 1] },
@@ -182,6 +186,9 @@ export function WhatsAppButton() {
                   href={activeHref}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    trackWhatsAppClick({ buttonPosition: "whatsapp_modal_web_link" })
+                  }
                   className="flex w-full items-center justify-center gap-2 rounded-full bg-[#c72c3b] py-3 text-sm font-medium text-white transition-colors hover:bg-[#a61f2c]"
                 >
                   <FaWhatsapp className="h-4 w-4" />

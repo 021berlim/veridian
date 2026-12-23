@@ -6,6 +6,7 @@ import { motion } from "framer-motion"
 import { ArrowLeft } from "lucide-react"
 import { FaWhatsapp } from "react-icons/fa6"
 import { openWhatsApp } from "@/lib/whatsapp"
+import { trackWhatsAppClick } from "@/lib/analytics/events"
 
 interface SubmissionSuccessProps {
   firstName: string
@@ -162,7 +163,10 @@ export function SubmissionSuccess({
           >
             <button
               type="button"
-              onClick={() => openWhatsApp(whatsappHref)}
+              onClick={() => {
+                trackWhatsAppClick({ buttonPosition: "form_success_screen" })
+                openWhatsApp(whatsappHref)
+              }}
               className="inline-flex items-center justify-center gap-2 rounded-full bg-[#c72c3b] px-7 py-3 text-sm font-medium leading-none text-white transition-colors hover:bg-[#a61f2c]"
             >
               <FaWhatsapp className="h-4 w-4 shrink-0" />
